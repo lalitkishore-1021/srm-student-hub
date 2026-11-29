@@ -1,11 +1,12 @@
 // Change this version number every time you want to force phones to update!
-const CACHE_NAME = 'srm-hub-v123-gta6-autoplay-clean';
+const CACHE_NAME = 'srm-hub-v125-gta6-theme-banner';
 
 const ASSETS_TO_CACHE = [
     '/',
     '/index.html',
     '/manifest.json',
     '/images/app-icon.svg',
+    '/images/gta6-theme-banner.jpg',
     '/images/themes/gta6-logo.svg',
     '/audio/srm-notification.wav',
     '/audio/gta5-intro.wav'
