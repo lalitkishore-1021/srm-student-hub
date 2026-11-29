@@ -5625,24 +5625,6 @@
             pointer-events: auto;
         }
 
-        .gta6-yt-progress-track {
-            position: fixed;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 3px;
-            z-index: 11;
-            background: rgba(255, 255, 255, 0.08);
-            pointer-events: none;
-        }
-
-        .gta6-yt-progress-fill {
-            width: 0%;
-            height: 100%;
-            background: linear-gradient(90deg, #ff2e93, #ff8c42, #00f5d4);
-            transition: width 0.25s linear;
-        }
-
         /* Fallback Visual Stage (shown ONLY if YouTube embed fails/offline) */
         .gta6-fallback-stage {
             position: absolute;
@@ -6918,7 +6900,6 @@
             <button type="button" id="gta6-yt-unmute-btn" class="gta6-yt-ctrl-btn" style="display:none;" onclick="unmuteGta6YtIntro()">&#128266; Tap for Audio</button>
             <button type="button" id="gta6-yt-skip-btn" class="gta6-yt-ctrl-btn" style="margin-left:auto;" onclick="skipGta6Transition()">Skip Intro &rarr;</button>
         </div>
-        <div class="gta6-yt-progress-track"><div class="gta6-yt-progress-fill" id="gta6-yt-progress-fill"></div></div>
     </div>
 
     <!-- Smooth Restore Transition Overlay (Back to SRM Student Hub Default) -->
@@ -6930,7 +6911,6 @@
 
     <!-- GTA 6 Smooth Video Switch Overlay (active ONLY when gta6-switch clip asset exists) -->
     <div id="gta6-switch-clip-overlay" aria-hidden="true"></div>
-    <div id="gta6-video-preload-bin" aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-1;overflow:hidden;"></div>
 
     <!-- THEMES PICKER MODAL -->
     <div id="themes-modal" class="depth-blur-overlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:25500; justify-content:center; align-items:center;" onclick="if(event.target===this) closeThemesModal()">
@@ -22379,8 +22359,9 @@ function predictDateRangeUI() {
         let _gta6YtPollInterval = null;
         let _gta6YtIframe = null;
         let _gta6VideoEl = null;
-        let _gta6PreloadedVideoEl = null;
         let _gta6LocalVideoUrl = '/video/gta6-intro.mp4';
+        let _gta6IntroBlobUrl = null;
+        let _gta6IntroBlobPromise = null;
         let _gta6YtStarted = false;
         let _gta6YtAppliedUnderneath = false;
         let _gta6YtFallbackTriggered = false;
@@ -22389,82 +22370,36 @@ function predictDateRangeUI() {
             fetch('/api/theme-intro-asset')
                 .then(r => (r && r.ok ? r.json() : null))
                 .then(d => {
-                    if (d && 'url' in d) {
-                        _gta6LocalVideoUrl = d.url;
-                    }
+                    if (d && d.url) _gta6LocalVideoUrl = d.url;
                 })
                 .catch(() => {});
         } catch (e) {}
 
-        function parkPreloadedGta6Video(vid) {
-            const bin = document.getElementById('gta6-video-preload-bin');
-            if (bin && vid && vid.parentElement !== bin) {
-                bin.appendChild(vid);
+        function ensureGta6PreloadVideo(eager = false) {
+            if (!eager || !_gta6LocalVideoUrl) return _gta6IntroBlobUrl;
+            if (_gta6IntroBlobUrl) return _gta6IntroBlobUrl;
+            if (!_gta6IntroBlobPromise && window.fetch) {
+                _gta6IntroBlobPromise = fetch(_gta6LocalVideoUrl)
+                    .then(r => (r && r.ok ? r.blob() : null))
+                    .then(b => {
+                        if (b && b.size > 0) {
+                            _gta6IntroBlobUrl = URL.createObjectURL(b);
+                        }
+                        return _gta6IntroBlobUrl;
+                    })
+                    .catch(() => null);
             }
+            return _gta6IntroBlobUrl;
         }
 
-        function ensureGta6PreloadVideo(eager = false) {
-            if (!_gta6LocalVideoUrl) return null;
-            if (_gta6PreloadedVideoEl) {
-                if (eager && _gta6PreloadedVideoEl.preload !== 'auto') {
-                    _gta6PreloadedVideoEl.preload = 'auto';
-                    if (_gta6PreloadedVideoEl.readyState === 0) {
-                        try { _gta6PreloadedVideoEl.load(); } catch (e) {}
-                    }
-                }
-                return _gta6PreloadedVideoEl;
+        function hideGta6YtVeilNow(instant = false) {
+            const veil = document.getElementById('gta6-yt-veil');
+            if (veil) {
+                if (instant) veil.style.transition = 'none';
+                veil.classList.add('hidden');
             }
-
-            const vid = document.createElement('video');
-            vid.id = 'gta6-intro-video';
-            vid.playsInline = true;
-            vid.setAttribute('playsinline', '');
-            vid.controls = false;
-            vid.disablePictureInPicture = true;
-            vid.preload = eager ? 'auto' : 'metadata';
-            vid.muted = true;
-            vid.src = _gta6LocalVideoUrl;
-
-            vid.addEventListener('playing', () => {
-                if (!_gta6TransActive) return;
-                if (!_gta6YtStarted) {
-                    _gta6YtStarted = true;
-                    const veil = document.getElementById('gta6-yt-veil');
-                    if (veil) veil.classList.add('hidden');
-                    const tapPlay = document.getElementById('gta6-yt-tap-play');
-                    if (tapPlay) tapPlay.style.display = 'none';
-                }
-            });
-
-            vid.addEventListener('timeupdate', () => {
-                if (!_gta6TransActive || _gta6VideoEl !== vid) return;
-                const dur = (vid.duration && isFinite(vid.duration)) ? vid.duration : 15.27;
-                const cur = vid.currentTime || 0;
-                const prog = document.getElementById('gta6-yt-progress-fill');
-                if (prog) prog.style.width = `${Math.min(100, (cur / dur) * 100)}%`;
-                if (!_gta6YtAppliedUnderneath && cur >= Math.max(0.5, dur - 4.2)) {
-                    _gta6YtAppliedUnderneath = true;
-                    applyUiTheme('gta6');
-                }
-            });
-
-            vid.addEventListener('ended', () => {
-                if (_gta6TransActive && _gta6VideoEl === vid) finishGta6Transition();
-            });
-
-            vid.addEventListener('error', () => {
-                if (_gta6PreloadedVideoEl === vid) _gta6PreloadedVideoEl = null;
-                if (!_gta6TransActive || _gta6VideoEl !== vid) return;
-                const mount = document.getElementById('gta6-yt-mount');
-                const isSfxMuted = localStorage.getItem('srm_sound_effects') === 'false';
-                if (mount) mount.innerHTML = '';
-                _gta6VideoEl = null;
-                if (mount) mountGta6YtEmbed(mount, isSfxMuted);
-            });
-
-            parkPreloadedGta6Video(vid);
-            _gta6PreloadedVideoEl = vid;
-            return vid;
+            const tapPlay = document.getElementById('gta6-yt-tap-play');
+            if (tapPlay) tapPlay.style.display = 'none';
         }
 
         function clearGta6TransitionTimers() {
@@ -22480,10 +22415,8 @@ function predictDateRangeUI() {
             if (_gta6VideoEl) {
                 try {
                     _gta6VideoEl.pause();
-                    if (_gta6VideoEl.readyState > 0 && _gta6VideoEl.currentTime > 0.05) {
-                        _gta6VideoEl.currentTime = 0;
-                    }
-                    parkPreloadedGta6Video(_gta6VideoEl);
+                    _gta6VideoEl.removeAttribute('src');
+                    _gta6VideoEl.load();
                 } catch (e) {}
                 _gta6VideoEl = null;
             }
@@ -22498,14 +22431,14 @@ function predictDateRangeUI() {
                 veil.style.transition = '';
                 veil.classList.remove('hidden');
             }
+            const msg = document.getElementById('gta6-yt-veil-msg');
+            if (msg) msg.innerText = 'Loading GTA 6 Intro...';
             const tapPlay = document.getElementById('gta6-yt-tap-play');
             if (tapPlay) tapPlay.style.display = 'none';
             const unmuteBtn = document.getElementById('gta6-yt-unmute-btn');
             if (unmuteBtn) unmuteBtn.style.display = 'none';
             const fbStage = document.getElementById('gta6-fallback-stage');
             if (fbStage) fbStage.classList.remove('active');
-            const prog = document.getElementById('gta6-yt-progress-fill');
-            if (prog) prog.style.width = '0%';
         }
 
         function postGta6YtCmd(func, args = []) {
@@ -22533,17 +22466,26 @@ function predictDateRangeUI() {
         }
 
         function retryGta6YtPlay() {
+            const msg = document.getElementById('gta6-yt-veil-msg');
+            if (msg) msg.innerText = 'Starting GTA 6 Intro...';
+            const tapPlay = document.getElementById('gta6-yt-tap-play');
+            if (tapPlay) tapPlay.style.display = 'none';
             if (_gta6VideoEl) {
-                _gta6VideoEl.muted = localStorage.getItem('srm_sound_effects') === 'false';
+                const isSfxMuted = localStorage.getItem('srm_sound_effects') === 'false';
+                _gta6VideoEl.muted = isSfxMuted;
                 _gta6VideoEl.volume = 1;
-                _gta6VideoEl.play().catch(() => {});
+                const p = _gta6VideoEl.play();
+                if (p && typeof p.catch === 'function') {
+                    p.catch(() => {
+                        _gta6VideoEl.muted = true;
+                        _gta6VideoEl.play().catch(() => {});
+                    });
+                }
             } else {
                 postGta6YtCmd('unMute', []);
                 postGta6YtCmd('setVolume', [100]);
                 postGta6YtCmd('playVideo', []);
             }
-            const tapPlay = document.getElementById('gta6-yt-tap-play');
-            if (tapPlay) tapPlay.style.display = 'none';
         }
 
         function handleGta6StageTap() {
@@ -22640,9 +22582,6 @@ function predictDateRangeUI() {
                     }
 
                     if (curTime !== null) {
-                        const prog = document.getElementById('gta6-yt-progress-fill');
-                        if (prog) prog.style.width = `${Math.min(100, (curTime / dur) * 100)}%`;
-
                         if (!_gta6YtAppliedUnderneath && curTime >= 11.0) {
                             _gta6YtAppliedUnderneath = true;
                             applyUiTheme('gta6');
@@ -22667,47 +22606,82 @@ function predictDateRangeUI() {
         }
 
         function mountGta6LocalVideo(videoUrl, mount, isSfxMuted) {
-            if (!_gta6LocalVideoUrl && videoUrl) _gta6LocalVideoUrl = videoUrl;
-            const vid = ensureGta6PreloadVideo(true);
-            if (!vid) {
+            const srcUrl = _gta6IntroBlobUrl || videoUrl || _gta6LocalVideoUrl;
+            if (!srcUrl) {
                 mountGta6YtEmbed(mount, isSfxMuted);
                 return;
             }
 
-            try {
-                vid.pause();
-                if (vid.readyState > 0 && vid.currentTime > 0.05) {
-                    vid.currentTime = 0;
-                }
-            } catch (e) {}
+            const vid = document.createElement('video');
+            vid.id = 'gta6-intro-video';
+            vid.playsInline = true;
+            vid.setAttribute('playsinline', '');
+            vid.controls = false;
+            vid.disablePictureInPicture = true;
+            vid.preload = 'auto';
             vid.muted = isSfxMuted;
             vid.volume = 1;
+            vid.src = srcUrl;
             mount.appendChild(vid);
             _gta6VideoEl = vid;
 
-            // If pre-buffered keyframes are ready, hide veil instantaneously (0ms) so stars appear on frame 0
-            if (vid.readyState >= 2) {
-                _gta6YtStarted = true;
-                const veil = document.getElementById('gta6-yt-veil');
-                if (veil) {
-                    veil.style.transition = 'none';
-                    veil.classList.add('hidden');
+            const markStarted = (instant = false) => {
+                if (!_gta6TransActive) return;
+                if (!_gta6YtStarted) {
+                    _gta6YtStarted = true;
+                    hideGta6YtVeilNow(instant);
                 }
+            };
+
+            vid.addEventListener('loadeddata', () => markStarted(true));
+            vid.addEventListener('playing', () => markStarted(false));
+            vid.addEventListener('timeupdate', () => {
+                if (!_gta6TransActive || _gta6VideoEl !== vid) return;
+                const dur = (vid.duration && isFinite(vid.duration)) ? vid.duration : 15.27;
+                const cur = vid.currentTime || 0;
+                if (!_gta6YtStarted && cur > 0.02) markStarted(true);
+                if (!_gta6YtAppliedUnderneath && cur >= Math.max(0.5, dur - 4.2)) {
+                    _gta6YtAppliedUnderneath = true;
+                    applyUiTheme('gta6');
+                }
+            });
+            vid.addEventListener('ended', () => {
+                if (_gta6TransActive && _gta6VideoEl === vid) finishGta6Transition();
+            });
+            vid.addEventListener('error', () => {
+                if (_gta6IntroBlobUrl && vid.src === _gta6IntroBlobUrl) {
+                    _gta6IntroBlobUrl = null;
+                }
+                if (!_gta6TransActive || _gta6VideoEl !== vid) return;
+                mount.innerHTML = '';
+                _gta6VideoEl = null;
+                mountGta6YtEmbed(mount, isSfxMuted);
+            });
+
+            if (_gta6IntroBlobUrl) {
+                // RAM blob is already decoded-ready: reveal stage immediately (0ms loading screen)
+                hideGta6YtVeilNow(true);
             }
 
             const playPromise = vid.play();
-            if (playPromise && typeof playPromise.catch === 'function') {
-                playPromise.catch(() => {
-                    if (!_gta6TransActive) return;
+            if (playPromise && typeof playPromise.then === 'function') {
+                playPromise.then(() => {
+                    markStarted(true);
+                }).catch(() => {
+                    if (!_gta6TransActive || _gta6VideoEl !== vid) return;
+                    // Strict browser (e.g. Brave/iOS) blocked unmuted autoplay: play automatically muted with unmute pill
                     vid.muted = true;
                     vid.play().then(() => {
+                        markStarted(true);
                         if (!isSfxMuted) {
                             const unmuteBtn = document.getElementById('gta6-yt-unmute-btn');
                             if (unmuteBtn) unmuteBtn.style.display = 'inline-flex';
                         }
                     }).catch(() => {
                         const tapPlay = document.getElementById('gta6-yt-tap-play');
+                        const msg = document.getElementById('gta6-yt-veil-msg');
                         if (tapPlay) tapPlay.style.display = 'inline-flex';
+                        if (msg) msg.innerText = 'Tap below to start intro with audio';
                     });
                 });
             }
@@ -22990,6 +22964,8 @@ function predictDateRangeUI() {
             'leaderboard-view'
         ]);
         let _gta6SwitchVideoUrl = '/video/gta6-switch.mp4';
+        let _gta6SwitchBlobUrl = null;
+        let _gta6SwitchBlobPromise = null;
         let _gta6SwitchPreloadEl = null;
         let _gta6SwitchTimers = [];
 
@@ -22997,9 +22973,9 @@ function predictDateRangeUI() {
             fetch('/api/theme-switch-asset')
                 .then(r => (r && r.ok ? r.json() : null))
                 .then(d => {
-                    if (d && 'url' in d) {
+                    if (d && d.url) {
                         _gta6SwitchVideoUrl = d.url;
-                        if (d.url && getActiveUiTheme() === 'gta6') ensureGta6SwitchVideo();
+                        if (getActiveUiTheme() === 'gta6') ensureGta6SwitchVideo();
                     }
                 })
                 .catch(() => {});
@@ -23018,12 +22994,24 @@ function predictDateRangeUI() {
             if (!_gta6SwitchVideoUrl) return null;
             const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
             const saveData = !!(conn && conn.saveData);
-            if (_gta6SwitchPreloadEl) {
-                if (!saveData && _gta6SwitchPreloadEl.preload !== 'auto') {
-                    _gta6SwitchPreloadEl.preload = 'auto';
-                }
-                return _gta6SwitchPreloadEl;
+            if (!saveData && !_gta6SwitchBlobUrl && !_gta6SwitchBlobPromise && window.fetch) {
+                _gta6SwitchBlobPromise = fetch(_gta6SwitchVideoUrl)
+                    .then(r => (r && r.ok ? r.blob() : null))
+                    .then(b => {
+                        if (b && b.size > 0) {
+                            _gta6SwitchBlobUrl = URL.createObjectURL(b);
+                            if (_gta6SwitchPreloadEl && _gta6SwitchPreloadEl.paused) {
+                                _gta6SwitchPreloadEl.src = _gta6SwitchBlobUrl;
+                            }
+                        }
+                        return _gta6SwitchBlobUrl;
+                    })
+                    .catch(() => null);
             }
+            if (_gta6SwitchPreloadEl) return _gta6SwitchPreloadEl;
+
+            const overlay = document.getElementById('gta6-switch-clip-overlay');
+            if (!overlay) return null;
 
             const vid = document.createElement('video');
             vid.id = 'gta6-switch-video';
@@ -23034,7 +23022,7 @@ function predictDateRangeUI() {
             vid.preload = saveData ? 'metadata' : 'auto';
             vid.muted = true;
             applyGta6SwitchSpeed(vid);
-            vid.src = _gta6SwitchVideoUrl;
+            vid.src = _gta6SwitchBlobUrl || _gta6SwitchVideoUrl;
 
             vid.addEventListener('loadedmetadata', () => {
                 applyGta6SwitchSpeed(vid);
@@ -23045,8 +23033,7 @@ function predictDateRangeUI() {
 
             vid.addEventListener('playing', () => {
                 applyGta6SwitchSpeed(vid);
-                const overlay = document.getElementById('gta6-switch-clip-overlay');
-                if (overlay && overlay.dataset.pendingShow === '1') {
+                if (overlay.dataset.pendingShow === '1') {
                     delete overlay.dataset.pendingShow;
                     overlay.style.display = 'block';
                     void overlay.offsetWidth;
@@ -23055,8 +23042,7 @@ function predictDateRangeUI() {
             });
 
             vid.addEventListener('timeupdate', () => {
-                const overlay = document.getElementById('gta6-switch-clip-overlay');
-                if (!overlay || !overlay.classList.contains('active')) return;
+                if (!overlay.classList.contains('active')) return;
                 const dur = (vid.duration && isFinite(vid.duration)) ? vid.duration : 3.4;
                 const endTarget = dur > 11.5 ? 11.15 : Math.max(0.6, dur - 0.34);
                 if (!overlay.classList.contains('fading-out') && vid.currentTime >= endTarget) {
@@ -23066,12 +23052,17 @@ function predictDateRangeUI() {
 
             vid.addEventListener('ended', () => finishGta6SwitchClip());
             vid.addEventListener('error', () => {
+                if (_gta6SwitchBlobUrl && vid.src === _gta6SwitchBlobUrl) {
+                    _gta6SwitchBlobUrl = null;
+                    vid.src = _gta6SwitchVideoUrl;
+                    return;
+                }
                 _gta6SwitchVideoUrl = null;
                 _gta6SwitchPreloadEl = null;
                 finishGta6SwitchClip(true);
             });
 
-            parkPreloadedGta6Video(vid);
+            overlay.appendChild(vid);
             _gta6SwitchPreloadEl = vid;
             return vid;
         }
@@ -23094,7 +23085,6 @@ function predictDateRangeUI() {
                         if (vid.readyState > 0 && Math.abs(vid.currentTime - cue) > 0.05) {
                             vid.currentTime = cue;
                         }
-                        parkPreloadedGta6Video(vid);
                     } catch (e) {}
                 }
             };
@@ -23119,6 +23109,9 @@ function predictDateRangeUI() {
             _gta6SwitchTimers.forEach(t => clearTimeout(t));
             _gta6SwitchTimers = [];
 
+            if (_gta6SwitchBlobUrl && vid.src !== _gta6SwitchBlobUrl) {
+                vid.src = _gta6SwitchBlobUrl;
+            }
             const startAt = (vid.duration > 11.5) ? 8.0 : 0;
             try {
                 vid.pause();
@@ -23131,8 +23124,7 @@ function predictDateRangeUI() {
             applyGta6SwitchSpeed(vid);
 
             overlay.classList.remove('fading-out');
-            overlay.appendChild(vid);
-            if (vid.readyState >= 2) {
+            if (vid.readyState >= 2 || _gta6SwitchBlobUrl) {
                 delete overlay.dataset.pendingShow;
                 overlay.style.display = 'block';
                 void overlay.offsetWidth;

@@ -1,5 +1,5 @@
 // Change this version number every time you want to force phones to update!
-const CACHE_NAME = 'srm-hub-v122-gta6-switch-mp4';
+const CACHE_NAME = 'srm-hub-v123-gta6-autoplay-clean';
 
 const ASSETS_TO_CACHE = [
     '/',
