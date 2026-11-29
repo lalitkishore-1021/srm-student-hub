@@ -5448,7 +5448,7 @@
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            background: #0e1017;
+            background: #1e1e2a;
             pointer-events: all;
             opacity: 0;
             transition: opacity 0.14s ease-out;
@@ -5471,7 +5471,7 @@
             height: 56.25vw;
             max-height: 100vh;
             max-width: 177.78vh;
-            background: #0e1017;
+            background: #1e1e2a;
             overflow: hidden;
             display: flex;
             align-items: center;
@@ -5502,7 +5502,7 @@
             display: block;
             pointer-events: none;
             object-fit: contain;
-            background: #0e1017;
+            background: #1e1e2a;
         }
 
         /* Subtle vignette to keep focus centered and soften edge chrome */
@@ -5512,7 +5512,35 @@
             z-index: 3;
             pointer-events: none;
             background:
-                linear-gradient(180deg, #0e1017 0%, transparent 9%, transparent 91%, #0e1017 100%);
+                linear-gradient(180deg, #1e1e2a 0%, transparent 8%, transparent 92%, #1e1e2a 100%);
+        }
+
+        /* Portrait Phone: True vertical edge-to-edge full-screen playback */
+        @media (max-aspect-ratio: 1/1) {
+            .gta6-yt-stage {
+                width: 100vw;
+                height: 100vh;
+                height: 100dvh;
+                max-width: none;
+                max-height: none;
+            }
+            .gta6-yt-mount video {
+                object-fit: cover;
+                object-position: center center;
+            }
+            .gta6-yt-mount iframe {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 177.78dvh;
+                height: 100dvh;
+                min-width: 100vw;
+                transform: translate(-50%, -50%);
+            }
+            .gta6-yt-vignette {
+                background:
+                    linear-gradient(180deg, rgba(16, 16, 26, 0.35) 0%, transparent 12%, transparent 84%, rgba(12, 12, 20, 0.72) 100%);
+            }
         }
 
         .gta6-yt-shield {
@@ -5527,7 +5555,7 @@
             position: absolute;
             inset: 0;
             z-index: 5;
-            background: #0e1017;
+            background: #1e1e2a;
             display: flex;
             flex-direction: column;
             align-items: center;
