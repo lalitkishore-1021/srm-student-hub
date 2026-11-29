@@ -1,5 +1,5 @@
 // Change this version number every time you want to force phones to update!
-const CACHE_NAME = 'srm-hub-v120-gta6-mobile-fullscreen';
+const CACHE_NAME = 'srm-hub-v121-gta6-clean-switch';
 
 const ASSETS_TO_CACHE = [
     '/',

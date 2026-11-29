@@ -4298,13 +4298,24 @@ def admin_stats():
         return render_admin_dashboard(result_data, secret_key)
     return jsonify(result_data)
 
+def _find_theme_media(stem):
+    """Return relative URL for the first existing theme video clip matching stem."""
+    for folder in ('video', 'audio'):
+        for ext in ('mp4', 'webm'):
+            rel = f'{folder}/{stem}.{ext}'
+            if os.path.isfile(rel):
+                return f'/{rel}'
+    return None
+
 @app.route('/api/theme-intro-asset')
 def theme_intro_asset():
     """Return local MP4/WebM intro path if present so GTA 6 intro can play without external embed UI."""
-    for rel in ('video/gta6-intro.mp4', 'video/gta6-intro.webm', 'audio/gta6-intro.mp4', 'audio/gta6-intro.webm'):
-        if os.path.isfile(rel):
-            return jsonify({'url': f'/{rel}'})
-    return jsonify({'url': None})
+    return jsonify({'url': _find_theme_media('gta6-intro')})
+
+@app.route('/api/theme-switch-asset')
+def theme_switch_asset():
+    """Return local MP4/WebM view-switch transition clip path if present."""
+    return jsonify({'url': _find_theme_media('gta6-switch')})
 
 @app.route('/')
 def serve_index():

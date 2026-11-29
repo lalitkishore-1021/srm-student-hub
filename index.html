@@ -5995,125 +5995,32 @@
             100% { opacity: 0; }
         }
 
-        /* ================= GTA 6 CHARACTER-SWITCH VIEW TRANSITION ================= */
-        #gta6-char-switch-overlay {
-            --csw-accent: #00f5d4;
+        /* ================= GTA 6 SMOOTH SWITCH CLIP OVERLAY ================= */
+        #gta6-switch-clip-overlay {
             position: fixed;
             inset: 0;
             z-index: 120000;
             display: none;
             pointer-events: none;
             overflow: hidden;
+            opacity: 0;
+            background: #0e1017;
+            transition: opacity 0.14s ease-out;
         }
-        #gta6-char-switch-overlay.active {
+        #gta6-switch-clip-overlay.active {
             display: block;
+            opacity: 1;
         }
-        .gta6-csw-flash {
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.28) 0%, rgba(16, 4, 34, 0.62) 44%, rgba(7, 2, 16, 0.86) 100%);
-            animation: gtaCharFlashPulse 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        #gta6-switch-clip-overlay.fading-out {
+            opacity: 0;
+            transition: opacity 0.24s ease-out;
         }
-        @keyframes gtaCharFlashPulse {
-            0%   { opacity: 0.94; filter: brightness(1.45); }
-            18%  { opacity: 0.28; }
-            36%  { opacity: 0.90; background-color: rgba(255, 46, 147, 0.16); }
-            56%  { opacity: 0.30; }
-            72%  { opacity: 0.78; background-color: rgba(0, 245, 212, 0.14); }
-            100% { opacity: 0; }
-        }
-        .gta6-csw-grid {
-            position: absolute;
-            inset: -12%;
-            background-image:
-                linear-gradient(to right, rgba(0, 245, 212, 0.16) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 46, 147, 0.16) 1px, transparent 1px);
-            background-size: 56px 56px;
-            animation: gtaCharGridZoom 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        @keyframes gtaCharGridZoom {
-            0%   { opacity: 0; transform: scale(1.42); }
-            25%  { opacity: 1; transform: scale(1.16); }
-            62%  { opacity: 0.82; transform: scale(0.99); }
-            100% { opacity: 0; transform: scale(0.92); }
-        }
-        .gta6-csw-reticle {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 124px;
-            height: 124px;
-            margin: -62px 0 0 -62px;
-            filter: drop-shadow(0 0 22px var(--csw-accent));
-            animation: gtaCharReticleSnap 0.85s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
-        }
-        @keyframes gtaCharReticleSnap {
-            0%   { opacity: 0; transform: scale(1.9) rotate(-42deg); }
-            22%  { opacity: 1; transform: scale(1.08) rotate(12deg); }
-            55%  { opacity: 0.96; transform: scale(0.96) rotate(48deg); }
-            82%  { opacity: 0.65; transform: scale(1.05) rotate(78deg); }
-            100% { opacity: 0; transform: scale(0.76) rotate(96deg); }
-        }
-        .gta6-csw-tag {
-            position: fixed;
-            bottom: 92px;
-            right: 16px;
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            padding: 9px 15px;
-            border-radius: 999px;
-            background: rgba(11, 3, 24, 0.92);
-            border: 1px solid var(--csw-accent);
-            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 245, 212, 0.32);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            animation: gtaCharTagSlide 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        @media (min-width: 769px) {
-            .gta6-csw-tag {
-                bottom: 24px;
-                right: 26px;
-            }
-        }
-        @keyframes gtaCharTagSlide {
-            0%   { opacity: 0; transform: translateX(22px) scale(0.94); }
-            18%  { opacity: 1; transform: translateX(0) scale(1); }
-            80%  { opacity: 1; transform: translateX(0) scale(1); }
-            100% { opacity: 0; transform: translateX(10px) scale(0.97); }
-        }
-        .gta6-csw-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--csw-accent);
-            box-shadow: 0 0 10px var(--csw-accent);
-            flex-shrink: 0;
-        }
-        .gta6-csw-sector {
-            font-family: 'Chakra Petch', monospace;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 1.4px;
-            color: var(--csw-accent);
-            text-transform: uppercase;
-        }
-        .gta6-csw-label {
-            font-family: 'Bebas Neue', 'Montserrat', sans-serif;
-            font-size: 15px;
-            letter-spacing: 1.5px;
-            color: #ffffff;
-            line-height: 1;
-        }
-        body.theme-gta6 .app-view.gta6-cam-drop {
-            animation: gtaViewSkyDrop 0.78s cubic-bezier(0.18, 0.92, 0.32, 1);
-        }
-        @keyframes gtaViewSkyDrop {
-            0%   { opacity: 0.14; transform: scale(1.085) translateY(-10px); filter: saturate(1.45) brightness(1.22); }
-            34%  { opacity: 0.72; transform: scale(1.036) translateY(-3px); filter: saturate(1.2) brightness(1.08); }
-            68%  { opacity: 0.95; transform: scale(1.01); filter: saturate(1.06); }
-            100% { opacity: 1; transform: scale(1) translateY(0); filter: none; }
+        #gta6-switch-clip-overlay video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center center;
         }
 
         /* ================= GTA 6 ATMOSPHERE & HUD (ONLY WHEN ACTIVE) ================= */
@@ -7017,22 +6924,8 @@
         <div style="font-family:'Montserrat',sans-serif;font-size:0.75rem;color:#a1a1aa;letter-spacing:1.4px;text-transform:uppercase;">Restoring Default Experience...</div>
     </div>
 
-    <!-- GTA 6 Character-Switch View Transition Overlay -->
-    <div id="gta6-char-switch-overlay" aria-hidden="true">
-        <div class="gta6-csw-flash"></div>
-        <div class="gta6-csw-grid"></div>
-        <svg class="gta6-csw-reticle" viewBox="0 0 120 120">
-            <circle cx="60" cy="60" r="46" fill="none" stroke="#ff2e93" stroke-width="2.5" stroke-dasharray="58 34" stroke-linecap="round"/>
-            <circle cx="60" cy="60" r="34" fill="none" stroke="#00f5d4" stroke-width="2" stroke-dasharray="32 22" stroke-linecap="round"/>
-            <circle cx="60" cy="60" r="20" fill="none" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="14 14"/>
-            <polygon points="60,49 69,60 60,71 51,60" fill="rgba(255,255,255,0.9)"/>
-        </svg>
-        <div class="gta6-csw-tag">
-            <span class="gta6-csw-dot"></span>
-            <span class="gta6-csw-sector" id="gta6-csw-sector">01 // JASON</span>
-            <span class="gta6-csw-label" id="gta6-csw-label">LEONIDA SAFEHOUSE</span>
-        </div>
-    </div>
+    <!-- GTA 6 Smooth Video Switch Overlay (active ONLY when gta6-switch clip asset exists) -->
+    <div id="gta6-switch-clip-overlay" aria-hidden="true"></div>
     <div id="gta6-video-preload-bin" aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-1;overflow:hidden;"></div>
 
     <!-- THEMES PICKER MODAL -->
@@ -9667,8 +9560,8 @@
             document.querySelectorAll('.app-view').forEach(view => { view.classList.remove('active'); });
             const targetView = document.getElementById(viewId);
             if (targetView) targetView.classList.add('active');
-            if (pushToHistory && typeof triggerGta6CharSwitch === 'function') {
-                triggerGta6CharSwitch(prevViewId, viewId);
+            if (pushToHistory && typeof triggerGta6SwitchClip === 'function') {
+                triggerGta6SwitchClip(prevViewId, viewId);
             }
             
             const aiFab = document.getElementById('ai-fab');
@@ -9782,11 +9675,13 @@
             if (uploadModal) uploadModal.style.display = 'none';
             const importModal = document.getElementById('playlistImportModal');
             if (importModal) importModal.style.display = 'none';
-            const useGtaCharSwitchSound = document.body.classList.contains('theme-gta6')
-                && typeof GTA6_VIEW_PROFILES !== 'undefined'
-                && !!GTA6_VIEW_PROFILES[viewId]
+            const suppressTabSound = document.body.classList.contains('theme-gta6')
+                && typeof _gta6SwitchVideoUrl !== 'undefined'
+                && !!_gta6SwitchVideoUrl
+                && typeof GTA6_SWITCH_VIEWS !== 'undefined'
+                && GTA6_SWITCH_VIEWS.has(viewId)
                 && !(document.querySelector('.app-view.active')?.id === viewId);
-            if (!useGtaCharSwitchSound && typeof playUiSound === 'function') playUiSound('tab');
+            if (!suppressTabSound && typeof playUiSound === 'function') playUiSound('tab');
             if (typeof triggerHaptic === 'function') triggerHaptic('light');
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
             element.classList.add('active');
@@ -22992,6 +22887,7 @@ function predictDateRangeUI() {
             if (typeof applyDailyTheme === 'function') applyDailyTheme();
             updateThemesModalUI();
             updateGta6HudBar();
+            if (normalized === 'gta6' && typeof ensureGta6SwitchVideo === 'function') ensureGta6SwitchVideo();
         }
 
         function updateGta6HudBar() {
@@ -23076,100 +22972,133 @@ function predictDateRangeUI() {
             }
         }
 
-        const GTA6_VIEW_PROFILES = {
-            'home-view': { code: '01', name: 'LEONIDA SAFEHOUSE', char: 'JASON', color: '#00f5d4' },
-            'attendance-view': { code: '02', name: 'ATTENDANCE RADAR', char: 'LUCIA', color: '#ff2e93' },
-            'marks-view': { code: '03', name: 'MARKS LEDGER', char: 'JASON', color: '#ffd166' },
-            'calendar-view': { code: '04', name: 'PLANNER SCHEDULE', char: 'LUCIA', color: '#a855f7' },
-            'timetable-view': { code: '05', name: 'MISSION TIMETABLE', char: 'DUO', color: '#00f5d4' },
-            'leaderboard-view': { code: '06', name: 'VICE RANKINGS', char: 'CREW', color: '#ff5cad' }
-        };
-        let _gta6CharSwitchTimer = null;
+        const GTA6_SWITCH_VIEWS = new Set([
+            'home-view',
+            'attendance-view',
+            'marks-view',
+            'calendar-view',
+            'timetable-view',
+            'leaderboard-view'
+        ]);
+        let _gta6SwitchVideoUrl = null;
+        let _gta6SwitchPreloadEl = null;
+        let _gta6SwitchTimers = [];
 
-        function playGta6CharSwitchSfx() {
-            if (localStorage.getItem('srm_sound_effects') === 'false') return;
-            try {
-                const Ctx = window.AudioContext || window.webkitAudioContext;
-                if (!Ctx) return;
-                if (!window._gtaSfxCtx || window._gtaSfxCtx.state === 'closed') {
-                    window._gtaSfxCtx = new Ctx();
+        try {
+            fetch('/api/theme-switch-asset')
+                .then(r => (r && r.ok ? r.json() : null))
+                .then(d => {
+                    if (d && d.url) {
+                        _gta6SwitchVideoUrl = d.url;
+                        if (getActiveUiTheme() === 'gta6') ensureGta6SwitchVideo();
+                    }
+                })
+                .catch(() => {});
+        } catch (e) {}
+
+        function ensureGta6SwitchVideo() {
+            if (!_gta6SwitchVideoUrl) return null;
+            if (_gta6SwitchPreloadEl) return _gta6SwitchPreloadEl;
+
+            const vid = document.createElement('video');
+            vid.id = 'gta6-switch-video';
+            vid.playsInline = true;
+            vid.setAttribute('playsinline', '');
+            vid.controls = false;
+            vid.disablePictureInPicture = true;
+            vid.preload = 'auto';
+            vid.muted = true;
+            vid.src = _gta6SwitchVideoUrl;
+
+            vid.addEventListener('loadedmetadata', () => {
+                // If user supplies full uncropped clip (>11.5s), pre-cue cleanly at 0:08
+                if (vid.duration > 11.5 && vid.currentTime < 7.9) {
+                    try { vid.currentTime = 8.0; } catch (e) {}
                 }
-                const ctx = window._gtaSfxCtx;
-                if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-                const now = ctx.currentTime;
+            });
 
-                // 3-step GTA character switch bass thump + satellite drop whoosh
-                const pulse = (offset, f0, f1, peak) => {
-                    const osc = ctx.createOscillator();
-                    const g = ctx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(f0, now + offset);
-                    osc.frequency.exponentialRampToValueAtTime(f1, now + offset + 0.11);
-                    g.gain.setValueAtTime(0.0001, now + offset);
-                    g.gain.linearRampToValueAtTime(peak, now + offset + 0.012);
-                    g.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.13);
-                    osc.connect(g);
-                    g.connect(ctx.destination);
-                    osc.start(now + offset);
-                    osc.stop(now + offset + 0.15);
-                };
-                pulse(0.00, 108, 52, 0.24);
-                pulse(0.22, 136, 66, 0.20);
-                pulse(0.46, 84, 38, 0.28);
+            vid.addEventListener('timeupdate', () => {
+                const overlay = document.getElementById('gta6-switch-clip-overlay');
+                if (!overlay || !overlay.classList.contains('active')) return;
+                if (vid.duration > 11.5 && vid.currentTime >= 11.05) {
+                    finishGta6SwitchClip();
+                }
+            });
 
-                // Subtle stereo Vice shimmer on lock-in
-                const chime = ctx.createOscillator();
-                const cg = ctx.createGain();
-                chime.type = 'triangle';
-                chime.frequency.setValueAtTime(440, now + 0.45);
-                chime.frequency.exponentialRampToValueAtTime(660, now + 0.62);
-                cg.gain.setValueAtTime(0.0001, now + 0.45);
-                cg.gain.linearRampToValueAtTime(0.07, now + 0.49);
-                cg.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
-                chime.connect(cg);
-                cg.connect(ctx.destination);
-                chime.start(now + 0.45);
-                chime.stop(now + 0.74);
-            } catch (e) {}
+            vid.addEventListener('ended', () => finishGta6SwitchClip());
+            vid.addEventListener('error', () => {
+                _gta6SwitchVideoUrl = null;
+                _gta6SwitchPreloadEl = null;
+                finishGta6SwitchClip();
+            });
+
+            parkPreloadedGta6Video(vid);
+            _gta6SwitchPreloadEl = vid;
+            return vid;
         }
 
-        function triggerGta6CharSwitch(prevViewId, nextViewId) {
+        function finishGta6SwitchClip() {
+            _gta6SwitchTimers.forEach(t => clearTimeout(t));
+            _gta6SwitchTimers = [];
+            const overlay = document.getElementById('gta6-switch-clip-overlay');
+            if (!overlay || !overlay.classList.contains('active')) return;
+            overlay.classList.add('fading-out');
+            _gta6SwitchTimers.push(setTimeout(() => {
+                overlay.classList.remove('active', 'fading-out');
+                overlay.style.display = 'none';
+                const vid = _gta6SwitchPreloadEl;
+                if (vid) {
+                    try {
+                        vid.pause();
+                        const cue = (vid.duration > 11.5) ? 8.0 : 0;
+                        if (vid.readyState > 0) vid.currentTime = cue;
+                        parkPreloadedGta6Video(vid);
+                    } catch (e) {}
+                }
+            }, 240));
+        }
+
+        function triggerGta6SwitchClip(prevViewId, nextViewId) {
             if (!document.body.classList.contains('theme-gta6') || _gta6TransActive) return;
             if (!prevViewId || prevViewId === nextViewId) return;
-            const profile = GTA6_VIEW_PROFILES[nextViewId];
-            if (!profile) return;
+            if (!GTA6_SWITCH_VIEWS.has(nextViewId) || !_gta6SwitchVideoUrl) return;
 
-            const overlay = document.getElementById('gta6-char-switch-overlay');
-            const sectorEl = document.getElementById('gta6-csw-sector');
-            const labelEl = document.getElementById('gta6-csw-label');
-            const targetView = document.getElementById(nextViewId);
-            if (!overlay || !targetView) return;
+            const overlay = document.getElementById('gta6-switch-clip-overlay');
+            const vid = ensureGta6SwitchVideo();
+            if (!overlay || !vid) return;
 
-            if (_gta6CharSwitchTimer) {
-                clearTimeout(_gta6CharSwitchTimer);
-                _gta6CharSwitchTimer = null;
-            }
-            document.querySelectorAll('.app-view.gta6-cam-drop').forEach(v => v.classList.remove('gta6-cam-drop'));
-            overlay.classList.remove('active');
+            _gta6SwitchTimers.forEach(t => clearTimeout(t));
+            _gta6SwitchTimers = [];
+
+            const startAt = (vid.duration > 11.5) ? 8.0 : 0;
+            try {
+                vid.pause();
+                if (vid.readyState > 0) vid.currentTime = startAt;
+            } catch (e) {}
+            vid.muted = localStorage.getItem('srm_sound_effects') === 'false';
+            vid.volume = 1;
+
+            overlay.classList.remove('fading-out');
+            overlay.appendChild(vid);
+            overlay.style.display = 'block';
             void overlay.offsetWidth;
-
-            overlay.style.setProperty('--csw-accent', profile.color);
-            if (sectorEl) sectorEl.innerText = `${profile.code} // ${profile.char}`;
-            if (labelEl) labelEl.innerText = profile.name;
-
             overlay.classList.add('active');
-            targetView.classList.add('gta6-cam-drop');
-            playGta6CharSwitchSfx();
 
-            _gta6CharSwitchTimer = setTimeout(() => {
-                overlay.classList.remove('active');
-                targetView.classList.remove('gta6-cam-drop');
-                _gta6CharSwitchTimer = null;
-            }, 880);
+            const p = vid.play();
+            if (p && typeof p.catch === 'function') {
+                p.catch(() => {
+                    vid.muted = true;
+                    vid.play().catch(() => finishGta6SwitchClip());
+                });
+            }
+
+            // Safety cap at 3.4s so 0:08–0:11 always resolves cleanly
+            _gta6SwitchTimers.push(setTimeout(() => finishGta6SwitchClip(), 3400));
         }
 
         function initUiThemeSystem() {
             applyUiTheme(getActiveUiTheme());
+            if (getActiveUiTheme() === 'gta6') ensureGta6SwitchVideo();
         }
 
         // Escape key closes Themes modal too
