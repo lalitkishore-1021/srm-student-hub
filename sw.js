@@ -1,5 +1,5 @@
 // Change this version number every time you want to force phones to update!
-const CACHE_NAME = 'srm-hub-v116-gta5-intro-sfx';
+const CACHE_NAME = 'srm-hub-v117-gta6-nocookie-video';
 
 const ASSETS_TO_CACHE = [
     '/',

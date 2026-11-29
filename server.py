@@ -4298,6 +4298,14 @@ def admin_stats():
         return render_admin_dashboard(result_data, secret_key)
     return jsonify(result_data)
 
+@app.route('/api/theme-intro-asset')
+def theme_intro_asset():
+    """Return local MP4/WebM intro path if present so GTA 6 intro can play without external embed UI."""
+    for rel in ('video/gta6-intro.mp4', 'video/gta6-intro.webm', 'audio/gta6-intro.mp4', 'audio/gta6-intro.webm'):
+        if os.path.isfile(rel):
+            return jsonify({'url': f'/{rel}'})
+    return jsonify({'url': None})
+
 @app.route('/')
 def serve_index():
     response = send_from_directory('.', 'index.html')
@@ -4309,7 +4317,7 @@ def serve_index():
 @app.route('/<path:path>')
 def serve_static(path):
     safe_paths = ['index.html', 'manifest.json', 'sw.js', 'robots.txt', 'sitemap.xml', 'srmhubindexnow2026.txt']
-    safe_folders = ['images', 'css', 'js', 'fonts', 'themes', 'audio']
+    safe_folders = ['images', 'css', 'js', 'fonts', 'themes', 'audio', 'video']
     is_safe = path in safe_paths or path.endswith('.txt') or any(path.startswith(f"{f}/") for f in safe_folders)
     if not is_safe:
         return "Access Denied", 403
@@ -4321,7 +4329,7 @@ def serve_static(path):
         response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate, max-age=0'
         response.headers['Pragma'] = 'no-cache'
         response.headers['Expires'] = '0'
-    elif path.startswith('images/') or path.startswith('audio/') or path.endswith(('.css', '.png', '.jpg', '.jpeg', '.gif', '.svg', '.woff', '.woff2', '.wav', '.mp3', '.mp4')):
+    elif path.startswith(('images/', 'audio/', 'video/')) or path.endswith(('.css', '.png', '.jpg', '.jpeg', '.gif', '.svg', '.woff', '.woff2', '.wav', '.mp3', '.mp4', '.webm')):
         response.headers['Cache-Control'] = 'public, max-age=86400'
     elif path.endswith('.js') and clean_p != 'sw.js':
         response.headers['Cache-Control'] = 'public, max-age=86400'
