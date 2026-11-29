@@ -1,12 +1,14 @@
 // Change this version number every time you want to force phones to update!
-const CACHE_NAME = 'srm-hub-v114-keepalive-resilience';
+const CACHE_NAME = 'srm-hub-v116-gta5-intro-sfx';
 
 const ASSETS_TO_CACHE = [
     '/',
     '/index.html',
     '/manifest.json',
     '/images/app-icon.svg',
-    '/audio/srm-notification.wav'
+    '/images/themes/gta6-logo.svg',
+    '/audio/srm-notification.wav',
+    '/audio/gta5-intro.wav'
 ];
 
 function broadcastSoundToClients() {

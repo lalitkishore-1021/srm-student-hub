@@ -136,8 +136,17 @@
     <link rel="icon" id="dynamic-favicon" type="image/svg+xml" href="images/app-icon.svg">
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Chakra+Petch:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;600&display=swap"
         rel="stylesheet">
+    <script>
+        (function() {
+            try {
+                if (localStorage.getItem('srm_ui_theme') === 'gta6') {
+                    document.documentElement.classList.add('theme-gta6');
+                }
+            } catch (e) {}
+        })();
+    </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
@@ -5103,9 +5112,1856 @@
         .light-transition::view-transition-old(root) { z-index: 2; }
         .light-transition::view-transition-new(root) { z-index: 1; }
     </style>
+
+    <!-- ================================================================
+         THEMES SYSTEM + GTA 6 (VICE CITY / LEONIDA) PEAK DETAILING ENGINE
+         Strictly isolated: Default SRM Student Hub UI remains 100% untouched
+         unless html/body has .theme-gta6
+         ================================================================ -->
+    <style id="themes-gta6-system">
+        /* Safe scrollable FAB menu & Themes button badge */
+        .fab-menu {
+            max-height: calc(100vh - 110px);
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        .fab-menu::-webkit-scrollbar { display: none; }
+
+        .themes-fab-icon {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(255, 46, 147, 0.18));
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 10px;
+        }
+
+        .fab-theme-pill {
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.18);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            text-transform: uppercase;
+        }
+
+        body.theme-gta6 .fab-theme-pill {
+            background: linear-gradient(135deg, rgba(255, 46, 147, 0.3), rgba(0, 245, 212, 0.25));
+            color: #00f5d4;
+            border-color: rgba(0, 245, 212, 0.55);
+            box-shadow: 0 0 10px rgba(255, 46, 147, 0.35);
+        }
+
+        /* ================= THEMES PICKER MODAL ================= */
+        .themes-modal-card {
+            width: 92%;
+            max-width: 580px;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 24px;
+            background: rgba(14, 15, 22, 0.96);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 26px;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            position: relative;
+            text-align: left;
+            box-sizing: border-box;
+            animation: popIn 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .themes-modal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 540px) {
+            .themes-modal-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .theme-choice-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.28s, box-shadow 0.28s;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            padding: 0;
+            color: #ffffff;
+        }
+
+        .theme-choice-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+
+        .theme-choice-card:active {
+            transform: scale(0.98);
+        }
+
+        .theme-choice-card[data-theme-id="default"].is-active {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45), 0 14px 34px rgba(245, 158, 11, 0.22);
+        }
+
+        .theme-choice-card[data-theme-id="gta6"]:hover {
+            border-color: rgba(255, 46, 147, 0.65);
+            box-shadow: 0 14px 34px rgba(255, 46, 147, 0.24), 0 0 18px rgba(0, 245, 212, 0.2);
+        }
+
+        .theme-choice-card[data-theme-id="gta6"].is-active {
+            border-color: #00f5d4;
+            box-shadow: 0 0 0 1px rgba(255, 46, 147, 0.6), 0 14px 38px rgba(255, 46, 147, 0.35), 0 0 24px rgba(0, 245, 212, 0.25);
+        }
+
+        .theme-preview-banner {
+            position: relative;
+            height: 118px;
+            width: 100%;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Default SRM Student Hub Card Preview Scene */
+        .theme-preview-srm {
+            background: radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.28), transparent 55%),
+                        radial-gradient(circle at 85% 85%, rgba(138, 43, 226, 0.32), transparent 55%),
+                        linear-gradient(135deg, #0b0b0f 0%, #15151d 100%);
+        }
+
+        .theme-preview-srm-mini-ui {
+            position: absolute;
+            right: 14px;
+            bottom: 12px;
+            width: 116px;
+            height: 68px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(245, 158, 11, 0.32);
+            backdrop-filter: blur(8px);
+            padding: 8px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .theme-preview-srm-bar {
+            height: 6px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+            width: 72%;
+        }
+
+        .theme-preview-srm-lines span {
+            display: block;
+            height: 4px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.16);
+            margin-top: 5px;
+        }
+
+        /* GTA 6 Card Preview Scene */
+        .theme-preview-gta6 {
+            background: linear-gradient(180deg, #130327 0%, #4b0f64 46%, #d92678 82%, #ff8c42 100%);
+        }
+
+        .theme-preview-gta6-sun {
+            position: absolute;
+            right: 26px;
+            bottom: -16px;
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, #ffe066 0%, #ff7b54 52%, #ff2e93 100%);
+            box-shadow: 0 0 28px rgba(255, 46, 147, 0.7);
+            mask-image: repeating-linear-gradient(to bottom, #000 0px, #000 9px, transparent 9px, transparent 12px);
+            -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0px, #000 9px, transparent 9px, transparent 12px);
+        }
+
+        .theme-preview-gta6-palms {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .theme-preview-gta6-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-family: 'Chakra Petch', 'Montserrat', sans-serif;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(12, 3, 25, 0.72);
+            color: #00f5d4;
+            border: 1px solid rgba(0, 245, 212, 0.45);
+            text-transform: uppercase;
+        }
+
+        .theme-card-logo-badge {
+            position: absolute;
+            left: 14px;
+            bottom: 12px;
+            width: 54px;
+            height: 54px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            background: #09090d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .theme-card-logo-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .theme-card-body {
+            padding: 14px 15px 15px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .theme-card-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .theme-card-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .theme-choice-card[data-theme-id="gta6"] .theme-card-name {
+            font-family: 'Anton', 'Montserrat', sans-serif;
+            letter-spacing: 1.1px;
+            font-size: 1.15rem;
+            background: linear-gradient(90deg, #ffffff 0%, #ffb3d9 55%, #00f5d4 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .theme-badge-pill {
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .theme-card-desc {
+            font-size: 0.76rem;
+            color: rgba(255, 255, 255, 0.65);
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .theme-card-footer {
+            margin-top: auto;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .theme-swatches {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .theme-swatch-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+        }
+
+        .theme-action-status {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.85);
+            transition: all 0.2s;
+        }
+
+        .theme-choice-card[data-theme-id="default"].is-active .theme-action-status {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+        }
+
+        .theme-choice-card[data-theme-id="gta6"] .theme-action-status {
+            background: rgba(255, 46, 147, 0.16);
+            color: #ff85c0;
+            border: 1px solid rgba(255, 46, 147, 0.35);
+        }
+
+        .theme-choice-card[data-theme-id="gta6"].is-active .theme-action-status {
+            background: linear-gradient(135deg, #ff2e93, #ff8c42);
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 0 14px rgba(255, 46, 147, 0.55);
+        }
+
+        /* ================= GTA 6 EXACT YOUTUBE INTRO TRANSITION OVERLAY ================= */
+        #gta6-transition-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #0e1017;
+            pointer-events: all;
+            opacity: 0;
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #gta6-transition-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        #gta6-transition-overlay.fading-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .gta6-yt-stage {
+            position: relative;
+            width: 100vw;
+            height: 56.25vw;
+            max-height: 100vh;
+            max-width: 177.78vh;
+            background: #0e1017;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (min-aspect-ratio: 16/9) {
+            .gta6-yt-stage {
+                width: 100vw;
+                height: 100vh;
+                max-width: none;
+                max-height: none;
+            }
+        }
+
+        .gta6-yt-mount {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .gta6-yt-mount iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+            pointer-events: none;
+        }
+
+        /* Subtle vignette to keep focus centered and soften edge chrome */
+        .gta6-yt-vignette {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            background:
+                linear-gradient(180deg, #0e1017 0%, transparent 9%, transparent 91%, #0e1017 100%);
+        }
+
+        .gta6-yt-shield {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            background: transparent;
+        }
+
+        /* Pre-roll veil hides YouTube spinner until frame 1 plays */
+        .gta6-yt-veil {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            background: #0e1017;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            opacity: 1;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .gta6-yt-veil.hidden {
+            opacity: 0;
+        }
+
+        .gta6-yt-veil-stars {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.45rem;
+            color: #ffffff;
+            letter-spacing: 2px;
+            animation: gtaVeilPulse 1.1s ease-in-out infinite alternate;
+        }
+
+        @keyframes gtaVeilPulse {
+            0% { opacity: 0.45; transform: scale(0.97); }
+            100% { opacity: 1; transform: scale(1.02); }
+        }
+
+        .gta6-yt-ctrl-btn {
+            position: relative;
+            z-index: 8;
+            background: rgba(14, 16, 23, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            font-family: 'Chakra Petch', 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 9px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.2s ease;
+        }
+
+        .gta6-yt-ctrl-btn:hover {
+            border-color: #ff2e93;
+            box-shadow: 0 0 18px rgba(255, 46, 147, 0.45);
+        }
+
+        .gta6-yt-hud-actions {
+            position: fixed;
+            bottom: max(18px, env(safe-area-inset-bottom));
+            left: 20px;
+            right: 20px;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        .gta6-yt-hud-actions button {
+            pointer-events: auto;
+        }
+
+        .gta6-yt-progress-track {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 3px;
+            z-index: 11;
+            background: rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+        }
+
+        .gta6-yt-progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff2e93, #ff8c42, #00f5d4);
+            transition: width 0.25s linear;
+        }
+
+        /* Fallback Visual Stage (shown ONLY if YouTube embed fails/offline) */
+        .gta6-fallback-stage {
+            position: absolute;
+            inset: 0;
+            z-index: 6;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .gta6-fallback-stage.active {
+            display: flex;
+        }
+
+        .gta6-trans-sky {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 44%, rgba(255, 46, 147, 0.42) 0%, rgba(157, 78, 221, 0.18) 38%, transparent 72%),
+                linear-gradient(180deg, #070112 0%, #240442 42%, #720966 76%, #ff6b4a 100%);
+        }
+
+        .gta6-trans-grid {
+            position: absolute;
+            left: -25%;
+            right: -25%;
+            bottom: -15%;
+            height: 46%;
+            background-image:
+                linear-gradient(rgba(0, 245, 212, 0.25) 1.5px, transparent 1.5px),
+                linear-gradient(90deg, rgba(255, 46, 147, 0.25) 1.5px, transparent 1.5px);
+            background-size: 48px 34px;
+            transform: perspective(360px) rotateX(62deg);
+            transform-origin: bottom center;
+            opacity: 0.55;
+            animation: gtaGridScroll 1.8s linear infinite;
+        }
+
+        @keyframes gtaGridScroll {
+            0% { background-position: 0 0, 0 0; }
+            100% { background-position: 0 34px, 0 0; }
+        }
+
+        .gta6-trans-beam {
+            position: absolute;
+            bottom: -10%;
+            width: 240px;
+            height: 150%;
+            pointer-events: none;
+            filter: blur(22px);
+            opacity: 0.42;
+            transform-origin: bottom center;
+        }
+
+        .gta6-trans-beam.left {
+            left: 14%;
+            background: linear-gradient(to top, rgba(0, 245, 212, 0.5), transparent 78%);
+            animation: gtaBeamSweepL 2.6s ease-in-out forwards;
+        }
+
+        .gta6-trans-beam.right {
+            right: 14%;
+            background: linear-gradient(to top, rgba(255, 46, 147, 0.55), transparent 78%);
+            animation: gtaBeamSweepR 2.6s ease-in-out forwards;
+        }
+
+        @keyframes gtaBeamSweepL {
+            0% { transform: rotate(-32deg); opacity: 0; }
+            30% { opacity: 0.55; }
+            100% { transform: rotate(22deg); opacity: 0.15; }
+        }
+
+        @keyframes gtaBeamSweepR {
+            0% { transform: rotate(32deg); opacity: 0; }
+            30% { opacity: 0.55; }
+            100% { transform: rotate(-22deg); opacity: 0.15; }
+        }
+
+        .gta6-trans-sun {
+            position: absolute;
+            width: min(360px, 78vw);
+            height: min(360px, 78vw);
+            border-radius: 50%;
+            background: linear-gradient(180deg, #ffe066 0%, #ff7b54 45%, #ff2e93 90%);
+            opacity: 0.34;
+            filter: blur(1px);
+            mask-image: repeating-linear-gradient(to bottom, #000 0px, #000 18px, transparent 18px, transparent 24px);
+            -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0px, #000 18px, transparent 18px, transparent 24px);
+            animation: gtaSunRise 2.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes gtaSunRise {
+            0% { transform: translateY(90px) scale(0.72); opacity: 0; }
+            45% { transform: translateY(0px) scale(1); opacity: 0.38; }
+            100% { transform: translateY(-10px) scale(1.06); opacity: 0.32; }
+        }
+
+        .gta6-trans-palms {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.85;
+            animation: gtaPalmsIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes gtaPalmsIn {
+            0% { transform: translateY(50px) scale(1.08); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 0.85; }
+        }
+
+        .gta6-trans-scanlines {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 3px);
+            pointer-events: none;
+        }
+
+        .gta6-trans-center {
+            position: relative;
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            max-width: 92vw;
+        }
+
+        .gta6-trans-vi-wrap {
+            position: relative;
+            animation: gtaViPop 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes gtaViPop {
+            0% { opacity: 0; transform: scale(1.45) translateY(16px); filter: blur(12px); }
+            55% { opacity: 1; transform: scale(0.97) translateY(0); filter: blur(0px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .gta6-trans-kicker {
+            font-family: 'Chakra Petch', 'Montserrat', sans-serif;
+            font-size: clamp(0.68rem, 2.4vw, 0.9rem);
+            font-weight: 700;
+            letter-spacing: 5px;
+            color: #00f5d4;
+            text-transform: uppercase;
+            margin-top: 8px;
+            text-shadow: 0 0 14px rgba(0, 245, 212, 0.75);
+            opacity: 0;
+            animation: gtaTextReveal 0.6s ease 0.28s forwards;
+        }
+
+        .gta6-trans-headline {
+            font-family: 'Anton', 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 8vw, 3.6rem);
+            letter-spacing: 4px;
+            line-height: 1;
+            margin: 8px 0 6px 0;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, #ffffff 15%, #ffd1e8 60%, #ff7b54 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 22px rgba(255, 46, 147, 0.75));
+            opacity: 0;
+            animation: gtaTextReveal 0.6s ease 0.4s forwards;
+        }
+
+        @keyframes gtaTextReveal {
+            0% { opacity: 0; transform: translateY(12px) scale(0.96); letter-spacing: 9px; }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .gta6-trans-stars {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 12px 0 18px 0;
+        }
+
+        .gta6-trans-star {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.2);
+            transform: scale(0.5);
+            opacity: 0;
+        }
+
+        #gta6-transition-overlay.active .gta6-trans-star:nth-child(1) { animation: gtaStarSnap 0.3s cubic-bezier(0.2, 1.6, 0.4, 1) 0.45s forwards; }
+        #gta6-transition-overlay.active .gta6-trans-star:nth-child(2) { animation: gtaStarSnap 0.3s cubic-bezier(0.2, 1.6, 0.4, 1) 0.60s forwards; }
+        #gta6-transition-overlay.active .gta6-trans-star:nth-child(3) { animation: gtaStarSnap 0.3s cubic-bezier(0.2, 1.6, 0.4, 1) 0.75s forwards; }
+        #gta6-transition-overlay.active .gta6-trans-star:nth-child(4) { animation: gtaStarSnap 0.3s cubic-bezier(0.2, 1.6, 0.4, 1) 0.90s forwards; }
+        #gta6-transition-overlay.active .gta6-trans-star:nth-child(5) { animation: gtaStarSnap 0.3s cubic-bezier(0.2, 1.6, 0.4, 1) 1.05s forwards; }
+
+        @keyframes gtaStarSnap {
+            0% { opacity: 0; transform: scale(1.9); color: #00f5d4; }
+            70% { opacity: 1; transform: scale(0.95); color: #ffd166; text-shadow: 0 0 18px #ff2e93; }
+            100% { opacity: 1; transform: scale(1); color: #ffd166; text-shadow: 0 0 14px rgba(255, 209, 102, 0.95), 0 0 26px rgba(255, 46, 147, 0.65); }
+        }
+
+        .gta6-trans-loader-wrap {
+            width: min(300px, 76vw);
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            opacity: 0;
+            animation: gtaTextReveal 0.45s ease 0.5s forwards;
+        }
+
+        .gta6-trans-loader-bar {
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            overflow: hidden;
+        }
+
+        .gta6-trans-loader-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #00f5d4 0%, #ff2e93 52%, #ffd166 100%);
+            box-shadow: 0 0 16px rgba(255, 46, 147, 0.8);
+        }
+
+        #gta6-transition-overlay.active .gta6-trans-loader-fill {
+            animation: gtaBarFill 1.85s cubic-bezier(0.25, 0.8, 0.25, 1) 0.35s forwards;
+        }
+
+        @keyframes gtaBarFill {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        .gta6-trans-loader-label {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Chakra Petch', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            color: rgba(255, 255, 255, 0.78);
+            text-transform: uppercase;
+        }
+
+        .gta6-trans-corner {
+            position: absolute;
+            font-family: 'Chakra Petch', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            color: rgba(0, 245, 212, 0.75);
+            text-transform: uppercase;
+            z-index: 4;
+            pointer-events: none;
+        }
+        .gta6-trans-corner.tl { top: max(18px, env(safe-area-inset-top)); left: 20px; border-left: 2px solid #00f5d4; border-top: 2px solid #00f5d4; padding: 6px 10px; }
+        .gta6-trans-corner.br { bottom: max(18px, env(safe-area-inset-bottom)); right: 20px; border-right: 2px solid #ff2e93; border-bottom: 2px solid #ff2e93; padding: 6px 10px; color: rgba(255, 160, 208, 0.85); }
+
+        /* GTA V Intro Sync: Glass Shatter + Police Siren Strobe + Logo Impact Slam */
+        .gta6-glass-crack {
+            position: absolute;
+            inset: 0;
+            z-index: 6;
+            pointer-events: none;
+            opacity: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #gta6-transition-overlay.active .gta6-glass-crack {
+            animation: gtaGlassShatter 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes gtaGlassShatter {
+            0% { opacity: 0; transform: scale(0.75); filter: brightness(2.4); }
+            10% { opacity: 1; transform: scale(1.02); filter: brightness(1.6); }
+            38% { opacity: 0.92; transform: scale(1.06); filter: brightness(1.1); }
+            100% { opacity: 0; transform: scale(1.32); filter: blur(4px); }
+        }
+
+        .gta6-siren-flash {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            opacity: 0;
+        }
+        #gta6-transition-overlay.active .gta6-siren-flash {
+            animation: gtaSirenPulse 1.78s linear 0.32s forwards;
+        }
+        @keyframes gtaSirenPulse {
+            0% { opacity: 0; background: radial-gradient(circle at 20% 20%, rgba(255, 25, 75, 0.38), transparent 52%); }
+            14% { opacity: 0.95; background: radial-gradient(circle at 20% 20%, rgba(255, 25, 75, 0.42), transparent 55%); }
+            28% { opacity: 0.85; background: radial-gradient(circle at 80% 22%, rgba(0, 145, 255, 0.42), transparent 55%); }
+            44% { opacity: 0.95; background: radial-gradient(circle at 18% 24%, rgba(255, 25, 75, 0.42), transparent 55%); }
+            60% { opacity: 0.9; background: radial-gradient(circle at 82% 20%, rgba(0, 145, 255, 0.44), transparent 55%); }
+            78% { opacity: 0.75; background: radial-gradient(circle at 22% 22%, rgba(255, 25, 75, 0.36), transparent 55%); }
+            100% { opacity: 0; }
+        }
+
+        .gta6-logo-slam-flash {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.48) 0%, rgba(255, 46, 147, 0.25) 36%, transparent 70%);
+        }
+        #gta6-transition-overlay.active .gta6-logo-slam-flash {
+            animation: gtaLogoSlam 0.65s ease-out 1.66s forwards;
+        }
+        @keyframes gtaLogoSlam {
+            0% { opacity: 0; transform: scale(0.8); }
+            16% { opacity: 0.85; transform: scale(1.04); }
+            100% { opacity: 0; transform: scale(1.25); }
+        }
+        #gta6-transition-overlay.active .gta6-trans-center {
+            animation: gtaCenterSlam 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) 1.66s both;
+        }
+        @keyframes gtaCenterSlam {
+            0% { transform: scale(1); }
+            28% { transform: scale(1.07); }
+            100% { transform: scale(1); }
+        }
+
+        /* Smooth Restore Overlay for SRM Default Theme */
+        #srm-restore-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            background: radial-gradient(circle at center, #18130a 0%, #050507 75%);
+            pointer-events: all;
+            opacity: 0;
+        }
+        #srm-restore-overlay.active {
+            display: flex;
+            animation: srmRestoreLifecycle 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes srmRestoreLifecycle {
+            0% { opacity: 0; }
+            22% { opacity: 1; }
+            78% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* ================= GTA 6 ATMOSPHERE & HUD (ONLY WHEN ACTIVE) ================= */
+        #gta6-atmosphere-layer,
+        #gta6-hud-bar {
+            display: none;
+        }
+
+        body.theme-gta6 #gta6-atmosphere-layer {
+            display: block;
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .gta6-bg-sun {
+            position: absolute;
+            top: 8vh;
+            right: -60px;
+            width: 290px;
+            height: 290px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, rgba(255, 224, 102, 0.24) 0%, rgba(255, 123, 84, 0.22) 48%, rgba(255, 46, 147, 0.24) 100%);
+            mask-image: repeating-linear-gradient(to bottom, #000 0px, #000 14px, transparent 14px, transparent 19px);
+            -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0px, #000 14px, transparent 14px, transparent 19px);
+            filter: blur(0.5px);
+        }
+
+        .gta6-bg-horizon-grid {
+            position: absolute;
+            left: -20%;
+            right: -20%;
+            bottom: 0;
+            height: 36vh;
+            background-image:
+                linear-gradient(rgba(0, 245, 212, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 46, 147, 0.08) 1px, transparent 1px);
+            background-size: 56px 36px;
+            transform: perspective(420px) rotateX(60deg);
+            transform-origin: bottom center;
+            mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 90%);
+            -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 90%);
+        }
+
+        .gta6-bg-skyline {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 210px;
+            opacity: 0.34;
+        }
+
+        .gta6-bg-palm-left {
+            position: absolute;
+            bottom: 0;
+            left: -18px;
+            width: 220px;
+            height: 280px;
+            opacity: 0.24;
+            transform-origin: bottom left;
+            animation: gtaPalmSway 8s ease-in-out infinite alternate;
+        }
+
+        .gta6-bg-palm-right {
+            position: absolute;
+            bottom: 0;
+            right: -18px;
+            width: 210px;
+            height: 270px;
+            opacity: 0.24;
+            transform-origin: bottom right;
+            animation: gtaPalmSwayR 9s ease-in-out infinite alternate;
+        }
+
+        @keyframes gtaPalmSway {
+            0% { transform: rotate(-1.5deg); }
+            100% { transform: rotate(2deg); }
+        }
+        @keyframes gtaPalmSwayR {
+            0% { transform: rotate(1.5deg); }
+            100% { transform: rotate(-2deg); }
+        }
+
+        .gta6-bg-scanlines {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 4px);
+            opacity: 0.65;
+        }
+
+        /* ================= FULL GTA 6 PEAK DETAILING UI THEME ================= */
+        html.theme-gta6,
+        body.theme-gta6,
+        body.theme-gta6.light-mode {
+            --primary: #ff2e93;
+            --primary-glow: rgba(255, 46, 147, 0.5);
+            --gta-cyan: #00f5d4;
+            --gta-coral: #ff7b54;
+            --gta-gold: #ffd166;
+            --bg-start: #090218;
+            --bg-end: #16052e;
+            --card-bg: rgba(17, 6, 36, 0.8);
+            --nav-bg: rgba(13, 4, 28, 0.9);
+            --text-main: #fff8fc;
+            --text-sub: #c9b0e8;
+            --glass: rgba(34, 11, 64, 0.48);
+            --glass-border: rgba(255, 46, 147, 0.28);
+            --shadow: rgba(0, 0, 0, 0.65);
+            --splash-bg: #090218;
+            --danger: #ff3366;
+            --success: #00f5d4;
+            --accent: #4a0957;
+            --accent-hover: #ff2e93;
+            background-color: #090218 !important;
+            background:
+                radial-gradient(ellipse at 14% 10%, rgba(0, 245, 212, 0.14) 0%, transparent 45%),
+                radial-gradient(ellipse at 86% 20%, rgba(255, 46, 147, 0.22) 0%, transparent 48%),
+                radial-gradient(ellipse at 50% 104%, rgba(255, 123, 84, 0.24) 0%, transparent 52%),
+                linear-gradient(170deg, #070212 0%, #140529 48%, #24073b 82%, #100321 100%) !important;
+            background-attachment: fixed !important;
+            color: #fff8fc !important;
+        }
+
+        body.theme-gta6 #global-ambient-orbs .orb-1 {
+            background: radial-gradient(circle, rgba(255, 123, 84, 0.26), transparent 70%) !important;
+        }
+        body.theme-gta6 #global-ambient-orbs .orb-2 {
+            background: radial-gradient(circle, rgba(255, 46, 147, 0.34), transparent 70%) !important;
+        }
+        body.theme-gta6 #global-ambient-orbs .orb-3 {
+            background: radial-gradient(circle, rgba(0, 245, 212, 0.24), transparent 70%) !important;
+        }
+
+        /* Brand Header -> Leonida Vice Edition */
+        body.theme-gta6 #main-hub-brand-header {
+            background: linear-gradient(135deg, rgba(22, 6, 44, 0.85), rgba(46, 10, 68, 0.65));
+            border: 1px solid rgba(255, 46, 147, 0.35);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(0, 245, 212, 0.25);
+            padding: 8px 16px 8px 10px;
+            border-radius: 18px;
+            width: fit-content;
+            max-width: calc(100% - 76px);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            margin-bottom: 12px !important;
+        }
+
+        body.theme-gta6 #main-hub-brand-header img {
+            border-radius: 11px !important;
+            box-shadow: 0 0 16px rgba(255, 46, 147, 0.55), 0 0 8px rgba(0, 245, 212, 0.4) !important;
+            border: 1px solid rgba(0, 245, 212, 0.5);
+        }
+
+        body.theme-gta6 #main-hub-brand-header h1 {
+            font-family: 'Anton', 'Montserrat', sans-serif !important;
+            font-size: 1.42rem !important;
+            font-weight: 400 !important;
+            letter-spacing: 1.8px !important;
+            background: linear-gradient(90deg, #ffffff 0%, #ffe0f0 55%, #00f5d4 100%) !important;
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        body.theme-gta6 #main-hub-brand-header h1 span {
+            color: #ff2e93 !important;
+            -webkit-text-fill-color: #ff2e93 !important;
+            text-shadow: 0 0 12px rgba(255, 46, 147, 0.7);
+        }
+
+        body.theme-gta6 #main-hub-brand-header h1::after {
+            content: 'VI';
+            font-family: 'Anton', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 1.4px;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #ff2e93, #ff7b54);
+            color: #ffffff;
+            -webkit-text-fill-color: #ffffff;
+            box-shadow: 0 0 12px rgba(255, 46, 147, 0.65);
+            margin-left: 2px;
+        }
+
+        /* GTA 6 Leonida Tactical HUD Strip */
+        body.theme-gta6 #gta6-hud-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: linear-gradient(90deg, rgba(16, 5, 34, 0.88), rgba(38, 10, 62, 0.78));
+            border: 1px solid rgba(0, 245, 212, 0.25);
+            border-left: 3px solid #ff2e93;
+            border-right: 3px solid #00f5d4;
+            border-radius: 16px;
+            padding: 9px 14px;
+            margin: 0 auto 20px auto;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        body.theme-gta6.in-music-lounge #gta6-hud-bar,
+        body.theme-gta6.in-movies-hub #gta6-hud-bar {
+            display: none !important;
+        }
+
+        .gta6-hud-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .gta6-wanted-stars {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 0.98rem;
+            line-height: 1;
+        }
+
+        .gta6-wanted-stars .star {
+            color: rgba(255, 255, 255, 0.16);
+            transition: all 0.3s;
+        }
+
+        .gta6-wanted-stars .star.lit {
+            color: #ffd166;
+            text-shadow: 0 0 10px rgba(255, 209, 102, 0.9), 0 0 16px rgba(255, 46, 147, 0.55);
+        }
+
+        .gta6-wanted-stars.heat-alert .star.lit {
+            animation: gtaSirenStar 0.9s infinite alternate;
+        }
+
+        @keyframes gtaSirenStar {
+            0% { color: #ff2e93; text-shadow: 0 0 12px #ff2e93; }
+            100% { color: #00f5d4; text-shadow: 0 0 12px #00f5d4; }
+        }
+
+        .gta6-hud-chip {
+            font-family: 'Chakra Petch', 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #fff8fc;
+        }
+
+        .gta6-hud-chip.cash {
+            color: #39ff88;
+            border-color: rgba(57, 255, 136, 0.35);
+            background: rgba(57, 255, 136, 0.08);
+            font-weight: 700;
+        }
+
+        .gta6-hud-chip.vice {
+            color: #00f5d4;
+            border-color: rgba(0, 245, 212, 0.35);
+            background: rgba(0, 245, 212, 0.08);
+        }
+
+        .gta6-hud-chip.heat {
+            color: #ff6b9d;
+            border-color: rgba(255, 46, 147, 0.48);
+            background: rgba(255, 46, 147, 0.15);
+        }
+
+        /* Top-Right 3 Dots Button & Pause Menu */
+        body.theme-gta6 .main-fab {
+            background: rgba(16, 6, 36, 0.9);
+            border: 1.5px solid rgba(0, 245, 212, 0.45);
+            color: #fff8fc;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 16px rgba(255, 46, 147, 0.3);
+        }
+
+        body.theme-gta6 .main-fab.active {
+            background: linear-gradient(135deg, #ff2e93, #ff7b54);
+            border-color: #ffd166;
+            color: #ffffff;
+            box-shadow: 0 0 24px rgba(255, 46, 147, 0.75);
+        }
+
+        body.theme-gta6 .fab-menu {
+            background: rgba(13, 5, 28, 0.95);
+            border: 1px solid rgba(255, 46, 147, 0.38);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 28px rgba(0, 245, 212, 0.14);
+        }
+
+        body.theme-gta6 .fab-item {
+            font-family: 'Chakra Petch', 'Montserrat', sans-serif;
+            letter-spacing: 0.4px;
+            border-left: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        body.theme-gta6 .fab-item:hover {
+            background: linear-gradient(90deg, rgba(255, 46, 147, 0.18), rgba(0, 245, 212, 0.08));
+            border-left-color: #00f5d4;
+        }
+
+        /* Bottom / Side Navigation Dock */
+        body.theme-gta6 .app-nav {
+            background: rgba(12, 4, 28, 0.88);
+            border: 1px solid rgba(255, 46, 147, 0.35);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75), 0 0 24px rgba(255, 46, 147, 0.2), inset 0 1px 0 rgba(0, 245, 212, 0.22);
+        }
+
+        body.theme-gta6 .nav-item {
+            color: rgba(226, 200, 255, 0.62);
+            font-family: 'Chakra Petch', 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        body.theme-gta6 .nav-item.active {
+            color: #00f5d4;
+        }
+
+        body.theme-gta6 .nav-item.active svg {
+            stroke: #ff2e93;
+            filter: drop-shadow(0 0 10px rgba(255, 46, 147, 0.9));
+        }
+
+        /* Student ID Card -> Leonida Citizen / Vice Tech Pass */
+        body.theme-gta6 .id-card {
+            background: #130428;
+            border: 1.5px solid rgba(0, 245, 212, 0.45);
+            box-shadow: 0 22px 55px rgba(255, 46, 147, 0.32), 0 10px 26px rgba(0, 0, 0, 0.85);
+        }
+
+        body.theme-gta6 .id-card[data-theme="gta6"]::after,
+        body.theme-gta6 .id-card::after {
+            background: linear-gradient(135deg, #240046 0%, #7209b7 34%, #ff2e93 72%, #ff9e44 100%) !important;
+            opacity: 0.95 !important;
+            filter: blur(28px) !important;
+        }
+
+        body.theme-gta6 .id-card::before {
+            background: linear-gradient(145deg, rgba(16, 4, 34, 0.66), rgba(38, 8, 56, 0.46)) !important;
+            border: 1.5px solid rgba(0, 245, 212, 0.35) !important;
+            border-bottom-color: rgba(255, 46, 147, 0.45) !important;
+            box-shadow: inset 4px 4px 16px rgba(0, 245, 212, 0.2), inset -6px -6px 20px rgba(0, 0, 0, 0.85) !important;
+        }
+
+        body.theme-gta6 .id-avatar.story-ring {
+            background: linear-gradient(#140529, #140529) padding-box, linear-gradient(135deg, #00f5d4, #ff2e93, #ffd166) border-box;
+        }
+
+        body.theme-gta6 .id-name {
+            font-family: 'Anton', 'Montserrat', sans-serif;
+            letter-spacing: 1.5px;
+            font-size: 1.5rem;
+            text-shadow: 0 2px 14px rgba(255, 46, 147, 0.55);
+        }
+
+        body.theme-gta6 .id-reg {
+            font-family: 'Chakra Petch', monospace;
+            color: #00f5d4;
+            opacity: 1;
+            letter-spacing: 1.1px;
+        }
+
+        body.theme-gta6 .id-details {
+            max-width: calc(100% - 110px);
+        }
+
+        body.theme-gta6 .id-details span svg {
+            stroke: #00f5d4;
+        }
+
+        body.theme-gta6 .id-theme-art {
+            position: absolute !important;
+            right: 22px !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            z-index: 2 !important;
+            pointer-events: none;
+        }
+
+        .id-theme-gta6-badge {
+            width: 112px;
+            height: 112px;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 16px rgba(255, 46, 147, 0.55));
+            animation: gtaCardEmblemFloat 4.5s ease-in-out infinite alternate;
+        }
+
+        @media (max-width: 480px) {
+            body.theme-gta6 .id-details {
+                max-width: calc(100% - 92px);
+            }
+            body.theme-gta6 .id-theme-art {
+                right: 12px !important;
+                top: 58% !important;
+            }
+            .id-theme-gta6-badge {
+                width: 84px;
+                height: 84px;
+            }
+        }
+
+        @keyframes gtaCardEmblemFloat {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(-6px) scale(1.04); }
+        }
+
+        /* Stats Bar -> GTA Character Stat Meters */
+        body.theme-gta6 .stats-bar {
+            background: linear-gradient(145deg, rgba(19, 6, 39, 0.85), rgba(32, 9, 58, 0.72));
+            border: 1px solid rgba(255, 46, 147, 0.32);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(0, 245, 212, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.theme-gta6 .stats-bar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00f5d4 0%, #ff2e93 50%, #ffd166 100%);
+            opacity: 0.85;
+        }
+
+        body.theme-gta6 .stat-val {
+            font-family: 'Anton', 'Montserrat', sans-serif !important;
+            letter-spacing: 1px;
+            font-size: 1.75rem;
+        }
+
+        body.theme-gta6 .stat-val.green { color: #00f5d4; text-shadow: 0 0 14px rgba(0, 245, 212, 0.5); }
+        body.theme-gta6 .stat-val.blue { color: #ff65b3; text-shadow: 0 0 14px rgba(255, 46, 147, 0.5); }
+        body.theme-gta6 .stat-val.orange { color: #ffd166; text-shadow: 0 0 14px rgba(255, 209, 102, 0.45); }
+
+        body.theme-gta6 .stat-label {
+            font-family: 'Chakra Petch', 'Montserrat', sans-serif;
+            letter-spacing: 1.2px;
+            color: #d3bcf0;
+        }
+
+        /* Section Titles & Headings */
+        body.theme-gta6 .section-title,
+        body.theme-gta6 .gallery-title {
+            font-family: 'Anton', 'Bebas Neue', 'Montserrat', sans-serif !important;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #ffffff 0%, #ffb3d9 55%, #00f5d4 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 10px rgba(255, 46, 147, 0.3));
+        }
+
+        /* Quick Action Mission Cards */
+        body.theme-gta6 .action-card {
+            background: linear-gradient(150deg, rgba(21, 7, 42, 0.84), rgba(37, 10, 66, 0.65));
+            border: 1px solid rgba(255, 46, 147, 0.25);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(0, 245, 212, 0.16);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.theme-gta6 .action-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 38px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00f5d4);
+            opacity: 0.75;
+        }
+
+        @media (hover: hover) {
+            body.theme-gta6 .action-card:hover {
+                border-color: rgba(0, 245, 212, 0.65);
+                background: linear-gradient(150deg, rgba(44, 10, 74, 0.92), rgba(118, 17, 94, 0.72));
+                box-shadow: 0 14px 32px rgba(255, 46, 147, 0.35), 0 0 18px rgba(0, 245, 212, 0.25);
+            }
+        }
+
+        body.theme-gta6 .action-icon {
+            background: linear-gradient(135deg, rgba(255, 46, 147, 0.2), rgba(0, 245, 212, 0.16));
+            border: 1px solid rgba(0, 245, 212, 0.35);
+            color: #00f5d4 !important;
+            box-shadow: 0 0 14px rgba(0, 245, 212, 0.2);
+        }
+
+        body.theme-gta6 .action-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            color: #fff8fc;
+        }
+
+        body.theme-gta6 .action-sub {
+            color: #c8afe8;
+        }
+
+        /* Generic Cards, Glass Cards, Advisors, Banners */
+        body.theme-gta6 .glass-card,
+        body.theme-gta6 .image-card,
+        body.theme-gta6 .meal-card,
+        body.theme-gta6 details,
+        body.theme-gta6 .hero-unauth,
+        body.theme-gta6 .dashboard-overview {
+            background: linear-gradient(155deg, rgba(18, 6, 38, 0.84), rgba(33, 9, 59, 0.68)) !important;
+            border: 1px solid rgba(255, 46, 147, 0.3) !important;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(0, 245, 212, 0.15) !important;
+        }
+
+        body.theme-gta6 .project-card {
+            background: linear-gradient(155deg, rgba(18, 6, 38, 0.88), rgba(44, 10, 74, 0.7)) !important;
+            border: 1px solid rgba(0, 245, 212, 0.35) !important;
+        }
+
+        body.theme-gta6 .holiday-banner,
+        body.theme-gta6 #admin-apology-banner,
+        body.theme-gta6 #notif-permission-banner {
+            background: linear-gradient(135deg, rgba(255, 46, 147, 0.18), rgba(0, 245, 212, 0.12)) !important;
+            border: 1px solid rgba(0, 245, 212, 0.4) !important;
+            box-shadow: 0 10px 30px rgba(255, 46, 147, 0.2) !important;
+        }
+
+        /* Attendance & Marks Summary Cards + Subject Cards (overriding JS inline styles cleanly) */
+        body.theme-gta6 #attendance-list > .glass-card:first-child,
+        body.theme-gta6 #marks-list > .glass-card:first-child {
+            background: linear-gradient(135deg, #210542 0%, #6d0e67 48%, #cf1b74 84%, #ff7b54 100%) !important;
+            border: 1.5px solid rgba(0, 245, 212, 0.5) !important;
+            box-shadow: 0 18px 42px rgba(255, 46, 147, 0.34), 0 0 24px rgba(0, 245, 212, 0.18) !important;
+        }
+
+        body.theme-gta6 #attendance-view .view-header button,
+        body.theme-gta6 #marks-view .view-header button {
+            background: linear-gradient(135deg, rgba(255, 46, 147, 0.22), rgba(0, 245, 212, 0.16)) !important;
+            border: 1px solid rgba(0, 245, 212, 0.45) !important;
+            color: #00f5d4 !important;
+        }
+
+        /* Timetable & Calendar */
+        body.theme-gta6 .day-btn,
+        body.theme-gta6 .tab-btn {
+            background: rgba(18, 6, 38, 0.8);
+            border: 1px solid rgba(255, 46, 147, 0.25);
+            color: #cbb0eb;
+            font-family: 'Chakra Petch', 'Montserrat', sans-serif;
+            letter-spacing: 0.7px;
+        }
+
+        body.theme-gta6 .day-btn.active,
+        body.theme-gta6 .tab-btn.active,
+        body.theme-gta6 .tab-btn:hover {
+            background: linear-gradient(135deg, #ff2e93, #ff7b54);
+            color: #ffffff;
+            border-color: #ffd166;
+            box-shadow: 0 6px 20px rgba(255, 46, 147, 0.45);
+        }
+
+        body.theme-gta6 .tt-card {
+            background: linear-gradient(145deg, rgba(19, 6, 39, 0.86), rgba(34, 9, 61, 0.74));
+            border: 1px solid rgba(0, 245, 212, 0.25);
+        }
+
+        body.theme-gta6 .tt-card::before {
+            background: linear-gradient(180deg, #00f5d4, #00b4d8);
+            width: 5px;
+        }
+
+        body.theme-gta6 .tt-lab-card::before {
+            background: linear-gradient(180deg, #ff2e93, #ff7b54);
+        }
+
+        body.theme-gta6 .active-highlight {
+            border: 2px solid #00f5d4 !important;
+            box-shadow: 0 0 24px rgba(0, 245, 212, 0.4), 0 0 18px rgba(255, 46, 147, 0.3) !important;
+        }
+
+        body.theme-gta6 .active-badge {
+            background: linear-gradient(135deg, #00f5d4, #ff2e93);
+            color: #090218;
+            font-family: 'Chakra Petch', monospace;
+            font-weight: 800;
+        }
+
+        body.theme-gta6 .calendar-glass-container {
+            background: linear-gradient(160deg, rgba(16, 5, 34, 0.88), rgba(38, 9, 64, 0.74)) !important;
+            border: 1px solid rgba(0, 245, 212, 0.3) !important;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 46, 147, 0.16) !important;
+        }
+
+        body.theme-gta6 .cal-day {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 46, 147, 0.16);
+        }
+
+        body.theme-gta6 .cal-day:hover {
+            background: rgba(255, 46, 147, 0.2);
+            border-color: #00f5d4;
+            box-shadow: 0 8px 20px rgba(0, 245, 212, 0.25);
+        }
+
+        body.theme-gta6 .cal-day.today {
+            background: linear-gradient(135deg, #ff2e93, #ff7b54) !important;
+            color: #ffffff !important;
+            border-color: #ffd166 !important;
+            box-shadow: 0 0 18px rgba(255, 46, 147, 0.65) !important;
+        }
+
+        body.theme-gta6 .planner-holiday {
+            border: 2px solid #00f5d4 !important;
+            box-shadow: 0 0 12px rgba(0, 245, 212, 0.5) !important;
+        }
+
+        body.theme-gta6 .planner-day-order {
+            border: 2px solid #ff2e93 !important;
+            box-shadow: 0 0 12px rgba(255, 46, 147, 0.55) !important;
+        }
+
+        /* Buttons, Inputs, Back Buttons */
+        body.theme-gta6 .btn-primary,
+        body.theme-gta6 .action-btn,
+        body.theme-gta6 .login-auth-btn {
+            background: linear-gradient(135deg, #ff2e93 0%, #ff7b54 100%) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 209, 102, 0.4) !important;
+            box-shadow: 0 8px 24px rgba(255, 46, 147, 0.4) !important;
+            font-family: 'Chakra Petch', 'Montserrat', sans-serif !important;
+            letter-spacing: 0.9px;
+        }
+
+        body.theme-gta6 .back-btn {
+            background: rgba(22, 7, 44, 0.85);
+            border: 1px solid rgba(0, 245, 212, 0.35);
+            color: #00f5d4;
+        }
+        body.theme-gta6 .back-btn:hover {
+            border-color: #ff2e93;
+            color: #ff85c0;
+        }
+
+        body.theme-gta6 input,
+        body.theme-gta6 select,
+        body.theme-gta6 textarea {
+            background: rgba(11, 4, 24, 0.72) !important;
+            border: 1px solid rgba(255, 46, 147, 0.28) !important;
+            color: #fff8fc !important;
+        }
+
+        body.theme-gta6 input:focus,
+        body.theme-gta6 select:focus,
+        body.theme-gta6 textarea:focus {
+            border-color: #00f5d4 !important;
+            box-shadow: 0 0 0 2px rgba(0, 245, 212, 0.25) !important;
+        }
+
+        /* Modals & Dialogs */
+        body.theme-gta6 .sync-confirm-card,
+        body.theme-gta6 .sync-modal-content,
+        body.theme-gta6 .themes-modal-card,
+        body.theme-gta6 .modal-content,
+        body.theme-gta6 .music-upload-modal,
+        body.theme-gta6 #cal-event-details {
+            background: linear-gradient(160deg, rgba(16, 6, 36, 0.96), rgba(32, 8, 56, 0.94)) !important;
+            border: 1px solid rgba(255, 46, 147, 0.38) !important;
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.85), 0 0 32px rgba(0, 245, 212, 0.16) !important;
+        }
+
+        /* Login View in GTA 6 Theme */
+        body.theme-gta6 .login-grid-bg {
+            background-image:
+                linear-gradient(rgba(0, 245, 212, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 46, 147, 0.08) 1px, transparent 1px);
+        }
+        body.theme-gta6 .login-card-enhanced {
+            background: linear-gradient(160deg, rgba(20, 6, 44, 0.82), rgba(44, 10, 74, 0.65)) !important;
+            border: 1px solid rgba(255, 46, 147, 0.4) !important;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 46, 147, 0.2) !important;
+        }
+        body.theme-gta6 .login-card-enhanced::before {
+            background: linear-gradient(90deg, transparent, #00f5d4, #ff2e93, transparent) !important;
+        }
+        body.theme-gta6 .login-logo-ring {
+            background: rgba(255, 46, 147, 0.14);
+            border-color: rgba(0, 245, 212, 0.45);
+            box-shadow: 0 0 32px rgba(255, 46, 147, 0.35);
+        }
+        body.theme-gta6 .login-headline {
+            font-family: 'Anton', 'Montserrat', sans-serif;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #ffffff, #ff85c0, #00f5d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Music Lounge -> VICE CITY FM Skin */
+        body.theme-gta6 #music-view {
+            --levyra-canvas-dark: #070212;
+            --levyra-border: rgba(255, 46, 147, 0.25);
+            --levyra-border-hover: rgba(0, 245, 212, 0.55);
+            background: linear-gradient(180deg, #070212 0%, #15052b 60%, #1f0636 100%) !important;
+        }
+
+        body.theme-gta6 .levyra-halo-1 {
+            background: radial-gradient(circle, rgba(255, 46, 147, 0.34) 0%, rgba(255, 123, 84, 0.12) 50%, transparent 70%) !important;
+        }
+        body.theme-gta6 .levyra-halo-2 {
+            background: radial-gradient(circle, rgba(0, 245, 212, 0.26) 0%, rgba(157, 78, 221, 0.1) 50%, transparent 70%) !important;
+        }
+        body.theme-gta6 #music-screen-title::before {
+            content: 'VICE FM • ';
+            color: #00f5d4;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 0.88rem;
+            letter-spacing: 1.5px;
+            vertical-align: middle;
+        }
+        body.theme-gta6 .levyra-bottom-dock,
+        body.theme-gta6 .music-player-bar {
+            background: rgba(16, 5, 36, 0.88) !important;
+            border: 1px solid rgba(255, 46, 147, 0.4) !important;
+            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.8), 0 0 22px rgba(255, 46, 147, 0.22) !important;
+        }
+        body.theme-gta6 .charts-segment-pill.active,
+        body.theme-gta6 .levyra-dock-item.active {
+            background: linear-gradient(135deg, #ff2e93, #ff7b54) !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 16px rgba(255, 46, 147, 0.55) !important;
+        }
+        body.theme-gta6 .music-quick-card {
+            background: linear-gradient(145deg, rgba(24, 7, 46, 0.85), rgba(45, 10, 74, 0.65)) !important;
+            border: 1px solid rgba(0, 245, 212, 0.28) !important;
+        }
+
+        /* Chat, PWA Install Card & Footer */
+        body.theme-gta6 #class-chat-history,
+        body.theme-gta6 .liquid-glass,
+        body.theme-gta6 #pwa-install-bottom-bar {
+            background: rgba(16, 6, 34, 0.9) !important;
+            border: 1px solid rgba(255, 46, 147, 0.35) !important;
+        }
+
+        body.theme-gta6 .footer {
+            border-top-color: rgba(255, 46, 147, 0.3);
+        }
+        body.theme-gta6 .view-counter-box {
+            background: rgba(18, 6, 38, 0.85);
+            border: 1px solid rgba(0, 245, 212, 0.35);
+            width: fit-content;
+            margin: 0 auto 14px auto;
+        }
+        body.theme-gta6 .developer-credit strong {
+            color: #00f5d4;
+            text-shadow: 0 0 10px rgba(0, 245, 212, 0.5);
+        }
+
+        /* Ensure main content sits cleanly above atmosphere layer */
+        body.theme-gta6 #main-content {
+            position: relative;
+            z-index: 2;
+        }
+    </style>
 </head>
 
 <body>
+    <script>
+        if (document.documentElement.classList.contains('theme-gta6')) {
+            document.body.classList.add('theme-gta6');
+        }
+    </script>
+
+    <!-- GTA 6 (Vice City / Leonida) Global Atmosphere Layer (visible ONLY in theme-gta6) -->
+    <div id="gta6-atmosphere-layer" aria-hidden="true">
+        <div class="gta6-bg-sun"></div>
+        <div class="gta6-bg-horizon-grid"></div>
+        <svg class="gta6-bg-skyline" viewBox="0 0 1440 210" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="gtaSkylineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#280848" stop-opacity="0.75"/>
+                    <stop offset="100%" stop-color="#070212" stop-opacity="0.98"/>
+                </linearGradient>
+            </defs>
+            <path d="M0,210 L0,148 L42,148 L42,114 L88,114 L88,136 L124,136 L124,84 L168,84 L168,142 L212,142 L212,102 L262,102 L262,155 L320,155 L320,124 L374,124 L374,74 L416,74 L416,138 L470,138 L470,118 L528,118 L528,158 L610,158 L610,132 L660,132 L660,92 L704,92 L704,146 L768,146 L768,112 L826,112 L826,154 L902,154 L902,120 L954,120 L954,68 L1002,68 L1002,132 L1068,132 L1068,104 L1120,104 L1120,144 L1194,144 L1194,88 L1244,88 L1244,126 L1312,126 L1312,96 L1370,96 L1370,140 L1440,140 L1440,210 Z" fill="url(#gtaSkylineGrad)"/>
+            <rect x="138" y="96" width="6" height="6" fill="#00f5d4" opacity="0.65"/>
+            <rect x="150" y="110" width="6" height="6" fill="#ff2e93" opacity="0.65"/>
+            <rect x="388" y="88" width="8" height="8" fill="#ffd166" opacity="0.65"/>
+            <rect x="676" y="106" width="7" height="7" fill="#00f5d4" opacity="0.65"/>
+            <rect x="968" y="84" width="8" height="8" fill="#ff2e93" opacity="0.7"/>
+            <rect x="982" y="104" width="6" height="6" fill="#00f5d4" opacity="0.65"/>
+            <rect x="1210" y="102" width="7" height="7" fill="#ffd166" opacity="0.65"/>
+            <rect x="1328" y="112" width="6" height="6" fill="#ff2e93" opacity="0.65"/>
+        </svg>
+        <svg class="gta6-bg-palm-left" viewBox="0 0 220 280" fill="#090218">
+            <path d="M 16 280 Q 48 182 88 86 L 100 91 Q 64 188 38 280 Z"/>
+            <path d="M 94 88 C 60 54 18 58 -14 88 C 24 76 58 80 90 95 Z"/>
+            <path d="M 94 86 C 72 42 36 22 4 24 C 42 40 70 62 90 88 Z"/>
+            <path d="M 96 88 C 110 40 144 16 178 24 C 146 38 118 62 98 92 Z"/>
+            <path d="M 96 90 C 134 72 174 84 198 112 C 160 98 128 94 94 96 Z"/>
+            <path d="M 90 94 C 52 94 18 114 -4 142 C 28 124 60 110 92 98 Z"/>
+        </svg>
+        <svg class="gta6-bg-palm-right" viewBox="0 0 220 280" fill="#090218">
+            <path d="M 204 280 Q 172 182 132 86 L 120 91 Q 156 188 182 280 Z"/>
+            <path d="M 126 88 C 160 54 202 58 234 88 C 196 76 162 80 130 95 Z"/>
+            <path d="M 126 86 C 148 42 184 22 216 24 C 178 40 150 62 130 88 Z"/>
+            <path d="M 124 88 C 110 40 76 16 42 24 C 74 38 102 62 122 92 Z"/>
+            <path d="M 124 90 C 86 72 46 84 22 112 C 60 98 92 94 126 96 Z"/>
+            <path d="M 130 94 C 168 94 202 114 224 142 C 192 124 160 110 128 98 Z"/>
+        </svg>
+        <div class="gta6-bg-scanlines"></div>
+    </div>
+
+    <!-- GTA 6 Exact YouTube Intro Transition Overlay (OEuYdv4-yqI) -->
+    <div id="gta6-transition-overlay">
+        <div class="gta6-yt-stage" id="gta6-yt-stage">
+            <div class="gta6-yt-mount" id="gta6-yt-mount"></div>
+            <div class="gta6-yt-vignette"></div>
+            <div class="gta6-yt-shield" onclick="handleGta6StageTap()"></div>
+            <div class="gta6-yt-veil" id="gta6-yt-veil">
+                <div class="gta6-yt-veil-stars" aria-hidden="true">&#9733; &#9733; &#9733; &#9733; &#9733; &#9733;</div>
+                <div id="gta6-yt-veil-msg" style="font-family:'Chakra Petch',monospace;font-size:11px;letter-spacing:2px;color:rgba(255,255,255,0.65);text-transform:uppercase;">Loading GTA 6 Intro...</div>
+                <button type="button" id="gta6-yt-tap-play" class="gta6-yt-ctrl-btn" style="display:none;pointer-events:auto;" onclick="event.stopPropagation(); retryGta6YtPlay();">&#9654; Tap to Play Intro</button>
+            </div>
+        </div>
+
+        <div class="gta6-fallback-stage" id="gta6-fallback-stage">
+            <div class="gta6-trans-sky"></div>
+            <div class="gta6-trans-sun"></div>
+            <div class="gta6-trans-beam left"></div>
+            <div class="gta6-trans-beam right"></div>
+            <div class="gta6-trans-grid"></div>
+            <svg class="gta6-trans-palms" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice">
+                <path d="M0,700 L0,590 L68,590 L68,530 L124,530 L124,565 L186,565 L186,490 L240,490 L240,575 L315,575 L315,540 L375,540 L375,610 L825,610 L825,535 L895,535 L895,485 L955,485 L955,565 L1035,565 L1035,520 L1100,520 L1100,580 L1200,580 L1200,700 Z" fill="#070112" opacity="0.86"/>
+            </svg>
+            <div class="gta6-trans-scanlines"></div>
+            <div class="gta6-siren-flash" aria-hidden="true"></div>
+            <div class="gta6-logo-slam-flash" aria-hidden="true"></div>
+            <div class="gta6-trans-center">
+                <div class="gta6-trans-vi-wrap">
+                    <svg width="136" height="136" viewBox="0 0 512 512">
+                        <defs>
+                            <linearGradient id="gtaTransViFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ffffff"/>
+                                <stop offset="45%" stop-color="#ffd1eb"/>
+                                <stop offset="80%" stop-color="#ff5cad"/>
+                                <stop offset="100%" stop-color="#ffb703"/>
+                            </linearGradient>
+                            <linearGradient id="gtaTransViStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#00f5d4"/>
+                                <stop offset="55%" stop-color="#ff2e93"/>
+                                <stop offset="100%" stop-color="#ffd166"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M 92 104 L 182 104 L 236 286 L 290 104 L 378 104 L 274 398 L 198 398 Z" fill="url(#gtaTransViFill)" stroke="url(#gtaTransViStroke)" stroke-width="10" stroke-linejoin="round"/>
+                        <path d="M 366 104 L 444 104 L 444 398 L 366 398 Z" fill="url(#gtaTransViFill)" stroke="url(#gtaTransViStroke)" stroke-width="10" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="gta6-trans-kicker">GRAND THEFT AUTO • VICE EDITION</div>
+                <h2 class="gta6-trans-headline">WELCOME TO LEONIDA</h2>
+                <div class="gta6-trans-stars" aria-hidden="true">
+                    <span class="gta6-trans-star">&#9733;</span>
+                    <span class="gta6-trans-star">&#9733;</span>
+                    <span class="gta6-trans-star">&#9733;</span>
+                    <span class="gta6-trans-star">&#9733;</span>
+                    <span class="gta6-trans-star">&#9733;</span>
+                </div>
+                <div class="gta6-trans-loader-wrap">
+                    <div class="gta6-trans-loader-bar"><div class="gta6-trans-loader-fill"></div></div>
+                    <div class="gta6-trans-loader-label">
+                        <span id="gta6-trans-status">LOADING VICE CITY HUD...</span>
+                        <span>VI // 100%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gta6-yt-hud-actions">
+            <button type="button" id="gta6-yt-unmute-btn" class="gta6-yt-ctrl-btn" style="display:none;" onclick="unmuteGta6YtIntro()">&#128266; Tap for Audio</button>
+            <button type="button" id="gta6-yt-skip-btn" class="gta6-yt-ctrl-btn" style="margin-left:auto;" onclick="skipGta6Transition()">Skip Intro &rarr;</button>
+        </div>
+        <div class="gta6-yt-progress-track"><div class="gta6-yt-progress-fill" id="gta6-yt-progress-fill"></div></div>
+    </div>
+
+    <!-- Smooth Restore Transition Overlay (Back to SRM Student Hub Default) -->
+    <div id="srm-restore-overlay">
+        <img src="images/app-icon.svg" alt="SRM Student Hub" style="width:76px;height:76px;border-radius:20px;box-shadow:0 0 32px rgba(245,158,11,0.5);">
+        <div style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.15rem;letter-spacing:2.5px;color:#ffffff;text-transform:uppercase;">SRM <span style="color:#f59e0b;">STUDENT HUB</span></div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:0.75rem;color:#a1a1aa;letter-spacing:1.4px;text-transform:uppercase;">Restoring Default Experience...</div>
+    </div>
+
+    <!-- THEMES PICKER MODAL -->
+    <div id="themes-modal" class="depth-blur-overlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:25500; justify-content:center; align-items:center;" onclick="if(event.target===this) closeThemesModal()">
+        <div class="themes-modal-card">
+            <!-- Modal Header -->
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <div style="width:42px; height:42px; border-radius:13px; background:linear-gradient(135deg, rgba(245,158,11,0.18), rgba(255,46,147,0.22)); display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14);">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2.5a9.5 9.5 0 0 0 0 19c1.38 0 2.5-1.12 2.5-2.5 0-.65-.24-1.24-.65-1.69-.39-.42-.6-.98-.6-1.56 0-1.24 1.01-2.25 2.25-2.25H18a3.5 3.5 0 0 0 3.5-3.5C21.5 5.65 17.24 2.5 12 2.5Z"/>
+                            <circle cx="7.5" cy="10.5" r="1.25" fill="#f59e0b" stroke="none"/>
+                            <circle cx="10.5" cy="7" r="1.25" fill="#ff2e93" stroke="none"/>
+                            <circle cx="15" cy="7.5" r="1.25" fill="#00f5d4" stroke="none"/>
+                            <circle cx="7.8" cy="14.8" r="1.25" fill="#a855f7" stroke="none"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 style="margin:0; font-family:'Montserrat',sans-serif; font-size:1.18rem; font-weight:800; color:#fff; letter-spacing:-0.2px;">Themes</h3>
+                        <p style="margin:2px 0 0 0; font-size:11.5px; color:var(--text-sub);">Transform the entire SRM Student Hub UI</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeThemesModal()" style="background:rgba(255,255,255,0.08); border:none; border-radius:50%; width:34px; height:34px; color:var(--text-sub); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background 0.2s;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <!-- Theme Cards Grid -->
+            <div class="themes-modal-grid">
+                <!-- Card 1: SRM Student Hub (Default) -->
+                <button type="button" id="theme-card-default" class="theme-choice-card is-active" data-theme-id="default" onclick="selectUiTheme('default')">
+                    <div class="theme-preview-banner theme-preview-srm">
+                        <div class="theme-preview-srm-mini-ui">
+                            <div class="theme-preview-srm-bar"></div>
+                            <div class="theme-preview-srm-lines">
+                                <span style="width:88%;"></span>
+                                <span style="width:62%;"></span>
+                                <span style="width:74%;"></span>
+                            </div>
+                        </div>
+                        <div class="theme-card-logo-badge" style="border-color:rgba(245,158,11,0.48);">
+                            <img src="images/app-icon.svg" alt="SRM Student Hub Logo">
+                        </div>
+                    </div>
+                    <div class="theme-card-body">
+                        <div class="theme-card-title-row">
+                            <h4 class="theme-card-name">SRM Student Hub</h4>
+                            <span class="theme-badge-pill" style="background:rgba(245,158,11,0.16); color:#fbbf24; border:1px solid rgba(245,158,11,0.35);">Default</span>
+                        </div>
+                        <p class="theme-card-desc">Signature obsidian glassmorphism, SRM gold accents &amp; daily hero ID cards.</p>
+                        <div class="theme-card-footer">
+                            <div class="theme-swatches">
+                                <span class="theme-swatch-dot" style="background:#0a0a0c;"></span>
+                                <span class="theme-swatch-dot" style="background:#f59e0b;"></span>
+                                <span class="theme-swatch-dot" style="background:#8a2be2;"></span>
+                                <span class="theme-swatch-dot" style="background:#10b981;"></span>
+                            </div>
+                            <span class="theme-action-status" id="theme-status-default">Active</span>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Card 2: GTA 6 (Vice City / Leonida) -->
+                <button type="button" id="theme-card-gta6" class="theme-choice-card" data-theme-id="gta6" onclick="selectUiTheme('gta6')">
+                    <div class="theme-preview-banner theme-preview-gta6">
+                        <div class="theme-preview-gta6-sun"></div>
+                        <svg class="theme-preview-gta6-palms" viewBox="0 0 320 120" preserveAspectRatio="none">
+                            <path d="M0,120 L0,94 L22,94 L22,74 L46,74 L46,88 L74,88 L74,64 L96,64 L96,98 L160,98 L160,82 L190,82 L190,104 L250,104 L250,70 L276,70 L276,88 L320,88 L320,120 Z" fill="#090118" opacity="0.82"/>
+                            <path d="M276 120 Q262 78 242 42 L236 44 Q252 80 264 120 Z" fill="#080115"/>
+                            <path d="M240 43 C262 28 286 30 304 44 C282 38 262 40 242 47 Z" fill="#080115"/>
+                            <path d="M240 42 C252 20 272 10 292 12 C270 22 254 34 242 44 Z" fill="#080115"/>
+                            <path d="M238 43 C232 20 212 10 192 14 C212 22 226 34 236 45 Z" fill="#080115"/>
+                        </svg>
+                        <span class="theme-preview-gta6-tag">Leonida • Vice</span>
+                        <div class="theme-card-logo-badge" style="border-color:rgba(0,245,212,0.55); box-shadow:0 0 18px rgba(255,46,147,0.5);">
+                            <img src="images/themes/gta6-logo.svg" alt="GTA 6 Logo">
+                        </div>
+                    </div>
+                    <div class="theme-card-body">
+                        <div class="theme-card-title-row">
+                            <h4 class="theme-card-name">GTA 6</h4>
+                            <span class="theme-badge-pill" style="background:rgba(255,46,147,0.18); color:#ff77ba; border:1px solid rgba(255,46,147,0.4);">Vice Edition</span>
+                        </div>
+                        <p class="theme-card-desc">Full Leonida sunset UI, Wanted Star HUD, Vice FM music lounge &amp; neon pass.</p>
+                        <div class="theme-card-footer">
+                            <div class="theme-swatches">
+                                <span class="theme-swatch-dot" style="background:#090218;"></span>
+                                <span class="theme-swatch-dot" style="background:#ff2e93;"></span>
+                                <span class="theme-swatch-dot" style="background:#00f5d4;"></span>
+                                <span class="theme-swatch-dot" style="background:#ff8c42;"></span>
+                            </div>
+                            <span class="theme-action-status" id="theme-status-gta6">Select</span>
+                        </div>
+                    </div>
+                </button>
+            </div>
+
+            <button type="button" onclick="closeThemesModal()" style="width:100%; padding:13px; border-radius:14px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); color:#ffffff; font-family:'Montserrat',sans-serif; font-weight:800; font-size:13px; cursor:pointer; transition:all 0.2s;">Close</button>
+        </div>
+    </div>
     <!-- Crawlable SEO Semantic Header for Bravebot, Bingbot, Googlebot & Screen Readers -->
     <header class="sr-only" style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0;">
         <h1>SRM Student Hub - #1 SRMIST Academia Attendance, CGPA & Timetable Portal</h1>
@@ -5421,7 +7277,7 @@
         </div>
     </div>
 
-    <!-- Movies View -->
+    <!-- Movies View (bCine / Movies Hub) -->
     <div id="movies-view" class="app-view">
         <div class="top-nav" style="background: rgba(10, 10, 12, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: nowrap; height: 56px; padding: 0 16px; flex-shrink: 0; z-index: 10;">
             <!-- Left: Back Button & Title -->
@@ -5430,24 +7286,40 @@
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
                 </div>
                 <div>
-                    <h2 style="font-size: 1.15rem; font-weight: 800; color: #fff; letter-spacing: -0.5px; margin: 0; line-height: 1.2;">Movies Hub</h2>
+                    <h2 style="font-size: 1.15rem; font-weight: 800; color: #fff; letter-spacing: -0.5px; margin: 0; line-height: 1.2;">bCine Movies Hub</h2>
                 </div>
             </div>
 
-            <!-- Right: Refresh Button -->
+            <!-- Right: Open in New Tab + Refresh Buttons -->
             <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+                <a href="https://freekz.to/" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 10px; background: linear-gradient(135deg, #f59e0b, #ef4444); color: #000; font-weight: 800; font-size: 0.8rem; text-decoration: none; box-shadow: 0 2px 10px rgba(245,158,11,0.3); transition: transform 0.15s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='none'">
+                    <span>Open bCine</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
                 <button type="button" onclick="reloadMoviesIframe()" title="Refresh" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; cursor: pointer;">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
                 </button>
             </div>
         </div>
-        <div style="flex: 1; width: 100%; height: calc(100% - 56px); position: relative; padding: 0; margin: 0; background: #000; overflow: hidden;">
-            <iframe id="movies-iframe" 
-                    src="https://freekz.to/" 
-                    style="width: 100%; height: 100%; border: none; display: block;" 
-                    allow="fullscreen; autoplay; picture-in-picture; encrypted-media" 
-                    allowfullscreen>
-            </iframe>
+        <div style="flex: 1; width: 100%; height: calc(100% - 56px); position: relative; padding: 0; margin: 0; background: #000; overflow: hidden; display: flex; flex-direction: column;">
+            <!-- Notice banner explaining bCine launch -->
+            <div style="background: rgba(245, 158, 11, 0.12); border-bottom: 1px solid rgba(245, 158, 11, 0.25); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; z-index: 5;">
+                <div style="font-size: 0.8rem; color: #fbbf24; line-height: 1.3;">
+                    <strong style="color: #fff;">bCine Stream:</strong> If preview is blocked by browser cross-origin policy, tap <strong>Launch bCine</strong> for full-screen playback.
+                </div>
+                <a href="https://freekz.to/" target="_blank" rel="noopener noreferrer" style="white-space: nowrap; font-size: 0.8rem; font-weight: 800; color: #000; background: linear-gradient(135deg, #fbbf24, #f59e0b); padding: 6px 14px; border-radius: 8px; text-decoration: none; display: flex; align-items: center; gap: 4px;">
+                    <span>Launch bCine</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+            </div>
+            <div style="flex: 1; position: relative; width: 100%; height: 100%;">
+                <iframe id="movies-iframe" 
+                        src="https://freekz.to/" 
+                        style="width: 100%; height: 100%; border: none; display: block;" 
+                        allow="fullscreen; autoplay; picture-in-picture; encrypted-media" 
+                        allowfullscreen>
+                </iframe>
+            </div>
         </div>
     </div>
 
@@ -5612,6 +7484,21 @@
                 <div class="icon-btn" style="width:32px;height:32px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
                 <span>Settings</span>
             </button>
+            <button id="themesBtn" class="fab-item" onclick="openThemesModal(); toggleFabMenu();" title="Themes">
+                <div class="icon-btn themes-fab-icon" style="width:32px;height:32px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="fill:none;">
+                        <path d="M12 2.5a9.5 9.5 0 0 0 0 19c1.38 0 2.5-1.12 2.5-2.5 0-.65-.24-1.24-.65-1.69-.39-.42-.6-.98-.6-1.56 0-1.24 1.01-2.25 2.25-2.25H18a3.5 3.5 0 0 0 3.5-3.5C21.5 5.65 17.24 2.5 12 2.5Z"/>
+                        <circle cx="7.5" cy="10.5" r="1.25" fill="#f59e0b" stroke="none"/>
+                        <circle cx="10.5" cy="7" r="1.25" fill="#ff2e93" stroke="none"/>
+                        <circle cx="15" cy="7.5" r="1.25" fill="#00f5d4" stroke="none"/>
+                        <circle cx="7.8" cy="14.8" r="1.25" fill="#a855f7" stroke="none"/>
+                    </svg>
+                </div>
+                <span style="display:flex;align-items:center;gap:8px;">
+                    Themes
+                    <span id="fab-theme-pill" class="fab-theme-pill">SRM</span>
+                </span>
+            </button>
             <button class="fab-item" onclick="shareApp()" title="Share App">
                 <div class="icon-btn" style="width:32px;height:32px;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg></div>
                 <span>Share</span>
@@ -5648,8 +7535,27 @@
 
     <div id="main-content" class="content-visible">
         <div id="main-hub-brand-header" style="display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; margin-bottom: 20px;" onclick="document.querySelector('.nav-item').click();">
-            <img src="images/app-icon.svg" style="width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 4px 12px rgba(255,170,0,0.25);">
+            <img id="main-hub-brand-logo" src="images/app-icon.svg" style="width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 4px 12px rgba(255,170,0,0.25);">
             <h1 style="font-family: 'Montserrat', sans-serif; font-size: 1.35rem; font-weight: 900; margin: 0; background: linear-gradient(90deg, #ffffff, #aaaaaa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 0.5px;">SRM <span style="color: #ffaa00; -webkit-text-fill-color: initial;">HUB</span></h1>
+        </div>
+
+        <!-- GTA 6 Leonida Tactical HUD Strip (visible ONLY in theme-gta6) -->
+        <div id="gta6-hud-bar" aria-label="Vice City HUD Status">
+            <div class="gta6-hud-group">
+                <div class="gta6-wanted-stars" id="gta6-wanted-stars" title="Attendance Rating">
+                    <span class="star lit">&#9733;</span>
+                    <span class="star lit">&#9733;</span>
+                    <span class="star lit">&#9733;</span>
+                    <span class="star lit">&#9733;</span>
+                    <span class="star lit">&#9733;</span>
+                </div>
+                <span class="gta6-hud-chip vice" id="gta6-status-chip">VICE SAFE</span>
+                <span class="gta6-hud-chip" id="gta6-dayorder-hud">LEONIDA</span>
+            </div>
+            <div class="gta6-hud-group">
+                <span class="gta6-hud-chip cash" id="gta6-credits-hud">$ CR --</span>
+                <span class="gta6-hud-chip" id="gta6-clock-hud">00:00</span>
+            </div>
         </div>
 
         <div id="share-template">
@@ -5903,8 +7809,8 @@
                 <div class="action-card" onclick="switchView('movies-view')">
                     <div class="action-icon" style="color: #f59e0b;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg></div>
                     <div>
-                        <h4 class="action-title">Movies</h4>
-                        <p class="action-sub">Stream online</p>
+                        <h4 class="action-title">bCine Movies</h4>
+                        <p class="action-sub">Stream & watch online</p>
                     </div>
                 </div>
                 <div class="action-card" id="installQuickActionBtn" style="display: none;" onclick="openInstallModal()">
@@ -6444,17 +8350,63 @@
         </div>
 
         <div id="helper-view" class="app-view">
-            <div class="view-header" style="margin-bottom: 10px;">
-                <button class="back-btn" style="margin-bottom: 20px;" onclick="switchNav('home-view', document.querySelector('.nav-item'))">&#8592; Back to Home</button>
-                <h2 class="gallery-title" style="margin-bottom: 20px;">Study Helper</h2>
+            <div class="view-header" style="margin-bottom: 14px;">
+                <button class="back-btn" style="margin-bottom: 15px;" onclick="switchNav('home-view', document.querySelector('.nav-item'))">&#8592; Back to Home</button>
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
+                    <div>
+                        <h2 class="gallery-title" style="margin-bottom: 4px;">Study Helper</h2>
+                        <p class="subtitle" style="margin: 0; color: var(--text-sub); font-size: 0.88rem;">Notes, Previous Year Questions (PYQs) & Academic Calculators</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resource Switcher & Fast Links Bar -->
+            <div style="display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; align-items: center;">
+                <button type="button" id="tab-srmhelper-btn" onclick="switchHelperTab('srmhelper')" style="padding: 8px 16px; border-radius: 12px; font-weight: 700; font-size: 0.82rem; cursor: pointer; border: 1px solid var(--primary); background: rgba(255,170,0,0.18); color: var(--primary); transition: all 0.2s;">
+                    SRM Helper (Calculators & Tools)
+                </button>
+                <button type="button" id="tab-thehelpers-btn" onclick="switchHelperTab('thehelpers')" style="padding: 8px 16px; border-radius: 12px; font-weight: 700; font-size: 0.82rem; cursor: pointer; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color: var(--text-sub); transition: all 0.2s;">
+                    The Helpers (Notes & PYQs)
+                </button>
+                <div style="margin-left: auto; display: flex; gap: 8px;">
+                    <a id="helper-direct-link" href="https://srmhelper.pro" target="_blank" rel="noopener noreferrer" style="color: var(--text-main); font-size: 0.8rem; text-decoration: none; border: 1px solid var(--glass-border); padding: 7px 13px; border-radius: 10px; background: rgba(0,0,0,0.4); font-weight: bold; display: flex; align-items: center; gap: 5px; transition: all 0.2s;" onmouseover="this.style.background='var(--primary)'; this.style.color='#000';" onmouseout="this.style.background='rgba(0,0,0,0.4)'; this.style.color='var(--text-main)';">
+                        <span>Open Direct</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                    </a>
+                </div>
             </div>
             
-            <div class="image-card fade-in-up" style="padding: 0; overflow: hidden; border-radius: 20px; max-width: 1000px; margin: 0 auto; margin-bottom: 20px;">
-                <div style="background: rgba(255,170,0,0.1); padding: 15px; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
-                    <span style="font-family: 'Montserrat', sans-serif; font-weight: bold; color: var(--primary); font-size: 0.9rem; text-transform: uppercase;">The Helpers | Community Resources</span>
-                    <a href="https://thehelpers.vercel.app/semesters" target="_blank" style="color: var(--text-main); font-size: 0.8rem; text-decoration: none; border: 1px solid var(--glass-border); padding: 6px 12px; border-radius: 8px; background: rgba(0,0,0,0.3); font-weight: bold; transition: all 0.3s;" onmouseover="this.style.background='var(--primary)'; this.style.color='#000';" onmouseout="this.style.background='rgba(0,0,0,0.3)'; this.style.color='var(--text-main)';">Open Link ↗</a>
+            <div class="image-card fade-in-up" style="padding: 0; overflow: hidden; border-radius: 20px; max-width: 1000px; margin: 0 auto 20px auto; border: 1px solid var(--glass-border); background: #000;">
+                <div style="background: rgba(255,170,0,0.08); padding: 12px 18px; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                    <span id="helper-header-label" style="font-family: 'Montserrat', sans-serif; font-weight: bold; color: var(--primary); font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.5px;">SRM Helper Official</span>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <a href="https://thehelpers.tech/semesters" target="_blank" rel="noopener noreferrer" style="font-size: 0.75rem; color: #38bdf8; text-decoration: none; padding: 5px 11px; border-radius: 6px; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.25); font-weight: 700;">The Helpers Mirror ↗</a>
+                        <a href="https://srmhelper.pro" target="_blank" rel="noopener noreferrer" style="font-size: 0.75rem; color: #22c55e; text-decoration: none; padding: 5px 11px; border-radius: 6px; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.25); font-weight: 700;">SRM Helper Pro ↗</a>
+                    </div>
                 </div>
-                <iframe src="https://thehelpers.vercel.app/semesters" style="width: 100%; height: 72vh; border: none; background: #000;" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+                <iframe id="helper-iframe" src="https://srmhelper.pro" style="width: 100%; height: 74vh; border: none; background: #0a0a0c;" sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-modals"></iframe>
+            </div>
+
+            <!-- Fast Academic Quick-Cards for Community Resources -->
+            <div style="max-width: 1000px; margin: 0 auto 30px auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+                <a href="https://thehelpers.tech/semesters" target="_blank" rel="noopener noreferrer" class="image-card" style="padding: 18px; text-decoration: none; display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 16px; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+                    <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(56,189,248,0.15); display: flex; align-items: center; justify-content: center; color: #38bdf8; flex-shrink: 0;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                    </div>
+                    <div>
+                        <div style="font-weight: 800; font-size: 0.95rem; color: #fff;">The Helpers - Semester PYQs</div>
+                        <div style="font-size: 0.78rem; color: var(--text-sub); margin-top: 3px;">All 8 Semesters QP papers, syllabus and lecture slides</div>
+                    </div>
+                </a>
+                <a href="https://srmhelper.pro" target="_blank" rel="noopener noreferrer" class="image-card" style="padding: 18px; text-decoration: none; display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 16px; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+                    <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(255,170,0,0.15); display: flex; align-items: center; justify-content: center; color: #ffaa00; flex-shrink: 0;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="8" y1="14" x2="8" y2="14.01"/></svg>
+                    </div>
+                    <div>
+                        <div style="font-weight: 800; font-size: 0.95rem; color: #fff;">SRM Helper Pro - Calculators</div>
+                        <div style="font-size: 0.78rem; color: var(--text-sub); margin-top: 3px;">CGPA calculators, safe bunks and marks projection</div>
+                    </div>
+                </a>
             </div>
         </div>
 
@@ -7598,6 +9550,53 @@
             const frame = document.getElementById('movies-iframe');
             if (frame) {
                 frame.src = 'https://freekz.to/';
+            }
+            if (typeof triggerHaptic === 'function') triggerHaptic('light');
+        }
+
+        function switchHelperTab(tab) {
+            const iframe = document.getElementById('helper-iframe');
+            const label = document.getElementById('helper-header-label');
+            const directLink = document.getElementById('helper-direct-link');
+            const btnSrm = document.getElementById('tab-srmhelper-btn');
+            const btnThe = document.getElementById('tab-thehelpers-btn');
+
+            if (tab === 'srmhelper') {
+                if (iframe) iframe.src = 'https://srmhelper.pro';
+                if (label) label.innerText = 'SRM HELPER OFFICIAL';
+                if (directLink) {
+                    directLink.href = 'https://srmhelper.pro';
+                    const linkSpan = directLink.querySelector('span');
+                    if (linkSpan) linkSpan.innerText = 'Open Direct';
+                }
+                if (btnSrm) {
+                    btnSrm.style.background = 'rgba(255,170,0,0.18)';
+                    btnSrm.style.borderColor = 'var(--primary)';
+                    btnSrm.style.color = 'var(--primary)';
+                }
+                if (btnThe) {
+                    btnThe.style.background = 'rgba(255,255,255,0.05)';
+                    btnThe.style.borderColor = 'var(--glass-border)';
+                    btnThe.style.color = 'var(--text-sub)';
+                }
+            } else {
+                if (iframe) iframe.src = 'https://thehelpers.tech/semesters';
+                if (label) label.innerText = 'THE HELPERS | COMMUNITY RESOURCES';
+                if (directLink) {
+                    directLink.href = 'https://thehelpers.tech/semesters';
+                    const linkSpan = directLink.querySelector('span');
+                    if (linkSpan) linkSpan.innerText = 'Open Direct';
+                }
+                if (btnThe) {
+                    btnThe.style.background = 'rgba(56,189,248,0.18)';
+                    btnThe.style.borderColor = '#38bdf8';
+                    btnThe.style.color = '#38bdf8';
+                }
+                if (btnSrm) {
+                    btnSrm.style.background = 'rgba(255,255,255,0.05)';
+                    btnSrm.style.borderColor = 'var(--glass-border)';
+                    btnSrm.style.color = 'var(--text-sub)';
+                }
             }
             if (typeof triggerHaptic === 'function') triggerHaptic('light');
         }
@@ -9477,6 +11476,7 @@
                 if (homeCourseVal) homeCourseVal.innerText = workingAttData.length || '-';
                 const homeCreditVal = document.getElementById('home-credit-val');
                 if (homeCreditVal) homeCreditVal.innerText = totalCredits > 0 ? (Number.isInteger(totalCredits) ? totalCredits : totalCredits.toFixed(1)) : '-';
+                if (typeof updateGta6HudBar === 'function') updateGta6HudBar();
             } catch(e) {}
             // -----------------------------------
             
@@ -10596,8 +12596,11 @@
 
         function initApp() {
             try {
-                if (localStorage.getItem('srmTheme') === 'light') {
+                if (localStorage.getItem('srm_ui_theme') !== 'gta6' && localStorage.getItem('srmTheme') === 'light') {
                     document.body.classList.add('light-mode');
+                }
+                if (typeof initUiThemeSystem === 'function') {
+                    initUiThemeSystem();
                 }
 
                 const mainContent = document.getElementById('main-content');
@@ -14731,6 +16734,42 @@ function checkAndShowHolidayBanner(viewId) {
             const idCard = document.querySelector('.id-card');
             const themeArt = document.getElementById('id-theme-art');
             if (!idCard) return;
+
+            if ((localStorage.getItem('srm_ui_theme') || 'default') === 'gta6') {
+                idCard.dataset.theme = 'gta6';
+                if (themeArt) {
+                    themeArt.className = 'id-theme-art';
+                    themeArt.innerHTML = `
+                        <svg class="id-theme-gta6-badge" viewBox="0 0 180 180" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="idGtaSun" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffe066"/>
+                                    <stop offset="50%" stop-color="#ff7b54"/>
+                                    <stop offset="100%" stop-color="#ff2e93"/>
+                                </linearGradient>
+                                <linearGradient id="idGtaVi" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="60%" stop-color="#ffb3d9"/>
+                                    <stop offset="100%" stop-color="#00f5d4"/>
+                                </linearGradient>
+                                <clipPath id="idGtaSunClip">
+                                    <rect x="20" y="20" width="140" height="58"/>
+                                    <rect x="20" y="83" width="140" height="10"/>
+                                    <rect x="20" y="98" width="140" height="8"/>
+                                    <rect x="20" y="111" width="140" height="6"/>
+                                </clipPath>
+                            </defs>
+                            <circle cx="96" cy="84" r="56" fill="url(#idGtaSun)" clip-path="url(#idGtaSunClip)" opacity="0.88"/>
+                            <path d="M 48 54 L 78 54 L 96 108 L 114 54 L 142 54 L 108 138 L 82 138 Z" fill="url(#idGtaVi)" stroke="#00f5d4" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M 136 54 L 160 54 L 160 138 L 136 138 Z" fill="url(#idGtaVi)" stroke="#ff2e93" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M 38 148 Q 48 116 62 88 L 66 90 Q 54 118 46 148 Z" fill="#090218"/>
+                            <path d="M 64 90 C 50 78 32 80 18 92 C 34 86 48 88 62 93 Z" fill="#090218"/>
+                            <path d="M 64 89 C 54 70 40 62 24 64 C 40 70 52 80 62 90 Z" fill="#090218"/>
+                            <path d="M 65 90 C 70 70 84 60 98 64 C 84 70 72 80 66 91 Z" fill="#090218"/>
+                        </svg>`;
+                }
+                return;
+            }
             
             // Cycle theme on each app load (0 = Iron Man, 1 = F1, 2 = Spider-Man, 3 = Batman)
             if (window.currentSessionThemeIdx === undefined) {
@@ -20048,6 +22087,649 @@ function predictDateRangeUI() {
             setTimeout(checkAndShowNotificationBanner, 2000);
             setTimeout(initBackgroundPushService, 3500);
         });
+
+        // ================= THEMES & GTA 6 TRANSITION ENGINE =================
+        const UI_THEME_KEY = 'srm_ui_theme';
+        let _gta6TransTimers = [];
+        let _gta6TransActive = false;
+        let _gta6TransStartTs = 0;
+
+        function getActiveUiTheme() {
+            try {
+                return localStorage.getItem(UI_THEME_KEY) === 'gta6' ? 'gta6' : 'default';
+            } catch (e) {
+                return 'default';
+            }
+        }
+
+        function openThemesModal() {
+            const modal = document.getElementById('themes-modal');
+            if (!modal) return;
+            preloadGta5IntroAudio();
+            updateThemesModalUI();
+            modal.style.display = 'flex';
+            if (typeof playUiSound === 'function') playUiSound('tab');
+            if (typeof triggerHaptic === 'function') triggerHaptic('light');
+        }
+
+        function closeThemesModal() {
+            const modal = document.getElementById('themes-modal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        function updateThemesModalUI() {
+            const active = getActiveUiTheme();
+            const cardDefault = document.getElementById('theme-card-default');
+            const cardGta6 = document.getElementById('theme-card-gta6');
+            const statusDefault = document.getElementById('theme-status-default');
+            const statusGta6 = document.getElementById('theme-status-gta6');
+            const fabPill = document.getElementById('fab-theme-pill');
+
+            if (cardDefault) cardDefault.classList.toggle('is-active', active === 'default');
+            if (cardGta6) cardGta6.classList.toggle('is-active', active === 'gta6');
+            if (statusDefault) statusDefault.innerText = active === 'default' ? 'Active' : 'Select';
+            if (statusGta6) statusGta6.innerText = active === 'gta6' ? 'Active' : 'Enter Vice City';
+            if (fabPill) fabPill.innerText = active === 'gta6' ? 'VI' : 'SRM';
+        }
+
+        let _gta5IntroAudioEl = null;
+        let _gta5AudioBuffer = null;
+        let _gta5AudioSource = null;
+
+        function preloadGta5IntroAudio() {
+            try {
+                if (!_gta5IntroAudioEl) {
+                    _gta5IntroAudioEl = new Audio('/audio/gta5-intro.wav');
+                    _gta5IntroAudioEl.preload = 'auto';
+                }
+                if (!_gta5AudioBuffer && window.fetch && (window.AudioContext || window.webkitAudioContext)) {
+                    fetch('/audio/gta5-intro.wav')
+                        .then(r => r.ok ? r.arrayBuffer() : null)
+                        .then(buf => {
+                            if (!buf) return;
+                            const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+                            if (!window._srmAudioCtx) window._srmAudioCtx = new AudioCtxClass();
+                            return window._srmAudioCtx.decodeAudioData(buf);
+                        })
+                        .then(decoded => {
+                            if (decoded) _gta5AudioBuffer = decoded;
+                        })
+                        .catch(() => {});
+                }
+            } catch (e) {}
+        }
+
+        function stopGta5IntroSound() {
+            try {
+                if (_gta5AudioSource) {
+                    _gta5AudioSource.stop();
+                    _gta5AudioSource = null;
+                }
+            } catch (e) {}
+            try {
+                if (_gta5IntroAudioEl) {
+                    _gta5IntroAudioEl.pause();
+                    _gta5IntroAudioEl.currentTime = 0;
+                }
+            } catch (e) {}
+        }
+
+        // 0ms Web Audio fallback replicating car glass smash -> police siren -> Rockstar logo drop
+        function playGta5IntroSynthFallback() {
+            try {
+                const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtxClass) return;
+                if (!window._srmAudioCtx) window._srmAudioCtx = new AudioCtxClass();
+                const ctx = window._srmAudioCtx;
+                if (ctx.state === 'suspended') ctx.resume();
+                const now = ctx.currentTime;
+
+                // 1. Glass punch + shatter burst + crystal shards (0.00s - 0.55s)
+                const punch = ctx.createOscillator();
+                const pGain = ctx.createGain();
+                punch.type = 'sine';
+                punch.frequency.setValueAtTime(160, now);
+                punch.frequency.exponentialRampToValueAtTime(42, now + 0.09);
+                pGain.gain.setValueAtTime(0.38, now);
+                pGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+                punch.connect(pGain).connect(ctx.destination);
+                punch.start(now); punch.stop(now + 0.12);
+
+                const noiseLen = Math.floor(ctx.sampleRate * 0.45);
+                const noiseBuf = ctx.createBuffer(1, noiseLen, ctx.sampleRate);
+                const data = noiseBuf.getChannelData(0);
+                for (let i = 0; i < noiseLen; i++) data[i] = Math.random() * 2 - 1;
+                const noiseSrc = ctx.createBufferSource();
+                noiseSrc.buffer = noiseBuf;
+                const hp = ctx.createBiquadFilter();
+                hp.type = 'highpass';
+                hp.frequency.setValueAtTime(2600, now);
+                const nGain = ctx.createGain();
+                nGain.gain.setValueAtTime(0.42, now);
+                nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
+                noiseSrc.connect(hp).connect(nGain).connect(ctx.destination);
+                noiseSrc.start(now); noiseSrc.stop(now + 0.4);
+
+                for (let s = 0; s < 18; s++) {
+                    const tShard = now + 0.015 + Math.random() * 0.36;
+                    const osc = ctx.createOscillator();
+                    const sg = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(2800 + Math.random() * 5800, tShard);
+                    sg.gain.setValueAtTime(0.045, tShard);
+                    sg.gain.exponentialRampToValueAtTime(0.0001, tShard + 0.055);
+                    osc.connect(sg).connect(ctx.destination);
+                    osc.start(tShard); osc.stop(tShard + 0.06);
+                }
+
+                // 2. Police siren wail/yelp (0.32s - 2.15s)
+                const sirenOsc = ctx.createOscillator();
+                const sirenFilter = ctx.createBiquadFilter();
+                const sirenGain = ctx.createGain();
+                sirenOsc.type = 'sawtooth';
+                sirenFilter.type = 'bandpass';
+                sirenFilter.frequency.setValueAtTime(1100, now + 0.32);
+                sirenFilter.Q.setValueAtTime(1.4, now + 0.32);
+                sirenOsc.frequency.setValueAtTime(590, now + 0.32);
+                sirenOsc.frequency.linearRampToValueAtTime(1120, now + 0.66);
+                sirenOsc.frequency.linearRampToValueAtTime(610, now + 0.96);
+                sirenOsc.frequency.linearRampToValueAtTime(1160, now + 1.24);
+                sirenOsc.frequency.linearRampToValueAtTime(630, now + 1.50);
+                sirenOsc.frequency.linearRampToValueAtTime(1190, now + 1.84);
+                sirenOsc.frequency.linearRampToValueAtTime(660, now + 2.18);
+                sirenGain.gain.setValueAtTime(0.0001, now + 0.32);
+                sirenGain.gain.linearRampToValueAtTime(0.16, now + 0.56);
+                sirenGain.gain.setValueAtTime(0.15, now + 1.66);
+                sirenGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.18);
+                sirenOsc.connect(sirenFilter).connect(sirenGain).connect(ctx.destination);
+                sirenOsc.start(now + 0.32); sirenOsc.stop(now + 2.20);
+
+                // 3. Rockstar logo sub-boom + low chord (1.68s - 2.85s)
+                const sub = ctx.createOscillator();
+                const subGain = ctx.createGain();
+                sub.type = 'sine';
+                sub.frequency.setValueAtTime(120, now + 1.68);
+                sub.frequency.exponentialRampToValueAtTime(36, now + 2.22);
+                subGain.gain.setValueAtTime(0.45, now + 1.68);
+                subGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.55);
+                sub.connect(subGain).connect(ctx.destination);
+                sub.start(now + 1.68); sub.stop(now + 2.60);
+            } catch (e) {}
+        }
+
+        function playGta5IntroSound() {
+            try {
+                if (localStorage.getItem('srm_sound_effects') === 'false') return;
+                if (typeof isMusicActiveOrInLounge === 'function' && isMusicActiveOrInLounge()) return;
+                stopGta5IntroSound();
+
+                if (_gta5AudioBuffer && (window.AudioContext || window.webkitAudioContext)) {
+                    const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+                    if (!window._srmAudioCtx) window._srmAudioCtx = new AudioCtxClass();
+                    const ctx = window._srmAudioCtx;
+                    if (ctx.state === 'suspended') ctx.resume();
+                    const src = ctx.createBufferSource();
+                    src.buffer = _gta5AudioBuffer;
+                    const gain = ctx.createGain();
+                    gain.gain.setValueAtTime(0.92, ctx.currentTime);
+                    src.connect(gain).connect(ctx.destination);
+                    src.start(0);
+                    _gta5AudioSource = src;
+                    return;
+                }
+
+                if (!_gta5IntroAudioEl) {
+                    _gta5IntroAudioEl = new Audio('/audio/gta5-intro.wav');
+                }
+                _gta5IntroAudioEl.currentTime = 0;
+                _gta5IntroAudioEl.volume = 0.9;
+                const p = _gta5IntroAudioEl.play();
+                if (p && typeof p.catch === 'function') {
+                    p.catch(() => playGta5IntroSynthFallback());
+                }
+            } catch (e) {
+                playGta5IntroSynthFallback();
+            }
+        }
+
+        const GTA6_INTRO_YT_ID = 'OEuYdv4-yqI';
+        let _gta6YtPollInterval = null;
+        let _gta6YtIframe = null;
+        let _gta6YtStarted = false;
+        let _gta6YtAppliedUnderneath = false;
+        let _gta6YtFallbackTriggered = false;
+
+        function clearGta6TransitionTimers() {
+            _gta6TransTimers.forEach(id => clearTimeout(id));
+            _gta6TransTimers = [];
+            if (_gta6YtPollInterval) {
+                clearInterval(_gta6YtPollInterval);
+                _gta6YtPollInterval = null;
+            }
+        }
+
+        function cleanupGta6YtPlayer() {
+            const mount = document.getElementById('gta6-yt-mount');
+            if (mount) mount.innerHTML = '';
+            _gta6YtIframe = null;
+            _gta6YtStarted = false;
+            _gta6YtAppliedUnderneath = false;
+            _gta6YtFallbackTriggered = false;
+            const veil = document.getElementById('gta6-yt-veil');
+            if (veil) veil.classList.remove('hidden');
+            const tapPlay = document.getElementById('gta6-yt-tap-play');
+            if (tapPlay) tapPlay.style.display = 'none';
+            const unmuteBtn = document.getElementById('gta6-yt-unmute-btn');
+            if (unmuteBtn) unmuteBtn.style.display = 'none';
+            const fbStage = document.getElementById('gta6-fallback-stage');
+            if (fbStage) fbStage.classList.remove('active');
+            const prog = document.getElementById('gta6-yt-progress-fill');
+            if (prog) prog.style.width = '0%';
+        }
+
+        function postGta6YtCmd(func, args = []) {
+            try {
+                if (_gta6YtIframe && _gta6YtIframe.contentWindow) {
+                    _gta6YtIframe.contentWindow.postMessage(JSON.stringify({
+                        event: 'command',
+                        func: func,
+                        args: args
+                    }), '*');
+                }
+            } catch (e) {}
+        }
+
+        function unmuteGta6YtIntro() {
+            postGta6YtCmd('unMute', []);
+            postGta6YtCmd('setVolume', [100]);
+            const btn = document.getElementById('gta6-yt-unmute-btn');
+            if (btn) btn.style.display = 'none';
+        }
+
+        function retryGta6YtPlay() {
+            postGta6YtCmd('unMute', []);
+            postGta6YtCmd('setVolume', [100]);
+            postGta6YtCmd('playVideo', []);
+            const tapPlay = document.getElementById('gta6-yt-tap-play');
+            if (tapPlay) tapPlay.style.display = 'none';
+        }
+
+        function handleGta6StageTap() {
+            if (!_gta6TransActive) return;
+            if (!_gta6YtStarted) {
+                retryGta6YtPlay();
+            } else {
+                const unmuteBtn = document.getElementById('gta6-yt-unmute-btn');
+                if (unmuteBtn && unmuteBtn.style.display !== 'none') {
+                    unmuteGta6YtIntro();
+                }
+            }
+        }
+
+        function finishGta6Transition() {
+            if (!_gta6TransActive) return;
+            _gta6TransActive = false;
+            clearGta6TransitionTimers();
+            stopGta5IntroSound();
+            applyUiTheme('gta6');
+            const overlay = document.getElementById('gta6-transition-overlay');
+            if (overlay) {
+                overlay.classList.add('fading-out');
+                setTimeout(() => {
+                    overlay.classList.remove('active', 'fading-out');
+                    overlay.style.display = 'none';
+                    cleanupGta6YtPlayer();
+                }, 620);
+            } else {
+                cleanupGta6YtPlayer();
+            }
+            if (typeof triggerHaptic === 'function') triggerHaptic('pop');
+        }
+
+        function triggerGta6OfflineFallback() {
+            if (!_gta6TransActive || _gta6YtFallbackTriggered || _gta6YtStarted) return;
+            _gta6YtFallbackTriggered = true;
+            clearGta6TransitionTimers();
+            const fbStage = document.getElementById('gta6-fallback-stage');
+            const mount = document.getElementById('gta6-yt-mount');
+            const veil = document.getElementById('gta6-yt-veil');
+            if (mount) mount.innerHTML = '';
+            if (veil) veil.classList.add('hidden');
+            if (fbStage) fbStage.classList.add('active');
+            playGta5IntroSound();
+            _gta6TransTimers.push(setTimeout(() => applyUiTheme('gta6'), 1600));
+            _gta6TransTimers.push(setTimeout(() => finishGta6Transition(), 2850));
+        }
+
+        if (!window._gta6YtMsgBound) {
+            window._gta6YtMsgBound = true;
+            window.addEventListener('message', (event) => {
+                if (!_gta6TransActive || !_gta6YtIframe || event.source !== _gta6YtIframe.contentWindow) return;
+                try {
+                    const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+                    if (!data) return;
+
+                    if (data.event === 'onError') {
+                        triggerGta6OfflineFallback();
+                        return;
+                    }
+
+                    const info = data.info;
+                    if (!info || typeof info !== 'object') return;
+
+                    const state = info.playerState !== undefined ? info.playerState : (data.event === 'onStateChange' ? data.info : undefined);
+                    const curTime = typeof info.currentTime === 'number' ? info.currentTime : null;
+                    const dur = typeof info.duration === 'number' && info.duration > 0 ? info.duration : 15.28;
+
+                    if (state === 1 || (curTime !== null && curTime > 0.04)) {
+                        if (!_gta6YtStarted) {
+                            _gta6YtStarted = true;
+                            // Wait briefly (~220ms) after first playing frame so YouTube spinner/chrome settles
+                            setTimeout(() => {
+                                const veil = document.getElementById('gta6-yt-veil');
+                                if (veil) veil.classList.add('hidden');
+                            }, 220);
+                            const tapPlay = document.getElementById('gta6-yt-tap-play');
+                            if (tapPlay) tapPlay.style.display = 'none';
+                        }
+                    }
+
+                    if (info.muted === true && localStorage.getItem('srm_sound_effects') !== 'false') {
+                        const unmuteBtn = document.getElementById('gta6-yt-unmute-btn');
+                        if (unmuteBtn) unmuteBtn.style.display = 'inline-flex';
+                    } else if (info.muted === false) {
+                        const unmuteBtn = document.getElementById('gta6-yt-unmute-btn');
+                        if (unmuteBtn) unmuteBtn.style.display = 'none';
+                    }
+
+                    if (curTime !== null) {
+                        const prog = document.getElementById('gta6-yt-progress-fill');
+                        if (prog) prog.style.width = `${Math.min(100, (curTime / dur) * 100)}%`;
+
+                        if (!_gta6YtAppliedUnderneath && curTime >= 11.0) {
+                            _gta6YtAppliedUnderneath = true;
+                            applyUiTheme('gta6');
+                        }
+                        if (curTime >= 15.05) {
+                            finishGta6Transition();
+                        }
+                    }
+
+                    // 0 === ENDED
+                    if (state === 0) {
+                        finishGta6Transition();
+                    }
+                } catch (e) {}
+            });
+        }
+
+        function skipGta6Transition() {
+            if (!_gta6TransActive) return;
+            if (Date.now() - _gta6TransStartTs < 400) return;
+            finishGta6Transition();
+        }
+
+        function playGta6Transition() {
+            const overlay = document.getElementById('gta6-transition-overlay');
+            const mount = document.getElementById('gta6-yt-mount');
+            if (!overlay || !mount) {
+                applyUiTheme('gta6');
+                return;
+            }
+
+            // Pause Music Lounge track if active so GTA 6 intro audio plays clearly
+            try {
+                if (typeof audioPlayer !== 'undefined' && audioPlayer && !audioPlayer.paused) {
+                    audioPlayer.pause();
+                }
+            } catch (e) {}
+
+            clearGta6TransitionTimers();
+            cleanupGta6YtPlayer();
+            _gta6TransActive = true;
+            _gta6TransStartTs = Date.now();
+
+            overlay.classList.remove('fading-out');
+            overlay.style.display = 'flex';
+            void overlay.offsetWidth;
+            overlay.classList.add('active');
+            if (typeof triggerHaptic === 'function') triggerHaptic('success');
+
+            const isSfxMuted = localStorage.getItem('srm_sound_effects') === 'false';
+            const originParam = (window.location.origin && window.location.origin !== 'null')
+                ? `&origin=${encodeURIComponent(window.location.origin)}`
+                : '';
+
+            const ifr = document.createElement('iframe');
+            ifr.id = 'gta6-yt-iframe';
+            ifr.referrerPolicy = 'strict-origin-when-cross-origin';
+            ifr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+            ifr.title = 'GTA 6 Intro Screen';
+            ifr.src = `https://www.youtube.com/embed/${GTA6_INTRO_YT_ID}?autoplay=1&mute=${isSfxMuted ? 1 : 0}&controls=0&rel=0&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&enablejsapi=1${originParam}`;
+            mount.appendChild(ifr);
+            _gta6YtIframe = ifr;
+
+            ifr.addEventListener('load', () => {
+                if (_gta6YtPollInterval) clearInterval(_gta6YtPollInterval);
+                _gta6YtPollInterval = setInterval(() => {
+                    try {
+                        if (ifr.contentWindow) {
+                            ifr.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'gta6Intro' }), '*');
+                        }
+                    } catch (e) {}
+                }, 180);
+            });
+
+            // If strict mobile autoplay stalls after 4.2s, show tap-to-play prompt
+            _gta6TransTimers.push(setTimeout(() => {
+                if (_gta6TransActive && !_gta6YtStarted && navigator.onLine !== false) {
+                    const tapPlay = document.getElementById('gta6-yt-tap-play');
+                    const msg = document.getElementById('gta6-yt-veil-msg');
+                    if (tapPlay) tapPlay.style.display = 'inline-flex';
+                    if (msg) msg.innerText = 'Tap below to start intro with audio';
+                }
+            }, 4200));
+
+            // If offline or embed unreachable after 3.5s without starting, smoothly use built-in fallback
+            _gta6TransTimers.push(setTimeout(() => {
+                if (_gta6TransActive && !_gta6YtStarted && navigator.onLine === false) {
+                    triggerGta6OfflineFallback();
+                }
+            }, 3500));
+
+            // Safety max guard (20s) so user can never remain stuck if YouTube drops end event
+            _gta6TransTimers.push(setTimeout(() => {
+                if (_gta6TransActive) finishGta6Transition();
+            }, 20000));
+        }
+
+        function playSrmRestoreTransition() {
+            const overlay = document.getElementById('srm-restore-overlay');
+            if (!overlay) {
+                applyUiTheme('default');
+                return;
+            }
+            clearGta6TransitionTimers();
+            overlay.classList.remove('active');
+            overlay.style.display = 'flex';
+            void overlay.offsetWidth;
+            overlay.classList.add('active');
+
+            if (typeof playUiSound === 'function') playUiSound('chime');
+            if (typeof triggerHaptic === 'function') triggerHaptic('medium');
+
+            _gta6TransTimers.push(setTimeout(() => {
+                applyUiTheme('default');
+            }, 340));
+
+            _gta6TransTimers.push(setTimeout(() => {
+                overlay.classList.remove('active');
+                overlay.style.display = 'none';
+            }, 1060));
+        }
+
+        function selectUiTheme(themeId) {
+            const target = themeId === 'gta6' ? 'gta6' : 'default';
+            const current = getActiveUiTheme();
+            closeThemesModal();
+
+            if (target === current) {
+                if (target === 'gta6') {
+                    // Allow replaying the cool GTA 6 transition if user taps GTA 6 card again
+                    playGta6Transition();
+                } else if (typeof triggerHaptic === 'function') {
+                    triggerHaptic('light');
+                }
+                return;
+            }
+
+            if (target === 'gta6') {
+                playGta6Transition();
+            } else {
+                playSrmRestoreTransition();
+            }
+        }
+
+        function applyUiTheme(themeId) {
+            const normalized = themeId === 'gta6' ? 'gta6' : 'default';
+            try { localStorage.setItem(UI_THEME_KEY, normalized); } catch (e) {}
+
+            const root = document.documentElement;
+            const body = document.body;
+            const brandLogo = document.getElementById('main-hub-brand-logo');
+            const favicon = document.getElementById('dynamic-favicon');
+            const navMeta = document.querySelector('meta[name="navigation-bar-color"]');
+
+            if (normalized === 'gta6') {
+                root.classList.add('theme-gta6');
+                if (body) {
+                    body.classList.add('theme-gta6');
+                    body.classList.remove('light-mode');
+                }
+                if (brandLogo) brandLogo.src = 'images/themes/gta6-logo.svg';
+                if (favicon) favicon.href = 'images/themes/gta6-logo.svg';
+                document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', '#15052b'));
+                if (navMeta) navMeta.setAttribute('content', '#090218');
+            } else {
+                root.classList.remove('theme-gta6');
+                if (body) {
+                    body.classList.remove('theme-gta6');
+                    if (localStorage.getItem('srmTheme') === 'light') {
+                        body.classList.add('light-mode');
+                    }
+                }
+                if (brandLogo) brandLogo.src = 'images/app-icon.svg';
+                if (favicon) favicon.href = 'images/app-icon.svg';
+                document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', '#000000'));
+                if (navMeta) navMeta.setAttribute('content', '#000000');
+            }
+
+            if (typeof applyDailyTheme === 'function') applyDailyTheme();
+            updateThemesModalUI();
+            updateGta6HudBar();
+        }
+
+        function updateGta6HudBar() {
+            const starsWrap = document.getElementById('gta6-wanted-stars');
+            const statusChip = document.getElementById('gta6-status-chip');
+            const dayOrderChip = document.getElementById('gta6-dayorder-hud');
+            const creditsChip = document.getElementById('gta6-credits-hud');
+            const clockChip = document.getElementById('gta6-clock-hud');
+
+            // 1. Live Clock
+            if (clockChip) {
+                const now = new Date();
+                const hh = String(now.getHours()).padStart(2, '0');
+                const mm = String(now.getMinutes()).padStart(2, '0');
+                clockChip.innerText = `${hh}:${mm} VICE`;
+            }
+
+            // 2. Live Credits
+            if (creditsChip) {
+                const credEl = document.getElementById('home-credit-val');
+                const credText = credEl ? credEl.innerText.trim() : '--';
+                creditsChip.innerText = credText && credText !== '-' ? `$ ${credText} CR` : '$ CR --';
+            }
+
+            // 3. Live Day Order / Holiday from srmPlanner
+            if (dayOrderChip) {
+                try {
+                    const todayLocal = new Date();
+                    const tzoffset = todayLocal.getTimezoneOffset() * 60000;
+                    const dateStr = (new Date(todayLocal - tzoffset)).toISOString().slice(0, 10);
+                    const plan = (typeof srmPlanner !== 'undefined') ? srmPlanner[dateStr] : null;
+                    if (plan && plan.type === 'Day Order') {
+                        dayOrderChip.innerText = `DAY ORDER ${plan.value}`;
+                    } else if (plan && plan.type === 'Holiday') {
+                        dayOrderChip.innerText = 'HOLIDAY ROAM';
+                    } else if (todayLocal.getDay() === 0 || todayLocal.getDay() === 6) {
+                        dayOrderChip.innerText = 'WEEKEND ROAM';
+                    } else {
+                        dayOrderChip.innerText = 'LEONIDA';
+                    }
+                } catch (e) {
+                    dayOrderChip.innerText = 'LEONIDA';
+                }
+            }
+
+            // 4. Wanted Stars synced to live Attendance %
+            if (starsWrap && statusChip) {
+                let pctVal = NaN;
+                const attEl = document.getElementById('home-att-val');
+                if (attEl) {
+                    const parsed = parseFloat(attEl.innerText.replace('%', '').trim());
+                    if (!isNaN(parsed)) pctVal = parsed;
+                }
+                if (isNaN(pctVal)) {
+                    try {
+                        const att = JSON.parse(localStorage.getItem('squadAttendance') || '[]');
+                        if (att.length > 0) {
+                            let cond = 0, abs = 0;
+                            att.forEach(s => { cond += parseInt(s.conducted) || 0; abs += parseInt(s.absent) || 0; });
+                            if (cond > 0) pctVal = ((cond - abs) / cond) * 100;
+                        }
+                    } catch (e) {}
+                }
+
+                let litCount = 5;
+                let isHeat = false;
+                if (!isNaN(pctVal)) {
+                    if (pctVal >= 90) litCount = 5;
+                    else if (pctVal >= 82) litCount = 4;
+                    else if (pctVal >= 75) litCount = 3;
+                    else if (pctVal >= 65) { litCount = 2; isHeat = true; }
+                    else { litCount = 1; isHeat = true; }
+                    statusChip.innerText = isHeat ? `HEAT • ${pctVal.toFixed(0)}%` : `SAFE • ${pctVal.toFixed(0)}%`;
+                } else {
+                    statusChip.innerText = 'VICE READY';
+                }
+
+                const stars = starsWrap.querySelectorAll('.star');
+                stars.forEach((st, idx) => st.classList.toggle('lit', idx < litCount));
+                starsWrap.classList.toggle('heat-alert', isHeat);
+                statusChip.className = `gta6-hud-chip ${isHeat ? 'heat' : 'vice'}`;
+            }
+        }
+
+        function initUiThemeSystem() {
+            applyUiTheme(getActiveUiTheme());
+        }
+
+        // Escape key closes Themes modal too
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const tm = document.getElementById('themes-modal');
+                if (tm && tm.style.display !== 'none') closeThemesModal();
+            }
+        });
+
+        // Apply immediately on parse & keep HUD clock updated
+        initUiThemeSystem();
+        document.addEventListener('DOMContentLoaded', initUiThemeSystem);
+        window.addEventListener('load', () => setTimeout(preloadGta5IntroAudio, 1500));
+        setInterval(() => {
+            if (getActiveUiTheme() === 'gta6') updateGta6HudBar();
+        }, 30000);
     </script>
 </body>
 
