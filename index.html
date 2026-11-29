@@ -5680,20 +5680,6 @@
                 </div>
 
                 <div id="auth-dashboard" style="display: none;">
-                    <div id="admin-apology-banner" style="display:none; margin: 0 0 16px 0; padding: 14px 16px; background: linear-gradient(135deg, rgba(255, 170, 0, 0.12), rgba(255, 107, 0, 0.08)); border: 1px solid rgba(255, 170, 0, 0.35); border-radius: 16px; justify-content: space-between; align-items: flex-start; gap: 12px; box-shadow: 0 4px 18px rgba(0,0,0,0.25);">
-                        <div style="display:flex; align-items:flex-start; gap:12px;">
-                            <div style="width:36px; height:36px; border-radius:10px; background:rgba(255, 170, 0, 0.2); display:flex; align-items:center; justify-content:center; color:#ffaa00; flex-shrink:0; margin-top:2px;">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                            </div>
-                            <div>
-                                <div style="font-weight:800; font-size:13px; color:#ffaa00; text-transform:uppercase; letter-spacing:0.5px;">Announcement from Lalit (Admin)</div>
-                                <div style="font-size:12px; color:var(--text-main); line-height:1.45; margin-top:4px;">
-                                    We sincerely apologize for the attendance and marks sync disruption during peak hours. The synchronization engine has been upgraded with high-speed multi-attempt verification. Please enter your SRM Student Portal credentials (from sp.srmist.edu.in) to sync your live attendance and marks.
-                                </div>
-                            </div>
-                        </div>
-                        <button type="button" onclick="dismissAdminApology()" style="background:transparent; color:var(--text-sub); border:none; padding:2px 6px; cursor:pointer; font-size:18px; line-height:1; flex-shrink:0;">&times;</button>
-                    </div>
                     <div id="notif-permission-banner" style="display:none; margin: 0 0 16px 0; padding: 13px 15px; background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(30,58,138,0.22)); border: 1px solid rgba(56,189,248,0.3); border-radius: 16px; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.3);">
                         <div style="display:flex; align-items:center; gap:12px;">
                             <div style="width:36px; height:36px; border-radius:10px; background:rgba(56,189,248,0.2); display:flex; align-items:center; justify-content:center; color:#38bdf8; flex-shrink:0;">
@@ -7728,24 +7714,6 @@
         // Removed Hologram Toggle
 
         // ================= UI STATE MANAGEMENT =================
-        function dismissAdminApology() {
-            const banner = document.getElementById('admin-apology-banner');
-            if (banner) banner.style.display = 'none';
-            localStorage.setItem('admin_apology_dismissed_v1', 'true');
-        }
-        window.dismissAdminApology = dismissAdminApology;
-
-        function checkAdminApology() {
-            const banner = document.getElementById('admin-apology-banner');
-            if (!banner) return;
-            if (localStorage.getItem('admin_apology_dismissed_v1') !== 'true') {
-                banner.style.display = 'flex';
-            } else {
-                banner.style.display = 'none';
-            }
-        }
-        window.checkAdminApology = checkAdminApology;
-
         function getCurrentNetId() {
             const profile = JSON.parse(localStorage.getItem('squadProfile') || '{}');
             const regNoRaw = document.getElementById('srm-reg')?.value || localStorage.getItem('syncRegNo') || localStorage.getItem('syncId') || profile.regNo || profile.netId || profile.net_id || profile.register_no || profile.reg_no || '';
@@ -7762,7 +7730,6 @@
                 document.getElementById('advisors-section').style.display = 'block';
                 if (footerEl) footerEl.style.display = 'block';
                 if (aiFabEl) aiFabEl.classList.remove('hidden-fab');
-                if (typeof checkAdminApology === 'function') checkAdminApology();
             } else {
                 document.getElementById('unauth-hero').style.display = 'block';
                 document.getElementById('auth-dashboard').style.display = 'none';
@@ -20078,7 +20045,6 @@ function predictDateRangeUI() {
 
         // Initialize Background Service & auto prompt notifications on load
         window.addEventListener('load', () => {
-            setTimeout(checkAdminApology, 100);
             setTimeout(checkAndShowNotificationBanner, 2000);
             setTimeout(initBackgroundPushService, 3500);
         });
