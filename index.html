@@ -136,13 +136,16 @@
     <link rel="icon" id="dynamic-favicon" type="image/svg+xml" href="images/app-icon.svg">
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Chakra+Petch:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Chakra+Petch:wght@500;600;700&family=Doto:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;600&family=Space+Mono:wght@400;700&display=swap"
         rel="stylesheet">
     <script>
         (function() {
             try {
-                if (localStorage.getItem('srm_ui_theme') === 'gta6') {
+                const t = localStorage.getItem('srm_ui_theme');
+                if (t === 'gta6') {
                     document.documentElement.classList.add('theme-gta6');
+                } else if (t === 'nothing') {
+                    document.documentElement.classList.add('theme-nothing');
                 }
             } catch (e) {}
         })();
@@ -5223,6 +5226,16 @@
             box-shadow: 0 0 0 1px rgba(255, 46, 147, 0.6), 0 14px 38px rgba(255, 46, 147, 0.35), 0 0 24px rgba(0, 245, 212, 0.25);
         }
 
+        .theme-choice-card[data-theme-id="nothing"]:hover {
+            border-color: rgba(255, 255, 255, 0.62);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.8), 0 0 18px rgba(215, 25, 33, 0.18);
+        }
+
+        .theme-choice-card[data-theme-id="nothing"].is-active {
+            border-color: #ffffff;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65), 0 14px 38px rgba(0, 0, 0, 0.88), 0 0 22px rgba(215, 25, 33, 0.28);
+        }
+
         .theme-preview-banner {
             position: relative;
             height: 118px;
@@ -5538,15 +5551,99 @@
             box-shadow: 0 0 16px rgba(255, 46, 147, 0.65);
         }
 
+        /* Nothing OS Card Preview Scene */
+        .theme-preview-nothing {
+            background:
+                radial-gradient(circle, rgba(255, 255, 255, 0.085) 1px, transparent 1px),
+                linear-gradient(155deg, #060608 0%, #111114 65%, #070709 100%);
+            background-size: 14px 14px, 100% 100%;
+        }
+
+        .theme-preview-nothing-glyph {
+            position: absolute;
+            right: 20px;
+            top: 58%;
+            transform: translateY(-50%);
+            width: 72px;
+            height: 72px;
+            pointer-events: none;
+            opacity: 0.92;
+        }
+
+        .theme-preview-nothing-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-family: 'Doto', 'Space Mono', monospace;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(10, 10, 12, 0.9);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            z-index: 2;
+        }
+
+        .theme-preview-nothing-tag::before {
+            content: '';
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #d71921;
+            box-shadow: 0 0 8px #d71921;
+        }
+
+        .theme-choice-card[data-theme-id="nothing"] .theme-card-name {
+            font-family: 'Doto', 'Space Mono', monospace;
+            font-size: 1.04rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        .theme-choice-card[data-theme-id="nothing"] .theme-feature-chip {
+            font-family: 'Space Mono', monospace;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px dashed rgba(255, 255, 255, 0.22);
+            color: #e4e4e7;
+        }
+
+        .theme-choice-card[data-theme-id="nothing"] .theme-action-status {
+            font-family: 'Space Mono', monospace;
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+
+        .theme-choice-card[data-theme-id="nothing"].is-active .theme-action-status {
+            background: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+            box-shadow: 0 0 16px rgba(255, 255, 255, 0.35);
+        }
+
         /* Enhanced Themes Modal Shell & Hover Holographic Sheen */
         .themes-modal-card {
-            max-width: 680px;
+            max-width: 920px;
             max-height: calc(100vh - 28px);
             max-height: calc(100dvh - 28px);
             overflow-y: auto;
             overflow-x: hidden;
             position: relative;
             box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+
+        @media (min-width: 820px) {
+            .themes-modal-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
         }
 
         .themes-modal-card::before {
@@ -5556,7 +5653,7 @@
             left: 10%;
             right: 10%;
             height: 2px;
-            background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.7), rgba(255, 46, 147, 0.85), rgba(0, 245, 212, 0.75), transparent);
+            background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.7), rgba(255, 46, 147, 0.85), rgba(0, 245, 212, 0.75), rgba(255, 255, 255, 0.8), transparent);
             pointer-events: none;
         }
 
@@ -5564,6 +5661,27 @@
             background: linear-gradient(160deg, rgba(18, 5, 38, 0.96), rgba(32, 8, 52, 0.94));
             border: 1.5px solid rgba(0, 245, 212, 0.35);
             box-shadow: 0 28px 80px rgba(0, 0, 0, 0.9), 0 0 42px rgba(255, 46, 147, 0.22);
+        }
+
+        body.theme-nothing .themes-modal-card {
+            background:
+                radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                #0a0a0c !important;
+            background-size: 16px 16px, 100% 100% !important;
+            border: 1px solid rgba(255, 255, 255, 0.22) !important;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.96) !important;
+        }
+
+        body.theme-nothing .themes-modal-card::before {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), #d71921, rgba(255, 255, 255, 0.55), transparent);
+        }
+
+        body.theme-nothing .themes-modal-close-main {
+            font-family: 'Space Mono', monospace !important;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: rgba(255, 255, 255, 0.06) !important;
+            border: 1px dashed rgba(255, 255, 255, 0.28) !important;
         }
 
         .theme-choice-card {
@@ -5601,17 +5719,17 @@
 
         @media (max-width: 580px) {
             .themes-modal-card {
-                padding: 16px 15px 15px 15px;
+                padding: 15px 14px 14px 14px;
             }
             .theme-preview-banner {
-                height: 102px;
+                height: 92px;
             }
             .theme-card-body {
-                padding: 12px 13px 13px 13px;
-                gap: 7px;
+                padding: 11px 12px 12px 12px;
+                gap: 6px;
             }
             .theme-card-name {
-                font-size: 0.94rem;
+                font-size: 0.92rem;
                 white-space: normal;
             }
         }
@@ -7297,9 +7415,876 @@
         }
 
         /* Ensure main content sits cleanly above atmosphere layer */
-        body.theme-gta6 #main-content {
+        body.theme-gta6 #main-content,
+        body.theme-nothing #main-content {
             position: relative;
             z-index: 2;
+        }
+
+        /* =====================================================================
+           NOTHING OS (MONOCHROME DOT-MATRIX EDITION) — ACTIVE ON body.theme-nothing
+           ===================================================================== */
+        html.theme-nothing,
+        body.theme-nothing,
+        body.theme-nothing.light-mode {
+            --primary: #ffffff;
+            --primary-glow: rgba(255, 255, 255, 0.16);
+            --nothing-red: #d71921;
+            --bg-start: #000000;
+            --bg-end: #050506;
+            --card-bg: #0c0c0e;
+            --nav-bg: rgba(8, 8, 10, 0.94);
+            --text-main: #ffffff;
+            --text-sub: #a1a1aa;
+            --glass: #0c0c0e;
+            --glass-border: rgba(255, 255, 255, 0.14);
+            --shadow: rgba(0, 0, 0, 0.9);
+            --splash-bg: #000000;
+            --danger: #d71921;
+            --success: #ffffff;
+            --accent: #18181b;
+            --accent-hover: #27272a;
+            background-color: #000000 !important;
+            background:
+                radial-gradient(circle, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+                #000000 !important;
+            background-size: 22px 22px, 100% 100% !important;
+            background-attachment: fixed !important;
+            color: #ffffff !important;
+        }
+
+        body.theme-nothing #global-ambient-orbs {
+            display: none !important;
+        }
+
+        /* Background Glyph Silhouette Layer */
+        #nothing-atmosphere-layer {
+            display: none;
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        body.theme-nothing #nothing-atmosphere-layer {
+            display: block;
+        }
+
+        .nothing-bg-glyph {
+            position: fixed;
+            right: -60px;
+            top: 40px;
+            width: min(56vw, 480px);
+            height: auto;
+            opacity: 0.09;
+            color: #ffffff;
+        }
+
+        .nothing-bg-corner-dot {
+            position: fixed;
+            left: 24px;
+            bottom: 24px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #d71921;
+            box-shadow: 0 0 12px rgba(215, 25, 33, 0.8);
+            opacity: 0.7;
+        }
+
+        /* Nothing OS 0.95s Glyph Boot Overlay */
+        #nothing-transition-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            background:
+                radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+                #000000;
+            background-size: 20px 20px, 100% 100%;
+            opacity: 0;
+            transition: opacity 0.12s ease-out;
+        }
+
+        #nothing-transition-overlay.active {
+            opacity: 1;
+        }
+
+        .nothing-boot-glyph {
+            width: 112px;
+            height: 112px;
+            animation: nothingGlyphBoot 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes nothingGlyphBoot {
+            0% { opacity: 0.15; transform: scale(0.92); filter: drop-shadow(0 0 0 transparent); }
+            55% { opacity: 1; transform: scale(1.03); filter: drop-shadow(0 0 28px rgba(255, 255, 255, 0.75)); }
+            100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.45)); }
+        }
+
+        .nothing-boot-title {
+            font-family: 'Doto', 'Space Mono', monospace;
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: 5px;
+            color: #ffffff;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .nothing-boot-sub {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            color: #a1a1aa;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nothing-boot-sub::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #d71921;
+            box-shadow: 0 0 10px #d71921;
+        }
+
+        /* Fast 0.28s Glyph Light-Bar Switch Sweep */
+        #nothing-switch-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            z-index: 999990;
+            pointer-events: none;
+            display: none;
+            background: transparent;
+        }
+
+        #nothing-switch-overlay.active {
+            display: block;
+        }
+
+        #nothing-switch-overlay::after {
+            content: '';
+            display: block;
+            width: 34%;
+            height: 100%;
+            margin: 0 auto;
+            border-radius: 99px;
+            background: linear-gradient(90deg, transparent, #ffffff 35%, #d71921 50%, #ffffff 65%, transparent);
+            box-shadow: 0 0 18px rgba(255, 255, 255, 0.85), 0 0 10px rgba(215, 25, 33, 0.55);
+            animation: nothingGlyphSweep 0.28s ease-out forwards;
+        }
+
+        @keyframes nothingGlyphSweep {
+            0% { width: 14%; opacity: 0.2; }
+            45% { width: 92%; opacity: 1; }
+            100% { width: 100%; opacity: 0; }
+        }
+
+        /* Brand Header -> Monochrome Dot-Matrix */
+        body.theme-nothing #main-hub-brand-header {
+            background: #0a0a0c;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.8);
+            padding: 8px 16px 8px 10px;
+            border-radius: 18px;
+            width: fit-content;
+            max-width: calc(100% - 76px);
+            margin-bottom: 12px !important;
+        }
+
+        body.theme-nothing #main-hub-brand-header img {
+            border-radius: 11px !important;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.14) !important;
+        }
+
+        body.theme-nothing #main-hub-brand-header h1 {
+            font-family: 'Doto', 'Space Mono', monospace !important;
+            font-size: 1.28rem !important;
+            font-weight: 800 !important;
+            letter-spacing: 2px !important;
+            background: none !important;
+            -webkit-background-clip: border-box !important;
+            background-clip: border-box !important;
+            -webkit-text-fill-color: #ffffff !important;
+            color: #ffffff !important;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        body.theme-nothing #main-hub-brand-header h1 span {
+            color: #d4d4d8 !important;
+            -webkit-text-fill-color: #d4d4d8 !important;
+        }
+
+        body.theme-nothing #main-hub-brand-header h1::after {
+            content: 'OS';
+            font-family: 'Space Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: #d71921;
+            color: #ffffff;
+            -webkit-text-fill-color: #ffffff;
+            margin-left: 2px;
+        }
+
+        /* Minimalist Glyph Status Strip */
+        #nothing-hud-bar {
+            display: none;
+        }
+
+        body.theme-nothing #nothing-hud-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #0a0a0c;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 9px 14px;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.78);
+        }
+
+        body.theme-nothing.in-music-lounge #nothing-hud-bar,
+        body.theme-nothing.in-movies-hub #nothing-hud-bar {
+            display: none !important;
+        }
+
+        .nothing-hud-group {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .nothing-hud-chip {
+            font-family: 'Space Mono', monospace;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            font-variant-numeric: tabular-nums;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #e4e4e7;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nothing-hud-chip.glyph-brand {
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.24);
+            font-family: 'Doto', 'Space Mono', monospace;
+            font-weight: 800;
+        }
+
+        .nothing-hud-chip.glyph-brand::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #d71921;
+            box-shadow: 0 0 8px #d71921;
+        }
+
+        .nothing-hud-chip.status-safe {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.34);
+        }
+
+        .nothing-hud-chip.status-low {
+            color: #ffffff;
+            background: rgba(215, 25, 33, 0.22);
+            border-color: rgba(215, 25, 33, 0.72);
+        }
+
+        .nothing-hud-chip.status-low::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #d71921;
+            animation: nothingPulseRed 1s ease-in-out infinite;
+        }
+
+        .nothing-hud-chip.clock {
+            font-family: 'Doto', 'Space Mono', monospace;
+            color: #ffffff;
+            font-size: 11px;
+            border-style: dashed;
+        }
+
+        @keyframes nothingPulseRed {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.75); }
+        }
+
+        /* Top-Right 3-Dots & Menu */
+        body.theme-nothing .main-fab {
+            background: #0b0b0d;
+            border: 1.5px solid rgba(255, 255, 255, 0.26);
+            color: #ffffff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
+        }
+
+        body.theme-nothing .main-fab.active {
+            background: #ffffff;
+            border-color: #ffffff;
+            color: #000000;
+            box-shadow: 0 0 22px rgba(255, 255, 255, 0.35);
+        }
+
+        body.theme-nothing .fab-menu {
+            background: #0a0a0c;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.94);
+        }
+
+        body.theme-nothing .fab-item {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.84rem;
+            border-left: 2px solid transparent;
+        }
+
+        body.theme-nothing .fab-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-left-color: #d71921;
+        }
+
+        body.theme-nothing .fab-theme-pill {
+            background: #ffffff !important;
+            color: #000000 !important;
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Navigation Dock -> Signature Inverted White Pill */
+        body.theme-nothing .app-nav {
+            background: rgba(8, 8, 10, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.92);
+        }
+
+        body.theme-nothing .nav-item {
+            color: #8e8e93;
+            font-family: 'Space Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 14px;
+            transition: all 0.22s ease;
+        }
+
+        body.theme-nothing .nav-item:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        body.theme-nothing .nav-item.active {
+            color: #000000 !important;
+            background: #ffffff !important;
+            box-shadow: 0 4px 18px rgba(255, 255, 255, 0.28);
+        }
+
+        body.theme-nothing .nav-item.active svg {
+            stroke: #000000 !important;
+            filter: none !important;
+        }
+
+        body.theme-nothing .nav-item.active span {
+            font-weight: 800;
+        }
+
+        /* Student ID Card -> Nothing Hardware Matte Pass */
+        body.theme-nothing .id-card {
+            background: #0a0a0c;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.9);
+        }
+
+        body.theme-nothing .id-card[data-theme="nothing"]::after,
+        body.theme-nothing .id-card::after {
+            background: radial-gradient(circle at 80% 25%, rgba(255, 255, 255, 0.14), rgba(215, 25, 33, 0.12) 45%, transparent 72%) !important;
+            opacity: 0.75 !important;
+            filter: blur(22px) !important;
+        }
+
+        body.theme-nothing .id-card::before {
+            background:
+                radial-gradient(circle, rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+                linear-gradient(145deg, #0d0d10 0%, #070709 100%) !important;
+            background-size: 16px 16px, 100% 100% !important;
+            border: 1px dashed rgba(255, 255, 255, 0.22) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+        }
+
+        body.theme-nothing .id-avatar.story-ring {
+            background: linear-gradient(#0b0b0d, #0b0b0d) padding-box, linear-gradient(135deg, #ffffff, #71717a, #d71921) border-box;
+        }
+
+        body.theme-nothing .id-name {
+            font-family: 'Doto', 'Space Mono', monospace;
+            letter-spacing: 1.4px;
+            font-size: 1.44rem;
+            color: #ffffff;
+            text-shadow: none;
+        }
+
+        body.theme-nothing .id-reg {
+            font-family: 'Space Mono', monospace;
+            color: #d4d4d8;
+            opacity: 1;
+            letter-spacing: 1px;
+        }
+
+        body.theme-nothing .id-reg::after {
+            content: '  // GLYPH ID';
+            font-size: 0.74em;
+            color: #d71921;
+            font-weight: 700;
+        }
+
+        body.theme-nothing .id-details {
+            max-width: calc(100% - 118px);
+            font-family: 'Space Mono', monospace;
+        }
+
+        body.theme-nothing .id-details span svg {
+            stroke: #ffffff;
+            opacity: 0.82;
+        }
+
+        body.theme-nothing .id-theme-art {
+            position: absolute !important;
+            right: 22px !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            z-index: 2 !important;
+            pointer-events: none;
+        }
+
+        .id-theme-nothing-badge {
+            width: 112px;
+            height: 112px;
+            opacity: 0.92;
+        }
+
+        @media (max-width: 480px) {
+            body.theme-nothing .id-details {
+                max-width: calc(100% - 92px);
+            }
+            body.theme-nothing .id-reg::after {
+                content: '';
+            }
+            body.theme-nothing .id-theme-art {
+                right: 12px !important;
+                top: 56% !important;
+            }
+            .id-theme-nothing-badge {
+                width: 82px;
+                height: 82px;
+            }
+        }
+
+        /* Stats Bar -> Dot-Matrix Telemetry Hardware Block */
+        body.theme-nothing .stats-bar {
+            background: #0b0b0d;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.82);
+        }
+
+        body.theme-nothing .stat-box {
+            position: relative;
+            padding-bottom: 10px;
+            border-right: 1px dashed rgba(255, 255, 255, 0.14);
+        }
+
+        body.theme-nothing .stat-box:last-child {
+            border-right: none;
+        }
+
+        body.theme-nothing .stat-box::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 26%;
+            right: 26%;
+            height: 4px;
+            background: radial-gradient(circle, #ffffff 1.5px, transparent 2px);
+            background-size: 9px 4px;
+            opacity: 0.55;
+        }
+
+        body.theme-nothing .stat-box:nth-child(3)::after {
+            background: radial-gradient(circle, #d71921 1.5px, transparent 2px);
+            background-size: 9px 4px;
+            opacity: 0.85;
+        }
+
+        body.theme-nothing .stat-val {
+            font-family: 'Doto', 'Space Mono', monospace !important;
+            font-weight: 800 !important;
+            font-size: 1.75rem;
+            text-shadow: none !important;
+        }
+
+        body.theme-nothing .stat-val.green { color: #ffffff; }
+        body.theme-nothing .stat-val.blue { color: #e4e4e7; }
+        body.theme-nothing .stat-val.orange { color: #d71921; }
+
+        body.theme-nothing .stat-label {
+            font-family: 'Space Mono', monospace;
+            letter-spacing: 1.2px;
+            color: #a1a1aa;
+        }
+
+        /* Section Titles & Headers */
+        body.theme-nothing .section-title,
+        body.theme-nothing .gallery-title {
+            font-family: 'Doto', 'Space Mono', monospace !important;
+            letter-spacing: 1.8px !important;
+            color: #ffffff !important;
+            background: none !important;
+            -webkit-background-clip: border-box !important;
+            background-clip: border-box !important;
+            -webkit-text-fill-color: #ffffff !important;
+            text-transform: uppercase;
+        }
+
+        body.theme-nothing .section-title::before {
+            content: '• ';
+            color: #d71921;
+        }
+
+        /* Quick Actions -> Nothing Hardware Widgets */
+        body.theme-nothing .action-card {
+            background: #0c0c0f !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72) !important;
+            position: relative;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease !important;
+        }
+
+        body.theme-nothing .action-card:hover {
+            transform: translateY(-3px) !important;
+            background: #131317 !important;
+            border-color: rgba(255, 255, 255, 0.55) !important;
+        }
+
+        body.theme-nothing .action-card::after {
+            content: '';
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.22);
+            transition: background 0.2s;
+        }
+
+        body.theme-nothing .action-card:hover::after {
+            background: #d71921;
+            box-shadow: 0 0 8px #d71921;
+        }
+
+        body.theme-nothing .action-card .action-icon {
+            background: rgba(255, 255, 255, 0.06) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            color: #ffffff !important;
+            box-shadow: none !important;
+        }
+
+        body.theme-nothing .action-card .action-icon svg {
+            stroke: #ffffff !important;
+        }
+
+        body.theme-nothing .action-card .action-title {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        body.theme-nothing .action-card .action-sub {
+            color: #9ca3af;
+        }
+
+        /* Attendance, Marks, Calendar, Timetable, Leaderboard & Generic Icons */
+        body.theme-nothing i.fas {
+            font-style: normal !important;
+            font-family: 'Segoe UI Symbol', 'Apple Symbols', sans-serif !important;
+            line-height: 1;
+        }
+        body.theme-nothing i.fas.fa-user-check::before { content: '\2713'; font-weight: 900; font-size: 13px; color: #ffffff; }
+        body.theme-nothing i.fas.fa-trophy::before { content: '\2605'; font-size: 13px; color: #ffffff; }
+        body.theme-nothing i.fas.fa-chart-line::before { content: '\25C8'; font-size: 13px; color: #ffffff; }
+        body.theme-nothing i.fas.fa-calculator::before { content: '\229E'; font-size: 14px; color: #ffffff; }
+
+        body.theme-nothing #attendance-view .icon-btn,
+        body.theme-nothing #marks-view .icon-btn,
+        body.theme-nothing #calendar-view .view-header .icon-btn {
+            background: #0d0d10 !important;
+            border: 1px solid rgba(255, 255, 255, 0.25) !important;
+            color: #ffffff !important;
+            font-family: 'Space Mono', monospace;
+            box-shadow: none !important;
+        }
+
+        body.theme-nothing #attendance-view .icon-btn:hover,
+        body.theme-nothing #marks-view .icon-btn:hover,
+        body.theme-nothing #calendar-view .view-header .icon-btn:hover {
+            background: #ffffff !important;
+            color: #000000 !important;
+        }
+
+        body.theme-nothing #attendance-list > .glass-card:first-child,
+        body.theme-nothing #marks-list > .glass-card:first-child {
+            background:
+                radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(150deg, #121215 0%, #09090b 100%) !important;
+            background-size: 16px 16px, 100% 100% !important;
+            border: 1px solid rgba(255, 255, 255, 0.24) !important;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.88) !important;
+        }
+
+        body.theme-nothing #attendance-list > .glass-card:first-child button,
+        body.theme-nothing #marks-list > .glass-card:first-child button {
+            background: #ffffff !important;
+            color: #000000 !important;
+            border: 1px solid #ffffff !important;
+            font-family: 'Space Mono', monospace !important;
+            font-weight: 700 !important;
+        }
+
+        body.theme-nothing #attendance-list > .glass-card:first-child button i.fas::before,
+        body.theme-nothing #marks-list > .glass-card:first-child button i.fas::before {
+            color: #d71921 !important;
+        }
+
+        body.theme-nothing #attendance-list > div:nth-child(2) > span,
+        body.theme-nothing #marks-list > div:nth-child(2) > span {
+            font-family: 'Doto', 'Space Mono', monospace !important;
+            color: #ffffff !important;
+            letter-spacing: 3px !important;
+        }
+
+        body.theme-nothing #attendance-list > div:nth-child(2) > div,
+        body.theme-nothing #marks-list > div:nth-child(2) > div {
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.2) !important;
+            background: transparent !important;
+        }
+
+        body.theme-nothing #attendance-list > .glass-card:not(:first-child),
+        body.theme-nothing #marks-list > .glass-card:not(:first-child) {
+            background: #0c0c0f !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            border-left: 3px solid #ffffff !important;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72) !important;
+        }
+
+        /* Calendar & Timetable */
+        body.theme-nothing .calendar-glass-container {
+            background:
+                radial-gradient(circle, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+                #0b0b0e !important;
+            background-size: 16px 16px, 100% 100% !important;
+            border: 1px solid rgba(255, 255, 255, 0.18) !important;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.85) !important;
+        }
+
+        body.theme-nothing .calendar-glass-container > div[style*="filter: blur"] {
+            display: none !important;
+        }
+
+        body.theme-nothing .cal-header {
+            font-family: 'Space Mono', monospace !important;
+            color: #a1a1aa !important;
+        }
+
+        body.theme-nothing .cal-day {
+            background: rgba(255, 255, 255, 0.03) !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            box-shadow: none !important;
+        }
+
+        body.theme-nothing .cal-day.planner-day-order {
+            border-color: rgba(255, 255, 255, 0.34) !important;
+            box-shadow: none !important;
+        }
+
+        body.theme-nothing .cal-day.today {
+            background: #ffffff !important;
+            color: #000000 !important;
+            border-color: #d71921 !important;
+            box-shadow: 0 0 18px rgba(255, 255, 255, 0.35) !important;
+        }
+
+        body.theme-nothing .cal-day.today div {
+            color: #d71921 !important;
+            text-shadow: none !important;
+        }
+
+        body.theme-nothing .cal-day.planner-holiday {
+            border-color: #d71921 !important;
+            background: rgba(215, 25, 33, 0.16) !important;
+            box-shadow: none !important;
+        }
+
+        body.theme-nothing .day-btn,
+        body.theme-nothing .tab-btn {
+            background: #0c0c0f !important;
+            border: 1px solid rgba(255, 255, 255, 0.16) !important;
+            color: #a1a1aa !important;
+            font-family: 'Space Mono', monospace !important;
+        }
+
+        body.theme-nothing .day-btn.active,
+        body.theme-nothing .tab-btn.active {
+            background: #ffffff !important;
+            color: #000000 !important;
+            border-color: #ffffff !important;
+            box-shadow: 0 4px 16px rgba(255, 255, 255, 0.25) !important;
+        }
+
+        body.theme-nothing .tt-card {
+            background: #0c0c0f !important;
+            border: 1px solid rgba(255, 255, 255, 0.15) !important;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72) !important;
+        }
+
+        body.theme-nothing .tt-card::before {
+            background: #ffffff;
+            width: 4px;
+        }
+
+        body.theme-nothing .tt-lab-card::before {
+            background: #d71921;
+        }
+
+        body.theme-nothing .tt-time {
+            color: #d4d4d8 !important;
+            font-family: 'Space Mono', monospace;
+        }
+
+        body.theme-nothing .active-badge {
+            background: #d71921 !important;
+            color: #ffffff !important;
+            font-family: 'Space Mono', monospace;
+        }
+
+        body.theme-nothing .image-card,
+        body.theme-nothing .sync-confirm-card,
+        body.theme-nothing .sync-modal-content,
+        body.theme-nothing .modal-content,
+        body.theme-nothing .music-upload-modal,
+        body.theme-nothing #cal-event-details,
+        body.theme-nothing #class-chat-history,
+        body.theme-nothing .liquid-glass,
+        body.theme-nothing #pwa-install-bottom-bar {
+            background: #0c0c0f !important;
+            border: 1px solid rgba(255, 255, 255, 0.18) !important;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.88) !important;
+        }
+
+        body.theme-nothing .btn-primary {
+            background: #ffffff !important;
+            color: #000000 !important;
+            font-family: 'Space Mono', monospace !important;
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2) !important;
+        }
+
+        body.theme-nothing .back-btn {
+            background: #0d0d10 !important;
+            border: 1px solid rgba(255, 255, 255, 0.22) !important;
+            color: #ffffff !important;
+            font-family: 'Space Mono', monospace !important;
+        }
+
+        /* Music Lounge -> Nothing Glyph Audio Skin */
+        body.theme-nothing #music-view {
+            --levyra-canvas-dark: #000000;
+            --levyra-border: rgba(255, 255, 255, 0.16);
+            --levyra-border-hover: rgba(255, 255, 255, 0.45);
+            background: #000000 !important;
+        }
+
+        body.theme-nothing #music-screen-title::before {
+            content: 'GLYPH • ';
+            color: #d71921;
+            font-family: 'Doto', 'Space Mono', monospace;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+        }
+
+        body.theme-nothing .levyra-bottom-dock,
+        body.theme-nothing .music-player-bar {
+            background: rgba(10, 10, 12, 0.94) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        }
+
+        body.theme-nothing .footer {
+            border-top: 1px dashed rgba(255, 255, 255, 0.16);
+        }
+
+        body.theme-nothing .view-counter-box {
+            background: #0c0c0f;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            width: fit-content;
+            margin: 0 auto 14px auto;
+        }
+
+        body.theme-nothing .developer-credit strong {
+            color: #ffffff;
+            text-decoration: underline;
+            text-decoration-color: #d71921;
+        }
+
+        body.theme-nothing ::selection {
+            background: #d71921;
+            color: #ffffff;
+        }
+
+        body.theme-nothing::-webkit-scrollbar {
+            width: 7px;
+        }
+        body.theme-nothing::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        body.theme-nothing::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: 99px;
+        }
+
+        @media (max-width: 520px) {
+            body.theme-nothing #nothing-hud-bar {
+                padding: 8px 10px;
+                gap: 6px;
+                margin-bottom: 16px;
+            }
+            body.theme-nothing .nothing-hud-chip {
+                font-size: 9.5px;
+                padding: 3px 8px;
+            }
         }
     </style>
 </head>
@@ -7308,8 +8293,22 @@
     <script>
         if (document.documentElement.classList.contains('theme-gta6')) {
             document.body.classList.add('theme-gta6');
+        } else if (document.documentElement.classList.contains('theme-nothing')) {
+            document.body.classList.add('theme-nothing');
         }
     </script>
+
+    <!-- Nothing OS Global Atmosphere Layer (visible ONLY in theme-nothing) -->
+    <div id="nothing-atmosphere-layer" aria-hidden="true">
+        <svg class="nothing-bg-glyph" viewBox="0 0 400 400" fill="none">
+            <path d="M 60 64 L 122 126" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+            <path d="M 276 112 A 104 104 0 1 0 304 220" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+            <path d="M 308 168 L 308 196" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+            <line x1="200" y1="306" x2="200" y2="342" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="200" cy="360" r="6" fill="#d71921"/>
+        </svg>
+        <div class="nothing-bg-corner-dot"></div>
+    </div>
 
     <!-- GTA 6 (Vice City / Leonida) Global Atmosphere Layer (visible ONLY in theme-gta6) -->
     <div id="gta6-atmosphere-layer" aria-hidden="true">
@@ -7435,6 +8434,22 @@
     <!-- GTA 6 Smooth Video Switch Overlay (active ONLY when gta6-switch clip asset exists) -->
     <div id="gta6-switch-clip-overlay" aria-hidden="true"></div>
 
+    <!-- Nothing OS 0.95s Glyph Boot Overlay -->
+    <div id="nothing-transition-overlay" aria-hidden="true">
+        <svg class="nothing-boot-glyph" viewBox="0 0 160 160" fill="none">
+            <path d="M 28 30 L 48 50" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 110 44 A 42 42 0 1 0 121 90" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/>
+            <circle cx="80" cy="80" r="3.5" fill="#ffffff"/>
+            <line x1="80" y1="126" x2="80" y2="140" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="118" cy="36" r="5" fill="#d71921"/>
+        </svg>
+        <h2 class="nothing-boot-title">NOTHING // OS</h2>
+        <div class="nothing-boot-sub">INITIALIZING GLYPH INTERFACE</div>
+    </div>
+
+    <!-- Nothing OS 0.28s Minimalist Switch Light-Bar -->
+    <div id="nothing-switch-overlay" aria-hidden="true"></div>
+
     <!-- THEMES PICKER MODAL -->
     <div id="themes-modal" class="depth-blur-overlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:25500; justify-content:center; align-items:center;" onclick="if(event.target===this) closeThemesModal()">
         <div class="themes-modal-card">
@@ -7539,6 +8554,51 @@
                                 <span class="theme-swatch-dot" style="background:#ff8c42;"></span>
                             </div>
                             <span class="theme-action-status" id="theme-status-gta6">Select</span>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Card 3: Nothing OS (Monochrome Dot-Matrix Edition) -->
+                <button type="button" id="theme-card-nothing" class="theme-choice-card" data-theme-id="nothing" onclick="selectUiTheme('nothing')">
+                    <div class="theme-preview-banner theme-preview-nothing">
+                        <svg class="theme-preview-nothing-glyph" viewBox="0 0 140 140" fill="none">
+                            <path d="M 96 38 A 36 36 0 1 0 105 78" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>
+                            <path d="M 106 58 L 106 70" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+                            <line x1="70" y1="112" x2="70" y2="124" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+                            <circle cx="70" cy="131" r="3" fill="#d71921"/>
+                            <circle cx="58" cy="58" r="2.6" fill="#ffffff"/>
+                            <circle cx="70" cy="70" r="2.6" fill="#ffffff"/>
+                            <circle cx="82" cy="82" r="2.6" fill="#ffffff"/>
+                            <circle cx="58" cy="70" r="2.6" fill="#ffffff"/>
+                            <circle cx="58" cy="82" r="2.6" fill="#ffffff"/>
+                            <circle cx="82" cy="58" r="2.6" fill="#ffffff"/>
+                            <circle cx="82" cy="70" r="2.6" fill="#ffffff"/>
+                        </svg>
+                        <span class="theme-preview-nothing-tag">Glyph • 3.0</span>
+                        <div class="theme-card-logo-badge" style="border-color:rgba(255,255,255,0.28); box-shadow:0 8px 20px rgba(0,0,0,0.85);">
+                            <img src="images/themes/nothing-logo.svg" alt="Nothing OS Logo">
+                        </div>
+                    </div>
+                    <div class="theme-card-body">
+                        <div class="theme-card-title-row">
+                            <h4 class="theme-card-name">Nothing OS</h4>
+                            <span class="theme-badge-pill" style="background:rgba(255,255,255,0.1); color:#ffffff; border:1px dashed rgba(255,255,255,0.28);">Dot-Matrix</span>
+                        </div>
+                        <p class="theme-card-desc">AMOLED black studio UI, Doto dot-matrix typography, Glyph bar &amp; crisp white active pills.</p>
+                        <div class="theme-feature-pills">
+                            <span class="theme-feature-chip">Dot-Matrix</span>
+                            <span class="theme-feature-chip">Glyph HUD</span>
+                            <span class="theme-feature-chip">0.3s Pulse</span>
+                            <span class="theme-feature-chip">OLED Black</span>
+                        </div>
+                        <div class="theme-card-footer">
+                            <div class="theme-swatches">
+                                <span class="theme-swatch-dot" style="background:#000000;"></span>
+                                <span class="theme-swatch-dot" style="background:#1c1c1e;"></span>
+                                <span class="theme-swatch-dot" style="background:#ffffff;"></span>
+                                <span class="theme-swatch-dot" style="background:#d71921;"></span>
+                            </div>
+                            <span class="theme-action-status" id="theme-status-nothing">Enter OS</span>
                         </div>
                     </div>
                 </button>
@@ -8140,6 +9200,19 @@
             <div class="gta6-hud-group">
                 <span class="gta6-hud-chip cash" id="gta6-credits-hud">$ CR --</span>
                 <span class="gta6-hud-chip" id="gta6-clock-hud">00:00</span>
+            </div>
+        </div>
+
+        <!-- Nothing OS Minimalist Glyph Status Strip (visible ONLY in theme-nothing) -->
+        <div id="nothing-hud-bar" aria-label="Nothing OS Glyph Status">
+            <div class="nothing-hud-group">
+                <span class="nothing-hud-chip glyph-brand">NOTHING OS</span>
+                <span class="nothing-hud-chip status-safe" id="nothing-status-chip">SYS • OK</span>
+                <span class="nothing-hud-chip" id="nothing-dayorder-hud">FREE ROAM</span>
+            </div>
+            <div class="nothing-hud-group">
+                <span class="nothing-hud-chip" id="nothing-credits-hud">CR --</span>
+                <span class="nothing-hud-chip clock" id="nothing-clock-hud">00:00</span>
             </div>
         </div>
 
@@ -10083,6 +11156,9 @@
             if (targetView) targetView.classList.add('active');
             if (pushToHistory && typeof triggerGta6SwitchClip === 'function') {
                 triggerGta6SwitchClip(prevViewId, viewId);
+            }
+            if (pushToHistory && typeof triggerNothingSwitchPulse === 'function') {
+                triggerNothingSwitchPulse(prevViewId, viewId);
             }
             
             const aiFab = document.getElementById('ai-fab');
@@ -13195,7 +14271,8 @@
 
         function initApp() {
             try {
-                if (localStorage.getItem('srm_ui_theme') !== 'gta6' && localStorage.getItem('srmTheme') === 'light') {
+                const _bootTheme = localStorage.getItem('srm_ui_theme');
+                if (_bootTheme !== 'gta6' && _bootTheme !== 'nothing' && localStorage.getItem('srmTheme') === 'light') {
                     document.body.classList.add('light-mode');
                 }
                 if (typeof initUiThemeSystem === 'function') {
@@ -17337,7 +18414,8 @@ function checkAndShowHolidayBanner(viewId) {
             const themeArt = document.getElementById('id-theme-art');
             if (!idCard) return;
 
-            if ((localStorage.getItem('srm_ui_theme') || 'default') === 'gta6') {
+            const activeCustomTheme = localStorage.getItem('srm_ui_theme') || 'default';
+            if (activeCustomTheme === 'gta6') {
                 idCard.dataset.theme = 'gta6';
                 if (themeArt) {
                     themeArt.className = 'id-theme-art';
@@ -17376,6 +18454,27 @@ function checkAndShowHolidayBanner(viewId) {
                             <path d="M 64 90 C 50 78 32 80 18 92 C 34 86 48 88 62 93 Z" fill="#090218"/>
                             <path d="M 64 89 C 54 70 40 62 24 64 C 40 70 52 80 62 90 Z" fill="#090218"/>
                             <path d="M 65 90 C 70 70 84 60 98 64 C 84 70 72 80 66 91 Z" fill="#090218"/>
+                        </svg>`;
+                }
+                return;
+            }
+            if (activeCustomTheme === 'nothing') {
+                idCard.dataset.theme = 'nothing';
+                if (themeArt) {
+                    themeArt.className = 'id-theme-art';
+                    themeArt.innerHTML = `
+                        <svg class="id-theme-nothing-badge" viewBox="0 0 180 180" aria-hidden="true">
+                            <path d="M 30 34 L 54 58" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" opacity="0.88"/>
+                            <path d="M 126 52 A 48 48 0 1 0 138 102" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+                            <path d="M 140 76 L 140 90" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+                            <line x1="90" y1="140" x2="90" y2="156" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>
+                            <circle cx="90" cy="166" r="4" fill="#d71921"/>
+                            <g fill="#ffffff">
+                                <circle cx="68" cy="68" r="3.2"/><circle cx="68" cy="80" r="3.2"/><circle cx="68" cy="92" r="3.2"/><circle cx="68" cy="104" r="3.2"/>
+                                <circle cx="80" cy="80" r="3.2"/><circle cx="92" cy="92" r="3.2"/>
+                                <circle cx="104" cy="68" r="3.2"/><circle cx="104" cy="80" r="3.2"/><circle cx="104" cy="92" r="3.2"/><circle cx="104" cy="104" r="3.2"/>
+                            </g>
+                            <circle cx="144" cy="40" r="6" fill="#d71921"/>
                         </svg>`;
                 }
                 return;
@@ -22716,7 +23815,9 @@ function predictDateRangeUI() {
 
         function getActiveUiTheme() {
             try {
-                return localStorage.getItem(UI_THEME_KEY) === 'gta6' ? 'gta6' : 'default';
+                const raw = localStorage.getItem(UI_THEME_KEY);
+                if (raw === 'gta6' || raw === 'nothing') return raw;
+                return 'default';
             } catch (e) {
                 return 'default';
             }
@@ -22742,15 +23843,19 @@ function predictDateRangeUI() {
             const active = getActiveUiTheme();
             const cardDefault = document.getElementById('theme-card-default');
             const cardGta6 = document.getElementById('theme-card-gta6');
+            const cardNothing = document.getElementById('theme-card-nothing');
             const statusDefault = document.getElementById('theme-status-default');
             const statusGta6 = document.getElementById('theme-status-gta6');
+            const statusNothing = document.getElementById('theme-status-nothing');
             const fabPill = document.getElementById('fab-theme-pill');
 
             if (cardDefault) cardDefault.classList.toggle('is-active', active === 'default');
             if (cardGta6) cardGta6.classList.toggle('is-active', active === 'gta6');
+            if (cardNothing) cardNothing.classList.toggle('is-active', active === 'nothing');
             if (statusDefault) statusDefault.innerText = active === 'default' ? 'Active' : 'Select';
             if (statusGta6) statusGta6.innerText = active === 'gta6' ? 'Active' : 'Enter Vice City';
-            if (fabPill) fabPill.innerText = active === 'gta6' ? 'VI' : 'SRM';
+            if (statusNothing) statusNothing.innerText = active === 'nothing' ? 'Active' : 'Enter OS';
+            if (fabPill) fabPill.innerText = active === 'gta6' ? 'VI' : (active === 'nothing' ? 'OS' : 'SRM');
         }
 
         let _gta5IntroAudioEl = null;
@@ -23364,8 +24469,58 @@ function predictDateRangeUI() {
             }, 1060));
         }
 
+        function playNothingBootChime() {
+            try {
+                if (localStorage.getItem('srm_sound_effects') === 'false') return;
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                if (!window._srmAudioCtx) window._srmAudioCtx = new AudioCtx();
+                const ctx = window._srmAudioCtx;
+                if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+                const now = ctx.currentTime;
+                [880, 1318.5].forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.085);
+                    gain.gain.setValueAtTime(0.0001, now + i * 0.085);
+                    gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.085 + 0.015);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.085 + 0.16);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + i * 0.085);
+                    osc.stop(now + i * 0.085 + 0.18);
+                });
+            } catch (e) {}
+        }
+
+        function playNothingTransition() {
+            const overlay = document.getElementById('nothing-transition-overlay');
+            if (!overlay) {
+                applyUiTheme('nothing');
+                return;
+            }
+            clearGta6TransitionTimers();
+            overlay.classList.remove('active');
+            overlay.style.display = 'flex';
+            void overlay.offsetWidth;
+            overlay.classList.add('active');
+
+            playNothingBootChime();
+            if (typeof triggerHaptic === 'function') triggerHaptic('medium');
+
+            _gta6TransTimers.push(setTimeout(() => {
+                applyUiTheme('nothing');
+            }, 300));
+
+            _gta6TransTimers.push(setTimeout(() => {
+                overlay.classList.remove('active');
+                overlay.style.display = 'none';
+            }, 960));
+        }
+
         function selectUiTheme(themeId) {
-            const target = themeId === 'gta6' ? 'gta6' : 'default';
+            const target = (themeId === 'gta6' || themeId === 'nothing') ? themeId : 'default';
             const current = getActiveUiTheme();
             closeThemesModal();
 
@@ -23373,6 +24528,8 @@ function predictDateRangeUI() {
                 if (target === 'gta6') {
                     // Allow replaying the cool GTA 6 transition if user taps GTA 6 card again
                     playGta6Transition();
+                } else if (target === 'nothing') {
+                    playNothingTransition();
                 } else if (typeof triggerHaptic === 'function') {
                     triggerHaptic('light');
                 }
@@ -23381,13 +24538,15 @@ function predictDateRangeUI() {
 
             if (target === 'gta6') {
                 playGta6Transition();
+            } else if (target === 'nothing') {
+                playNothingTransition();
             } else {
                 playSrmRestoreTransition();
             }
         }
 
         function applyUiTheme(themeId) {
-            const normalized = themeId === 'gta6' ? 'gta6' : 'default';
+            const normalized = (themeId === 'gta6' || themeId === 'nothing') ? themeId : 'default';
             try { localStorage.setItem(UI_THEME_KEY, normalized); } catch (e) {}
 
             const root = document.documentElement;
@@ -23395,6 +24554,9 @@ function predictDateRangeUI() {
             const brandLogo = document.getElementById('main-hub-brand-logo');
             const favicon = document.getElementById('dynamic-favicon');
             const navMeta = document.querySelector('meta[name="navigation-bar-color"]');
+
+            root.classList.remove('theme-gta6', 'theme-nothing');
+            if (body) body.classList.remove('theme-gta6', 'theme-nothing');
 
             if (normalized === 'gta6') {
                 root.classList.add('theme-gta6');
@@ -23406,13 +24568,19 @@ function predictDateRangeUI() {
                 if (favicon) favicon.href = 'images/themes/gta6-logo.svg';
                 document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', '#15052b'));
                 if (navMeta) navMeta.setAttribute('content', '#090218');
-            } else {
-                root.classList.remove('theme-gta6');
+            } else if (normalized === 'nothing') {
+                root.classList.add('theme-nothing');
                 if (body) {
-                    body.classList.remove('theme-gta6');
-                    if (localStorage.getItem('srmTheme') === 'light') {
-                        body.classList.add('light-mode');
-                    }
+                    body.classList.add('theme-nothing');
+                    body.classList.remove('light-mode');
+                }
+                if (brandLogo) brandLogo.src = 'images/themes/nothing-logo.svg';
+                if (favicon) favicon.href = 'images/themes/nothing-logo.svg';
+                document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', '#000000'));
+                if (navMeta) navMeta.setAttribute('content', '#000000');
+            } else {
+                if (body && localStorage.getItem('srmTheme') === 'light') {
+                    body.classList.add('light-mode');
                 }
                 if (brandLogo) brandLogo.src = 'images/app-icon.svg';
                 if (favicon) favicon.href = 'images/app-icon.svg';
@@ -23430,77 +24598,106 @@ function predictDateRangeUI() {
             }
         }
 
+        function getLiveThemeTelemetry() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+
+            const credEl = document.getElementById('home-credit-val');
+            const credText = credEl ? credEl.innerText.trim() : '--';
+            const credits = credText && credText !== '-' ? credText : null;
+
+            let dayOrderLabel = null;
+            let dayState = 'roam';
+            try {
+                const tzoffset = now.getTimezoneOffset() * 60000;
+                const dateStr = (new Date(now - tzoffset)).toISOString().slice(0, 10);
+                const plan = (typeof srmPlanner !== 'undefined') ? srmPlanner[dateStr] : null;
+                if (plan && plan.type === 'Day Order') {
+                    dayOrderLabel = `DAY ORDER ${plan.value}`;
+                    dayState = 'class';
+                } else if (plan && plan.type === 'Holiday') {
+                    dayOrderLabel = 'HOLIDAY';
+                    dayState = 'holiday';
+                } else if (now.getDay() === 0 || now.getDay() === 6) {
+                    dayOrderLabel = 'WEEKEND';
+                    dayState = 'weekend';
+                }
+            } catch (e) {}
+
+            let pctVal = NaN;
+            const attEl = document.getElementById('home-att-val');
+            if (attEl) {
+                const parsed = parseFloat(attEl.innerText.replace('%', '').trim());
+                if (!isNaN(parsed)) pctVal = parsed;
+            }
+            if (isNaN(pctVal)) {
+                try {
+                    const att = JSON.parse(localStorage.getItem('squadAttendance') || '[]');
+                    if (att.length > 0) {
+                        let cond = 0, abs = 0;
+                        att.forEach(s => { cond += parseInt(s.conducted) || 0; abs += parseInt(s.absent) || 0; });
+                        if (cond > 0) pctVal = ((cond - abs) / cond) * 100;
+                    }
+                } catch (e) {}
+            }
+
+            return { hh, mm, credits, dayOrderLabel, dayState, pctVal };
+        }
+
+        function updateNothingHudBar(t = null) {
+            const statusChip = document.getElementById('nothing-status-chip');
+            const dayOrderChip = document.getElementById('nothing-dayorder-hud');
+            const creditsChip = document.getElementById('nothing-credits-hud');
+            const clockChip = document.getElementById('nothing-clock-hud');
+            if (!statusChip && !dayOrderChip && !creditsChip && !clockChip) return;
+
+            const data = t || getLiveThemeTelemetry();
+            if (clockChip) clockChip.innerText = `${data.hh}:${data.mm} IST`;
+            if (creditsChip) creditsChip.innerText = data.credits ? `CR ${data.credits}` : 'CR --';
+            if (dayOrderChip) {
+                dayOrderChip.innerText = data.dayOrderLabel || 'FREE ROAM';
+            }
+            if (statusChip) {
+                if (!isNaN(data.pctVal)) {
+                    const isLow = data.pctVal < 75;
+                    statusChip.innerText = isLow ? `LOW • ${data.pctVal.toFixed(0)}%` : `SAFE • ${data.pctVal.toFixed(0)}%`;
+                    statusChip.className = `nothing-hud-chip ${isLow ? 'status-low' : 'status-safe'}`;
+                } else {
+                    statusChip.innerText = 'SYS • OK';
+                    statusChip.className = 'nothing-hud-chip status-safe';
+                }
+            }
+        }
+
         function updateGta6HudBar() {
+            const t = getLiveThemeTelemetry();
+            updateNothingHudBar(t);
+
             const starsWrap = document.getElementById('gta6-wanted-stars');
             const statusChip = document.getElementById('gta6-status-chip');
             const dayOrderChip = document.getElementById('gta6-dayorder-hud');
             const creditsChip = document.getElementById('gta6-credits-hud');
             const clockChip = document.getElementById('gta6-clock-hud');
 
-            // 1. Live Clock
-            if (clockChip) {
-                const now = new Date();
-                const hh = String(now.getHours()).padStart(2, '0');
-                const mm = String(now.getMinutes()).padStart(2, '0');
-                clockChip.innerText = `${hh}:${mm} VICE`;
-            }
-
-            // 2. Live Credits
-            if (creditsChip) {
-                const credEl = document.getElementById('home-credit-val');
-                const credText = credEl ? credEl.innerText.trim() : '--';
-                creditsChip.innerText = credText && credText !== '-' ? `$ ${credText} CR` : '$ CR --';
-            }
-
-            // 3. Live Day Order / Holiday from srmPlanner
+            if (clockChip) clockChip.innerText = `${t.hh}:${t.mm} VICE`;
+            if (creditsChip) creditsChip.innerText = t.credits ? `$ ${t.credits} CR` : '$ CR --';
             if (dayOrderChip) {
-                try {
-                    const todayLocal = new Date();
-                    const tzoffset = todayLocal.getTimezoneOffset() * 60000;
-                    const dateStr = (new Date(todayLocal - tzoffset)).toISOString().slice(0, 10);
-                    const plan = (typeof srmPlanner !== 'undefined') ? srmPlanner[dateStr] : null;
-                    if (plan && plan.type === 'Day Order') {
-                        dayOrderChip.innerText = `DAY ORDER ${plan.value}`;
-                    } else if (plan && plan.type === 'Holiday') {
-                        dayOrderChip.innerText = 'HOLIDAY ROAM';
-                    } else if (todayLocal.getDay() === 0 || todayLocal.getDay() === 6) {
-                        dayOrderChip.innerText = 'WEEKEND ROAM';
-                    } else {
-                        dayOrderChip.innerText = 'LEONIDA';
-                    }
-                } catch (e) {
-                    dayOrderChip.innerText = 'LEONIDA';
-                }
+                if (t.dayState === 'holiday') dayOrderChip.innerText = 'HOLIDAY ROAM';
+                else if (t.dayState === 'weekend') dayOrderChip.innerText = 'WEEKEND ROAM';
+                else dayOrderChip.innerText = t.dayOrderLabel || 'LEONIDA';
             }
 
-            // 4. Wanted Stars synced to live Attendance %
             if (starsWrap && statusChip) {
-                let pctVal = NaN;
-                const attEl = document.getElementById('home-att-val');
-                if (attEl) {
-                    const parsed = parseFloat(attEl.innerText.replace('%', '').trim());
-                    if (!isNaN(parsed)) pctVal = parsed;
-                }
-                if (isNaN(pctVal)) {
-                    try {
-                        const att = JSON.parse(localStorage.getItem('squadAttendance') || '[]');
-                        if (att.length > 0) {
-                            let cond = 0, abs = 0;
-                            att.forEach(s => { cond += parseInt(s.conducted) || 0; abs += parseInt(s.absent) || 0; });
-                            if (cond > 0) pctVal = ((cond - abs) / cond) * 100;
-                        }
-                    } catch (e) {}
-                }
-
                 let litCount = 5;
                 let isHeat = false;
-                if (!isNaN(pctVal)) {
-                    if (pctVal >= 90) litCount = 5;
-                    else if (pctVal >= 82) litCount = 4;
-                    else if (pctVal >= 75) litCount = 3;
-                    else if (pctVal >= 65) { litCount = 2; isHeat = true; }
+                if (!isNaN(t.pctVal)) {
+                    if (t.pctVal >= 90) litCount = 5;
+                    else if (t.pctVal >= 82) litCount = 4;
+                    else if (t.pctVal >= 75) litCount = 3;
+                    else if (t.pctVal >= 65) { litCount = 2; isHeat = true; }
                     else { litCount = 1; isHeat = true; }
-                    statusChip.innerText = isHeat ? `HEAT • ${pctVal.toFixed(0)}%` : `SAFE • ${pctVal.toFixed(0)}%`;
+                    statusChip.innerText = isHeat ? `HEAT • ${t.pctVal.toFixed(0)}%` : `SAFE • ${t.pctVal.toFixed(0)}%`;
                 } else {
                     statusChip.innerText = 'VICE READY';
                 }
@@ -23703,6 +24900,22 @@ function predictDateRangeUI() {
             _gta6SwitchTimers.push(setTimeout(() => finishGta6SwitchClip(), 2400));
         }
 
+        let _nothingSwitchTimer = null;
+        function triggerNothingSwitchPulse(prevViewId, nextViewId) {
+            if (!document.body.classList.contains('theme-nothing') || _gta6TransActive) return;
+            if (!prevViewId || prevViewId === nextViewId) return;
+            if (!GTA6_SWITCH_VIEWS.has(nextViewId)) return;
+            const bar = document.getElementById('nothing-switch-overlay');
+            if (!bar) return;
+            if (_nothingSwitchTimer) clearTimeout(_nothingSwitchTimer);
+            bar.classList.remove('active');
+            void bar.offsetWidth;
+            bar.classList.add('active');
+            _nothingSwitchTimer = setTimeout(() => {
+                bar.classList.remove('active');
+            }, 300);
+        }
+
         function initUiThemeSystem() {
             applyUiTheme(getActiveUiTheme());
             if (getActiveUiTheme() === 'gta6') ensureGta6SwitchVideo();
@@ -23726,7 +24939,9 @@ function predictDateRangeUI() {
             ensureGta6PreloadVideo(eagerBoot);
         }, 1200));
         setInterval(() => {
-            if (getActiveUiTheme() === 'gta6') updateGta6HudBar();
+            const active = getActiveUiTheme();
+            if (active === 'gta6') updateGta6HudBar();
+            else if (active === 'nothing') updateNothingHudBar();
         }, 30000);
     </script>
 </body>

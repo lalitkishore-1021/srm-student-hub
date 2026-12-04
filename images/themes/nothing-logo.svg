@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="nothingBg" cx="35%" cy="25%" r="85%">
+      <stop offset="0%" stop-color="#1c1c20"/>
+      <stop offset="55%" stop-color="#0b0b0d"/>
+      <stop offset="100%" stop-color="#030304"/>
+    </radialGradient>
+    <pattern id="nothingDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.4" fill="#ffffff" fill-opacity="0.09"/>
+    </pattern>
+    <clipPath id="nothingClip">
+      <rect width="512" height="512" rx="112" ry="112"/>
+    </clipPath>
+    <filter id="glyphGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#ffffff" flood-opacity="0.45"/>
+    </filter>
+    <filter id="redDotGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#d71921" flood-opacity="0.85"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#nothingClip)">
+    <rect width="512" height="512" fill="url(#nothingBg)"/>
+    <rect width="512" height="512" fill="url(#nothingDots)"/>
+
+    <!-- Upper Left Telemetry Glyph Bar -->
+    <g filter="url(#glyphGlow)">
+      <path d="M 86 96 L 164 174" stroke="#ffffff" stroke-width="18" stroke-linecap="round" opacity="0.9"/>
+    </g>
+
+    <!-- Main Center Open Glyph C-Ring -->
+    <g filter="url(#glyphGlow)">
+      <path d="M 352 152 A 136 136 0 1 0 388 294" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
+      <path d="M 392 224 L 392 262" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round" opacity="0.92"/>
+    </g>
+
+    <!-- Bottom Charging Pill Glyph + Red Indicator Dot -->
+    <g filter="url(#glyphGlow)">
+      <line x1="256" y1="398" x2="256" y2="444" stroke="#ffffff" stroke-width="18" stroke-linecap="round" opacity="0.92"/>
+    </g>
+    <circle cx="256" cy="466" r="10" fill="#d71921" filter="url(#redDotGlow)"/>
+
+    <!-- Dot-Matrix Center "N" / Matrix Cluster -->
+    <g fill="#ffffff">
+      <!-- Left vertical column -->
+      <circle cx="192" cy="196" r="9.5"/>
+      <circle cx="192" cy="226" r="9.5"/>
+      <circle cx="192" cy="256" r="9.5"/>
+      <circle cx="192" cy="286" r="9.5"/>
+      <circle cx="192" cy="316" r="9.5"/>
+      <!-- Diagonal dots -->
+      <circle cx="222" cy="226" r="9.5"/>
+      <circle cx="252" cy="256" r="9.5"/>
+      <circle cx="282" cy="286" r="9.5"/>
+      <!-- Right vertical column -->
+      <circle cx="312" cy="196" r="9.5"/>
+      <circle cx="312" cy="226" r="9.5"/>
+      <circle cx="312" cy="256" r="9.5"/>
+      <circle cx="312" cy="286" r="9.5"/>
+      <circle cx="312" cy="316" r="9.5"/>
+    </g>
+
+    <!-- Signature Surgical Nothing Red Hardware Status Dot -->
+    <circle cx="404" cy="116" r="18" fill="#d71921" filter="url(#redDotGlow)"/>
+  </g>
+
+  <!-- Crisp Outer Industrial Bezel -->
+  <rect x="6" y="6" width="500" height="500" rx="106" ry="106" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="5"/>
+</svg>
