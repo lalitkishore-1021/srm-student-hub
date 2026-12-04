@@ -1,5 +1,5 @@
 // Change this version number every time you want to force phones to update!
-const CACHE_NAME = 'srm-hub-v125-gta6-theme-banner';
+const CACHE_NAME = 'srm-hub-v126-gta6-vice-deluxe';
 
 const ASSETS_TO_CACHE = [
     '/',
