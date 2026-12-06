@@ -2031,67 +2031,45 @@
             position: absolute;
             border-radius: 50%;
             pointer-events: none;
-            background: radial-gradient(
-                circle at 36% 32%,
-                rgba(233, 213, 255, 0.42) 0%,
-                rgba(192, 132, 252, 0.34) 24%,
-                rgba(147, 51, 234, 0.24) 48%,
-                rgba(88, 28, 135, 0.09) 68%,
-                transparent 80%
-            );
-            filter: blur(42px);
-            box-shadow: inset 0 0 45px rgba(243, 232, 255, 0.16);
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.28), transparent 70%);
+            filter: blur(65px);
             will-change: transform, opacity;
         }
         .cosmic-purple-ball.ball-br {
-            width: clamp(280px, 44vw, 500px);
-            height: clamp(280px, 44vw, 500px);
-            bottom: -110px;
-            right: -90px;
-            animation: purpleBallDriftA 11s ease-in-out infinite alternate;
+            width: 440px;
+            height: 440px;
+            bottom: -100px;
+            right: -80px;
+            animation: purpleBallDriftA 15s ease-in-out infinite reverse;
         }
         .cosmic-purple-ball.ball-tl {
-            width: clamp(240px, 38vw, 420px);
-            height: clamp(240px, 38vw, 420px);
-            top: -110px;
-            left: -90px;
-            opacity: 0.72;
-            animation: purpleBallDriftB 13s ease-in-out infinite alternate;
+            width: 440px;
+            height: 440px;
+            top: 10%;
+            left: 5%;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.14), transparent 70%);
+            animation: purpleBallDriftB 12s ease-in-out infinite;
         }
         .cosmic-purple-ball.ball-glass-core {
-            width: clamp(200px, 31vw, 330px);
-            height: clamp(200px, 31vw, 330px);
-            right: 7%;
-            bottom: 9%;
-            filter: blur(8px);
-            border: 1.5px solid rgba(233, 213, 255, 0.34);
-            background: radial-gradient(
-                circle at 30% 28%,
-                rgba(250, 245, 255, 0.38) 0%,
-                rgba(216, 180, 254, 0.28) 28%,
-                rgba(168, 85, 247, 0.22) 52%,
-                rgba(107, 33, 168, 0.08) 76%,
-                transparent 88%
-            );
-            box-shadow: inset 0 4px 28px rgba(255, 255, 255, 0.28), 0 0 65px rgba(168, 85, 247, 0.34);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            opacity: 0.78;
-            animation: purpleBallDriftC 9s ease-in-out infinite alternate;
+            width: 320px;
+            height: 320px;
+            right: -50px;
+            bottom: -60px;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.22), transparent 70%);
+            filter: blur(65px);
+            animation: purpleBallDriftC 18s ease-in-out infinite alternate;
         }
         @keyframes purpleBallDriftA {
-            0% { transform: translate3d(0, 0, 0) scale(1); }
-            50% { transform: translate3d(-28px, -24px, 0) scale(1.08); }
-            100% { transform: translate3d(-10px, -42px, 0) scale(0.96); }
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-25px, -20px) scale(1.08); }
         }
         @keyframes purpleBallDriftB {
-            0% { transform: translate3d(0, 0, 0) scale(0.96); }
-            50% { transform: translate3d(26px, 22px, 0) scale(1.08); }
-            100% { transform: translate3d(12px, 36px, 0) scale(1); }
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, 25px) scale(1.1); }
         }
         @keyframes purpleBallDriftC {
-            0% { transform: translate3d(0, 0, 0) scale(0.94); opacity: 0.48; }
-            100% { transform: translate3d(-26px, -28px, 0) scale(1.1); opacity: 0.78; }
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.9; }
+            50% { transform: translate(-20px, -16px) scale(1.06); opacity: 1; }
         }
 
         .landing-lockup {
@@ -2551,32 +2529,12 @@
             background-image: linear-gradient(rgba(168,85,247,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,0.04) 1px, transparent 1px);
             background-size: 40px 40px;
         }
-        .orb-1, .orb-2, .orb-3 { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(55px); }
-        .orb-1 {
-            width: clamp(280px, 40vw, 460px); height: clamp(280px, 40vw, 460px);
-            background: radial-gradient(circle at 38% 36%, rgba(216,180,254,0.28), rgba(147,51,234,0.18) 45%, transparent 72%);
-            top: -80px; left: -80px;
-            animation: floatOrbViolet 12s ease-in-out infinite;
-        }
-        .orb-2 {
-            width: clamp(320px, 46vw, 520px); height: clamp(320px, 46vw, 520px);
-            background: radial-gradient(circle at 36% 32%, rgba(233,213,255,0.42), rgba(168,85,247,0.34) 30%, rgba(126,34,206,0.22) 55%, transparent 76%);
-            bottom: -110px; right: -90px;
-            animation: floatOrbViolet 14s ease-in-out infinite reverse;
-        }
-        .orb-3 {
-            width: clamp(210px, 28vw, 310px); height: clamp(210px, 28vw, 310px);
-            background: radial-gradient(circle at 30% 30%, rgba(243,232,255,0.24), rgba(168,85,247,0.18) 50%, transparent 75%);
-            border: 1px solid rgba(216,180,254,0.14);
-            backdrop-filter: blur(18px);
-            bottom: 8%; right: 6%;
-            filter: blur(22px);
-            animation: floatOrbViolet 10s ease-in-out infinite alternate;
-        }
-        @keyframes floatOrbViolet {
-            0%, 100% { transform: translate3d(0,0,0) scale(1); }
-            50% { transform: translate3d(-24px, 18px, 0) scale(1.07); }
-        }
+        .orb-1, .orb-2, .orb-3 { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(65px); }
+        .orb-1 { width: 440px; height: 440px; background: radial-gradient(circle, rgba(245,158,11,0.14), transparent 70%); top: 10%; left: 5%; animation: floatOrbAmber 12s ease-in-out infinite; }
+        .orb-2 { width: 440px; height: 440px; background: radial-gradient(circle, rgba(138,43,226,0.28), transparent 70%); bottom: -100px; right: -80px; animation: floatOrbViolet 15s ease-in-out infinite reverse; }
+        .orb-3 { width: 320px; height: 320px; background: radial-gradient(circle, rgba(138,43,226,0.22), transparent 70%); bottom: -60px; right: -50px; animation: floatOrbViolet 18s ease-in-out infinite alternate; }
+        @keyframes floatOrbAmber { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, 25px) scale(1.1); } }
+        @keyframes floatOrbViolet { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-25px, -20px) scale(1.08); } }
 
         .penguin-stage-wrap {
             position: relative;
@@ -2682,10 +2640,95 @@
             transform: rotate(-4deg) translateY(1.5px);
         }
 
+        /* Circular Shell + Progressive Perimeter Ring around Login Orb */
+        .login-orb-shell {
+            position: relative;
+            width: min(444px, 94vw);
+            height: min(444px, 94vw);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+        .orb-progress-svg {
+            position: absolute;
+            inset: -4px;
+            width: calc(100% + 8px);
+            height: calc(100% + 8px);
+            pointer-events: none;
+            z-index: 6;
+            transform: rotate(-90deg);
+            opacity: 0;
+            transition: opacity 0.28s ease;
+        }
+        .login-orb-shell.is-syncing .orb-progress-svg {
+            opacity: 1;
+        }
+        .orb-ring-track {
+            fill: none;
+            stroke: rgba(192, 132, 252, 0.14);
+            stroke-width: 3.2;
+        }
+        .orb-ring-bar {
+            fill: none;
+            stroke-width: 3.6;
+            stroke-linecap: round;
+            stroke-dasharray: 612.61;
+            stroke-dashoffset: 612.61;
+            transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+            filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.85));
+        }
+        .login-orb-shell.is-success .orb-ring-bar {
+            filter: drop-shadow(0 0 12px rgba(74, 222, 128, 0.85));
+        }
+        .login-orb-shell.is-error .orb-ring-bar {
+            filter: drop-shadow(0 0 10px rgba(251, 113, 133, 0.85));
+        }
+        .orb-pct-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: rgba(168, 85, 247, 0.14);
+            border: 1px solid rgba(192, 132, 252, 0.32);
+            color: #e9d5ff;
+            font-family: 'Space Grotesk', 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 0.04em;
+            margin-bottom: 12px;
+            box-shadow: 0 0 20px rgba(147, 51, 234, 0.22);
+        }
+        .orb-spinner {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(216, 180, 254, 0.25);
+            border-top-color: #c084fc;
+            border-radius: 50%;
+            animation: spin 0.75s linear infinite;
+            flex-shrink: 0;
+        }
+        .orb-status-pill {
+            display: none;
+            width: 100%;
+            padding: 7px 12px;
+            border-radius: 16px;
+            font-size: 0.72rem;
+            line-height: 1.28;
+            text-align: center;
+            box-sizing: border-box;
+            background: rgba(168, 85, 247, 0.14);
+            border: 1px solid rgba(192, 132, 252, 0.36);
+            color: #e9d5ff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
         /* Sculpted Circular Glass Card (Image 3 shape + Image 2 cosmic black/purple aesthetic) */
         .login-card-enhanced {
-            width: min(444px, 94vw);
-            min-height: min(444px, 94vw);
+            width: 100%;
+            height: 100%;
             border-radius: 50%;
             background: radial-gradient(
                 circle at 30% 22%,
@@ -2713,9 +2756,11 @@
             box-sizing: border-box;
         }
         .login-card-enhanced.is-loading-state {
-            border-radius: 36px;
-            min-height: 320px;
-            padding: 36px 32px;
+            box-shadow:
+                inset 0 2px 14px rgba(243, 232, 255, 0.18),
+                inset 0 -14px 28px rgba(0, 0, 0, 0.7),
+                0 32px 80px rgba(0, 0, 0, 0.9),
+                0 0 75px rgba(168, 85, 247, 0.36);
         }
         .login-card-enhanced::before {
             content: '';
@@ -2874,15 +2919,26 @@
             transform: translateY(1px) scale(0.98);
         }
         @media (max-width: 440px) {
-            .login-card-enhanced {
-                width: min(368px, 94vw);
-                min-height: min(368px, 94vw);
-                padding: 32px 34px 28px;
+            .login-orb-shell {
+                width: min(372px, 95vw);
+                height: min(372px, 95vw);
             }
-            #login-form-container, .portal-orb-form { max-width: 268px; }
+            .login-card-enhanced {
+                padding: 26px 32px 22px;
+            }
+            #portal-card-box {
+                padding: 24px 32px 18px;
+            }
+            #portal-card-box .login-headline { font-size: 1.36rem; margin-bottom: 2px; }
+            #portal-card-box .login-subtext { margin-bottom: 9px; font-size: 0.72rem; }
+            #portal-card-box .portal-orb-form { max-width: 260px; gap: 7px; }
+            #portal-card-box .login-input { padding: 10px 38px 10px 36px; font-size: 0.81rem; }
+            #portal-card-box .login-auth-btn { padding: 11px 18px; font-size: 0.82rem; margin-top: 2px; }
+            #portal-card-box .orb-status-pill { padding: 6px 10px; font-size: 0.68rem; line-height: 1.24; }
+            #login-form-container, .portal-orb-form { max-width: 264px; gap: 8px; }
             .login-input { padding: 11px 40px 11px 38px; font-size: 0.84rem; }
-            .login-subtext { margin-bottom: 14px; font-size: 0.78rem; }
-            .penguin-actor { width: 118px; height: 94px; margin-bottom: -22px; }
+            .login-subtext { margin-bottom: 12px; font-size: 0.76rem; }
+            .penguin-actor { width: 116px; height: 92px; margin-bottom: -22px; }
         }
         .login-loading-bar {
             height: 2px; position: absolute; top: 0; left: 0; width: 100%; background: linear-gradient(90deg, #a855f7, #6366f1, #a855f7);
@@ -9955,46 +10011,54 @@
 
         <div class="penguin-stage-wrap">
             <div class="penguin-actor" id="login-penguin" data-state="idle" aria-hidden="true"></div>
-            <div class="login-card-enhanced" id="login-card-box">
-                <h2 class="login-headline">Login</h2>
-                <p class="login-subtext">Use Academia credentials</p>
+            <div class="login-orb-shell" id="login-orb-shell">
+                <svg class="orb-progress-svg" id="login-orb-svg" viewBox="0 0 200 200" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="loginOrbRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#e9d5ff"/>
+                            <stop offset="45%" stop-color="#c084fc"/>
+                            <stop offset="100%" stop-color="#6366f1"/>
+                        </linearGradient>
+                    </defs>
+                    <circle class="orb-ring-track" cx="100" cy="100" r="97.5"/>
+                    <circle class="orb-ring-bar" id="login-orb-ring-bar" cx="100" cy="100" r="97.5" stroke="url(#loginOrbRingGrad)"/>
+                </svg>
+                <div class="login-card-enhanced" id="login-card-box">
+                    <h2 class="login-headline">Login</h2>
+                    <p class="login-subtext">Use Academia credentials</p>
 
-                <div id="login-form-container">
-                    <div class="login-input-wrapper">
-                        <span class="login-input-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-                        <input type="text" id="srm-reg" placeholder="NetID (e.g. bl9209) or SRM Email" class="login-input" autocomplete="username" onkeydown="if(event.key==='Enter') startLiveSync();">
+                    <div id="login-form-container">
+                        <div class="login-input-wrapper">
+                            <span class="login-input-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                            <input type="text" id="srm-reg" placeholder="NetID (e.g. bl9209) or SRM Email" class="login-input" autocomplete="username" onkeydown="if(event.key==='Enter') startLiveSync();">
+                        </div>
+
+                        <div class="login-input-wrapper">
+                            <span class="login-input-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+                            <input type="password" id="srm-pwd" placeholder="Academia Password" required class="login-input" autocomplete="current-password" onkeydown="if(event.key==='Enter') startLiveSync();">
+                            <button type="button" id="login-pwd-toggle" class="login-pwd-toggle" aria-label="Show password">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="login-meta-row">
+                            <label class="login-remember-label" for="login-remember-toggle">
+                                <input type="checkbox" id="login-remember-toggle" class="login-remember-input" checked>
+                                <span class="login-switch-track"><span class="login-switch-thumb"></span></span>
+                                <span>Remember me</span>
+                            </label>
+                            <a href="https://academia.srmist.edu.in/" target="_blank" rel="noopener noreferrer" class="login-forgot-link">Forgot password?</a>
+                        </div>
+
+                        <button class="login-auth-btn" id="login-auth-btn" onclick="startLiveSync()">SIGN IN</button>
                     </div>
 
-                    <div class="login-input-wrapper">
-                        <span class="login-input-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-                        <input type="password" id="srm-pwd" placeholder="Academia Password" required class="login-input" autocomplete="current-password" onkeydown="if(event.key==='Enter') startLiveSync();">
-                        <button type="button" id="login-pwd-toggle" class="login-pwd-toggle" aria-label="Show password">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                        </button>
+                    <div id="login-loader-container" style="display: none; flex-direction: column; align-items: center; justify-content: center; margin-top: 8px; width: 100%; max-width: 268px;">
+                        <div class="orb-pct-pill" id="login-progress-pct"><span class="orb-spinner" style="margin-right:8px;"></span><span id="login-progress-pct-text">0%</span></div>
+                        <h3 id="sync-status" style="margin: 0 0 10px 0; font-size: 0.88rem; color: #e9d5ff; font-family: 'Space Grotesk', 'Montserrat', sans-serif; line-height: 1.4;">Connecting to Academia...</h3>
+                        <div id="login-tip" style="color: rgba(216,180,254,0.68); font-size: 0.76rem; font-style: italic; min-height: 34px; padding: 0 6px; text-align: center; transition: opacity 0.3s; line-height: 1.38;">Did you know? The library has a massive collection of e-books available for free.</div>
+                        <button id="login-back-btn" class="action-btn" style="display: none; margin-top: 12px; background: rgba(168,85,247,0.22); border: 1px solid rgba(192,132,252,0.35); color: #fff; border-radius: 999px; padding: 9px 22px; font-weight: 700;" onclick="document.getElementById('login-loader-container').style.display='none'; document.getElementById('login-form-container').style.display='flex'; if(typeof setOrbProgress==='function') setOrbProgress('login', 0, 'idle'); this.style.display='none'; window.abortLoginSync=true;">&#8592; Try Again</button>
                     </div>
-
-                    <div class="login-meta-row">
-                        <label class="login-remember-label" for="login-remember-toggle">
-                            <input type="checkbox" id="login-remember-toggle" class="login-remember-input" checked>
-                            <span class="login-switch-track"><span class="login-switch-thumb"></span></span>
-                            <span>Remember me</span>
-                        </label>
-                        <a href="https://academia.srmist.edu.in/" target="_blank" rel="noopener noreferrer" class="login-forgot-link">Forgot password?</a>
-                    </div>
-
-                    <button class="login-auth-btn" id="login-auth-btn" onclick="startLiveSync()">SIGN IN</button>
-                </div>
-
-                <div id="login-loader-container" style="display: none; flex-direction: column; align-items: center; justify-content: center; margin-top: 12px; width: 100%;">
-                    <h3 id="sync-status" style="margin: 0 0 14px 0; font-size: 1rem; color: #c084fc; font-family: 'Space Grotesk', 'Montserrat', sans-serif;"> Loading your data...</h3>
-
-                    <div style="width: 100%; max-width: 268px; height: 34px; background: rgba(255,255,255,0.06); border: 1px solid rgba(192,132,252,0.22); border-radius: 999px; position: relative; overflow: visible; margin-bottom: 18px; box-shadow: inset 0 3px 10px rgba(0,0,0,0.5);">
-                        <div id="login-progress-bar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #7c3aed, #c084fc); border-radius: 999px; transition: width 1s linear; box-shadow: inset 0 2px 5px rgba(255,255,255,0.3);"></div>
-                        <div id="login-progress-thumb" style="position: absolute; left: 0%; top: 50%; transform: translate(-50%, -50%); width: 52px; height: 30px; background: linear-gradient(135deg, #9333ea, #6366f1); border-radius: 999px; display: flex; justify-content: center; align-items: center; color: #fff; font-weight: 800; font-size: 0.78rem; box-shadow: 0 4px 12px rgba(0,0,0,0.6), inset 0 2px 3px rgba(255,255,255,0.4); transition: left 1s linear;">0%</div>
-                    </div>
-
-                    <div id="login-tip" style="color: var(--text-sub); font-size: 0.84rem; font-style: italic; min-height: 36px; padding: 0 8px; text-align: center; transition: opacity 0.3s;"> Did you know? The library has a massive collection of e-books available for free.</div>
-                    <button id="login-back-btn" class="action-btn" style="display: none; margin-top: 14px; background: rgba(255,255,255,0.1); color: #fff; border-radius: 999px; padding: 10px 22px;" onclick="document.getElementById('login-loader-container').style.display='none'; document.getElementById('login-form-container').style.display='flex'; document.getElementById('login-card-box')?.classList.remove('is-loading-state'); this.style.display='none'; window.abortLoginSync=true;">&#8592; Try Again</button>
                 </div>
             </div>
         </div>
@@ -10044,44 +10108,57 @@
 
         <div class="penguin-stage-wrap">
             <div class="penguin-actor" id="portal-penguin" data-state="idle" aria-hidden="true"></div>
-            <div class="login-card-enhanced" id="portal-card-box">
-                <button type="button" onclick="closePortalSyncModal()" aria-label="Close Portal Login" style="position: absolute; top: 18px; right: 50%; transform: translateX(clamp(82px, 22vw, 118px)); background: rgba(255,255,255,0.08); border: 1px solid rgba(216,180,254,0.22); color: rgba(233,213,255,0.8); border-radius: 50%; width: 30px; height: 30px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; z-index: 5;" onmouseover="this.style.background='rgba(168,85,247,0.32)';this.style.color='#fff'" onmouseout="this.style.background='rgba(255,255,255,0.08)';this.style.color='rgba(233,213,255,0.8)'">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                </button>
+            <div class="login-orb-shell" id="portal-orb-shell">
+                <svg class="orb-progress-svg" id="portal-orb-svg" viewBox="0 0 200 200" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="portalOrbRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#e9d5ff"/>
+                            <stop offset="45%" stop-color="#c084fc"/>
+                            <stop offset="100%" stop-color="#6366f1"/>
+                        </linearGradient>
+                    </defs>
+                    <circle class="orb-ring-track" cx="100" cy="100" r="97.5"/>
+                    <circle class="orb-ring-bar" id="portal-orb-ring-bar" cx="100" cy="100" r="97.5" stroke="url(#portalOrbRingGrad)"/>
+                </svg>
+                <div class="login-card-enhanced" id="portal-card-box">
+                    <button type="button" onclick="closePortalSyncModal()" aria-label="Close Portal Login" style="position: absolute; top: 11%; right: 17.5%; background: rgba(255,255,255,0.08); border: 1px solid rgba(216,180,254,0.22); color: rgba(233,213,255,0.8); border-radius: 50%; width: 28px; height: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; z-index: 5;" onmouseover="this.style.background='rgba(168,85,247,0.32)';this.style.color='#fff'" onmouseout="this.style.background='rgba(255,255,255,0.08)';this.style.color='rgba(233,213,255,0.8)'">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
 
-                <h2 class="login-headline">Student Portal</h2>
-                <p class="login-subtext">Use SRM Student Portal password</p>
+                    <h2 class="login-headline">Student Portal</h2>
+                    <p class="login-subtext">Use SRM Student Portal password</p>
 
-                <div class="portal-orb-form">
-                    <div class="login-input-wrapper">
-                        <span class="login-input-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-                        <input type="text" id="portal-modal-netid" placeholder="NetID (e.g. bl9209)" class="login-input" autocomplete="username" onkeydown="if(event.key==='Enter') submitPortalSync();">
-                    </div>
+                    <div class="portal-orb-form">
+                        <div class="login-input-wrapper">
+                            <span class="login-input-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                            <input type="text" id="portal-modal-netid" placeholder="NetID (e.g. bl9209)" class="login-input" autocomplete="username" onkeydown="if(event.key==='Enter') submitPortalSync();">
+                        </div>
 
-                    <div class="login-input-wrapper">
-                        <span class="login-input-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-                        <input type="password" id="portal-modal-pwd" placeholder="Portal Password" class="login-input" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitPortalSync();">
-                        <button type="button" id="portal-pwd-toggle" class="login-pwd-toggle" onclick="togglePortalModalPwd()" aria-label="Show password">
-                            <svg id="portal-modal-eye-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <div class="login-input-wrapper">
+                            <span class="login-input-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+                            <input type="password" id="portal-modal-pwd" placeholder="Portal Password" class="login-input" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitPortalSync();">
+                            <button type="button" id="portal-pwd-toggle" class="login-pwd-toggle" onclick="togglePortalModalPwd()" aria-label="Show password">
+                                <svg id="portal-modal-eye-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="login-meta-row">
+                            <label class="login-remember-label" for="portal-remember-toggle">
+                                <input type="checkbox" id="portal-remember-toggle" class="login-remember-input" checked>
+                                <span class="login-switch-track"><span class="login-switch-thumb"></span></span>
+                                <span>Remember me</span>
+                            </label>
+                            <a href="https://ssp.srmist.edu.in/resetpassword/" target="_blank" rel="noopener noreferrer" class="login-forgot-link">Forgot password?</a>
+                        </div>
+
+                        <div id="portal-modal-status" class="orb-status-pill"></div>
+
+                        <button id="portal-modal-submit-btn" onclick="submitPortalSync()" class="login-auth-btn">SIGN IN &amp; SYNC</button>
+
+                        <button type="button" onclick="closePortalSyncModal()" style="background: transparent; border: none; color: rgba(216,180,254,0.55); font-size: 0.72rem; cursor: pointer; text-align: center; padding: 2px 8px;">
+                            Skip for now
                         </button>
                     </div>
-
-                    <div class="login-meta-row">
-                        <label class="login-remember-label" for="portal-remember-toggle">
-                            <input type="checkbox" id="portal-remember-toggle" class="login-remember-input" checked>
-                            <span class="login-switch-track"><span class="login-switch-thumb"></span></span>
-                            <span>Remember me</span>
-                        </label>
-                        <a href="https://ssp.srmist.edu.in/resetpassword/" target="_blank" rel="noopener noreferrer" class="login-forgot-link">Forgot password?</a>
-                    </div>
-
-                    <div id="portal-modal-status" style="display: none; width: 100%; padding: 8px 12px; border-radius: 14px; font-size: 0.74rem; line-height: 1.35; text-align: center; box-sizing: border-box;"></div>
-
-                    <button id="portal-modal-submit-btn" onclick="submitPortalSync()" class="login-auth-btn">SIGN IN &amp; SYNC</button>
-
-                    <button type="button" onclick="closePortalSyncModal()" style="background: transparent; border: none; color: rgba(216,180,254,0.55); font-size: 0.72rem; cursor: pointer; text-align: center; padding: 2px 8px;">
-                        Skip for now
-                    </button>
                 </div>
             </div>
         </div>
@@ -12369,8 +12446,7 @@
             if (e.state && e.state.viewId === 'login-view' && !e.state.loader) {
                 document.getElementById('login-loader-container').style.display = 'none';
                 document.getElementById('login-form-container').style.display = 'flex';
-                const cardBox = document.getElementById('login-card-box');
-                if (cardBox) cardBox.classList.remove('is-loading-state');
+                if (typeof setOrbProgress === 'function') setOrbProgress('login', 0, 'idle');
                 let backBtn = document.getElementById('login-back-btn');
                 if (backBtn) backBtn.style.display = 'none';
                 window.abortLoginSync = true;
@@ -12864,6 +12940,7 @@
                 setPwdEyeIcon(portalToggleBtn, false);
             }
             if (window.portalPenguinCtrl) window.portalPenguinCtrl.setState('idle');
+            if (typeof setOrbProgress === 'function') setOrbProgress('portal', 0, 'idle');
 
             modal.style.display = 'flex';
             if (pwdInput) {
@@ -12871,10 +12948,35 @@
             }
         }
 
+        function setOrbProgress(target, pct, mode = 'loading') {
+            const shell = document.getElementById(`${target}-orb-shell`);
+            const card = document.getElementById(`${target}-card-box`);
+            const bar = document.getElementById(`${target}-orb-ring-bar`);
+            const circ = 612.61;
+            const clamped = Math.max(0, Math.min(100, pct || 0));
+            if (bar) {
+                bar.style.strokeDashoffset = (circ * (1 - clamped / 100)).toFixed(2);
+                bar.setAttribute('stroke',
+                    mode === 'success' ? '#4ade80' :
+                    mode === 'error' ? '#fb7185' :
+                    `url(#${target}OrbRingGrad)`
+                );
+            }
+            if (shell) {
+                shell.classList.toggle('is-syncing', mode !== 'idle');
+                shell.classList.toggle('is-success', mode === 'success');
+                shell.classList.toggle('is-error', mode === 'error');
+            }
+            if (card) {
+                card.classList.toggle('is-loading-state', mode === 'loading');
+            }
+        }
+
         function closePortalSyncModal() {
             const modal = document.getElementById('portal-sync-modal');
             if (modal) modal.style.display = 'none';
             if (window.portalPenguinCtrl) window.portalPenguinCtrl.setState('idle');
+            setOrbProgress('portal', 0, 'idle');
         }
 
         function setPwdEyeIcon(btnEl, isVisible) {
@@ -13003,16 +13105,22 @@
                 submitBtn.disabled = true;
                 submitBtn.innerText = 'SYNCING...';
             }
+            setOrbProgress('portal', 10, 'loading');
             if (statusBox) {
-                statusBox.style.display = 'block';
-                statusBox.style.background = 'rgba(255, 170, 0, 0.12)';
-                statusBox.style.border = '1px solid rgba(255, 170, 0, 0.35)';
-                statusBox.style.color = '#ffaa00';
-                statusBox.innerHTML = '<span class="css-loader" style="display:inline-block; width:14px; height:14px; margin-right:8px; vertical-align:middle; border-width:2px;"></span> Fetching live attendance &amp; marks... <span id="portal-sync-timer" style="font-weight:700; color:#ffaa00; margin-left:6px;">0s</span>';
+                statusBox.style.display = 'flex';
+                statusBox.style.alignItems = 'center';
+                statusBox.style.justifyContent = 'center';
+                statusBox.style.gap = '8px';
+                statusBox.style.background = 'rgba(168, 85, 247, 0.14)';
+                statusBox.style.border = '1px solid rgba(192, 132, 252, 0.36)';
+                statusBox.style.color = '#e9d5ff';
+                statusBox.innerHTML = '<span class="orb-spinner"></span><span>Fetching live attendance &amp; marks...</span><span id="portal-sync-timer" style="font-weight:700; color:#c084fc;">0s</span>';
                 syncTimer = setInterval(() => {
                     syncSeconds++;
                     const timerEl = document.getElementById('portal-sync-timer');
                     if (timerEl) timerEl.innerText = `${syncSeconds}s`;
+                    const ringPct = Math.min(94, 10 + syncSeconds * 7);
+                    setOrbProgress('portal', ringPct, 'loading');
                 }, 1000);
             }
             
@@ -13038,6 +13146,7 @@
                 if (syncTimer) clearInterval(syncTimer);
                 
                 if (!data.success) {
+                    setOrbProgress('portal', 100, 'error');
                     if (submitBtn) {
                         submitBtn.disabled = false;
                         submitBtn.innerText = 'TRY AGAIN';
@@ -13050,7 +13159,7 @@
                         const err = data.error || 'Failed to authenticate with SRM Student Portal.';
                         const isCredentialIssue = /password|credential|locked|invalid|user id/i.test(err);
                         const resetLink = isCredentialIssue 
-                            ? `<div style="margin-top:6px;"><a href="https://ssp.srmist.edu.in/resetpassword/" target="_blank" rel="noopener noreferrer" style="color: #ffaa00; text-decoration: underline; font-weight: 700; font-size: 0.8rem;">Click here to reset your Portal Password on SSP &rarr;</a></div>` 
+                            ? `<div style="margin-top:6px;"><a href="https://ssp.srmist.edu.in/resetpassword/" target="_blank" rel="noopener noreferrer" style="color: #c084fc; text-decoration: underline; font-weight: 700; font-size: 0.78rem;">Click here to reset your Portal Password on SSP &rarr;</a></div>` 
                             : '';
                         statusBox.innerHTML = `<div>${err}</div>${resetLink}`;
                     }
@@ -13089,10 +13198,11 @@
                     }
                 }
                 
+                setOrbProgress('portal', 100, 'success');
                 if (statusBox) {
                     statusBox.style.background = 'rgba(46, 213, 115, 0.15)';
                     statusBox.style.border = '1px solid rgba(46, 213, 115, 0.4)';
-                    statusBox.style.color = '#2ed573';
+                    statusBox.style.color = '#4ade80';
                     statusBox.innerText = `Synced ${attList.length} courses & ${marksList.length} marks in ${syncSeconds}s!`;
                 }
                 
@@ -13105,6 +13215,7 @@
                 
             } catch(err) {
                 if (syncTimer) clearInterval(syncTimer);
+                setOrbProgress('portal', 100, 'error');
                 if (submitBtn) {
                     submitBtn.disabled = false;
                     submitBtn.innerText = 'TRY AGAIN';
@@ -13213,10 +13324,11 @@
                 return;
             }
 
-            const cardBox = document.getElementById('login-card-box');
-            if (cardBox) cardBox.classList.add('is-loading-state');
+            setOrbProgress('login', 8, 'loading');
             document.getElementById('login-form-container').style.display = 'none';
             document.getElementById('login-loader-container').style.display = 'flex';
+            const pctTextEl = document.getElementById('login-progress-pct-text');
+            if (pctTextEl) pctTextEl.innerText = '8%';
             
             history.pushState({ viewId: 'login-view', loader: true }, '', '#login-loading');
             window.abortLoginSync = false;
@@ -13224,8 +13336,8 @@
             if (backBtn) backBtn.style.display = 'none';
 
             let secondsPassed = 0;
-            statusText.innerHTML = ` Connecting to Academia... <span style="font-family: inherit; font-size: 1.1rem; color: #fff; background: rgba(255,170,0,0.2); padding: 2px 8px; border-radius: 6px;">0s</span>`;
-            statusText.style.color = "var(--primary)";
+            statusText.innerHTML = `Connecting to Academia... <span style="color:#c084fc;font-weight:700;">0s</span>`;
+            statusText.style.color = "#e9d5ff";
             
             const tips = [
                 " Did you know? The library has a massive collection of e-books available for free.",
@@ -13238,17 +13350,12 @@
 
             let timerInterval = setInterval(() => {
                 secondsPassed++;
-                statusText.innerHTML = ` Loading timetable &amp; courses... <span style="font-family: inherit; font-size: 1.1rem; color: #fff; background: rgba(255,170,0,0.2); padding: 2px 8px; border-radius: 6px;">${secondsPassed}s</span>`;
+                statusText.innerHTML = `Loading timetable &amp; courses... <span style="color:#c084fc;font-weight:700;">${secondsPassed}s</span>`;
                 
-                let prog = Math.min((secondsPassed / 12) * 100, 95);
-                let pb = document.getElementById('login-progress-bar');
-                let thumb = document.getElementById('login-progress-thumb');
-                
-                if (pb) pb.style.width = prog + '%';
-                if (thumb) {
-                    thumb.style.left = prog + '%';
-                    thumb.innerText = Math.round(prog) + '%';
-                }
+                let prog = Math.min(95, 8 + (secondsPassed / 12) * 87);
+                setOrbProgress('login', prog, 'loading');
+                const pctEl = document.getElementById('login-progress-pct-text');
+                if (pctEl) pctEl.innerText = Math.round(prog) + '%';
 
                 if (secondsPassed % 5 === 0) {
                     tipIndex = (tipIndex + 1) % tips.length;
@@ -13291,8 +13398,11 @@
                 const initData = await initRes.json();
                 if (!initData.success) {
                     clearInterval(timerInterval);
+                    setOrbProgress('login', 100, 'error');
                     statusText.innerText = ` ${initData.error}`;
-                    statusText.style.color = "var(--danger)";
+                    statusText.style.color = "#fb7185";
+                    let backBtn = document.getElementById('login-back-btn');
+                    if (backBtn) backBtn.style.display = 'inline-flex';
                     return;
                 }
 
@@ -13332,15 +13442,19 @@
 
                 if (!result || !result.success) {
                     if (window.abortLoginSync) return; // Silent exit if user pressed back
+                    setOrbProgress('login', 100, 'error');
                     statusText.innerText = ` ${result ? result.error : 'Unknown error'} (Failed after ${secondsPassed}s)`;
-                    statusText.style.color = "var(--danger)";
+                    statusText.style.color = "#fb7185";
                     let backBtn = document.getElementById('login-back-btn');
-                    if (backBtn) backBtn.style.display = 'block';
+                    if (backBtn) backBtn.style.display = 'inline-flex';
                     return;
                 }
 
+                setOrbProgress('login', 100, 'success');
+                const pctDoneEl = document.getElementById('login-progress-pct-text');
+                if (pctDoneEl) pctDoneEl.innerText = '100%';
                 statusText.innerText = ` Success! Synced in ${secondsPassed} seconds.`;
-                statusText.style.color = "var(--success)";
+                statusText.style.color = "#4ade80";
                 if (typeof playUiSound === 'function') playUiSound('chime');
                 if (typeof triggerHaptic === 'function') triggerHaptic('success');
 
@@ -13440,14 +13554,12 @@
                 try { autoEnableNotificationsByDefault(); } catch(e) {}
                 try { syncStudentScheduleToServiceWorker(ttDict, attList, profile); } catch(e) {}
 
-                document.getElementById('login-progress-bar').style.width = '100%';
-                let thumbFinal = document.getElementById('login-progress-thumb');
-                if (thumbFinal) {
-                    thumbFinal.style.left = '100%';
-                    thumbFinal.innerText = '100%';
-                }
+                setOrbProgress('login', 100, 'success');
+                const pctFinalEl = document.getElementById('login-progress-pct-text');
+                if (pctFinalEl) pctFinalEl.innerText = '100%';
 
                 setTimeout(() => {
+                    setOrbProgress('login', 0, 'idle');
                     const loginView = document.getElementById('login-view');
                     if (loginView) loginView.style.display = 'none';
                     
@@ -13474,8 +13586,7 @@
 
             } catch (e) {
                 console.error("Login sync exception:", e);
-                const cardBox = document.getElementById('login-card-box');
-                if (cardBox) cardBox.classList.remove('is-loading-state');
+                setOrbProgress('login', 0, 'idle');
                 document.getElementById('login-form-container').style.display = 'flex';
                 document.getElementById('login-loader-container').style.display = 'none';
                 clearInterval(timerInterval);
