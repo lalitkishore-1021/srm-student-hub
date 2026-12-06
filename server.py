@@ -3829,7 +3829,7 @@ def like_spotted(post_id):
 
 @app.route('/ping')
 def ping():
-    return jsonify({"status": "ok", "version": "v125-gta6-theme-banner", "commit": "v125"})
+    return jsonify({"status": "ok", "version": "v132-shubh-render-sync", "commit": "v132"})
 
 
 @app.route('/api/admin/portal_diag', methods=['GET', 'POST'])
