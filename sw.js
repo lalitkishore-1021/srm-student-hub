@@ -1,5 +1,5 @@
 // Change this version number every time you want to force phones to update!
-const CACHE_NAME = 'srm-hub-v128-motorsport-theme';
+const CACHE_NAME = 'srm-hub-v129-shubh-theme';
 
 const ASSETS_TO_CACHE = [
     '/',
@@ -9,7 +9,9 @@ const ASSETS_TO_CACHE = [
     '/images/gta6-theme-banner.jpg',
     '/images/themes/gta6-logo.svg',
     '/images/themes/nothing-logo.svg',
-    '/images/themes/motorsport-logo.svg',
+    '/images/themes/shubh-logo.svg',
+    '/images/themes/shubh-cover.jpg',
+    '/images/themes/shubh-stage.jpg',
     '/audio/srm-notification.wav',
     '/audio/gta5-intro.wav'
 ];

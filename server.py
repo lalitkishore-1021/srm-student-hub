@@ -4317,6 +4317,11 @@ def theme_switch_asset():
     """Return local MP4/WebM view-switch transition clip path if present."""
     return jsonify({'url': _find_theme_media('gta6-switch')})
 
+@app.route('/api/shubh-intro-asset')
+def shubh_intro_asset():
+    """Return local MP4 intro clip path for the SHUBH artist theme."""
+    return jsonify({'url': _find_theme_media('shubh-intro')})
+
 @app.route('/')
 def serve_index():
     response = send_from_directory('.', 'index.html')

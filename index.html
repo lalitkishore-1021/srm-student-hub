@@ -146,8 +146,8 @@
                     document.documentElement.classList.add('theme-gta6');
                 } else if (t === 'nothing') {
                     document.documentElement.classList.add('theme-nothing');
-                } else if (t === 'motorsport') {
-                    document.documentElement.classList.add('theme-motorsport');
+                } else if (t === 'shubh') {
+                    document.documentElement.classList.add('theme-shubh');
                 }
             } catch (e) {}
         })();
@@ -5631,60 +5631,65 @@
             box-shadow: 0 0 16px rgba(255, 255, 255, 0.35);
         }
 
-        /* Motorsport Card Preview Scene */
-        .theme-choice-card[data-theme-id="motorsport"]:hover {
-            border-color: rgba(56, 189, 248, 0.72);
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85), 0 0 22px rgba(239, 35, 60, 0.24);
+        /* SHUBH (Artist Edition) Card Preview Scene */
+        .theme-choice-card[data-theme-id="shubh"]:hover {
+            border-color: rgba(225, 29, 72, 0.78);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.88), 0 0 24px rgba(225, 29, 72, 0.3);
         }
 
-        .theme-choice-card[data-theme-id="motorsport"].is-active {
-            border-color: #38bdf8;
-            box-shadow: 0 0 0 1px rgba(239, 35, 60, 0.65), 0 14px 40px rgba(0, 0, 0, 0.9), 0 0 24px rgba(56, 189, 248, 0.3);
+        .theme-choice-card[data-theme-id="shubh"].is-active {
+            border-color: #e11d48;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45), 0 14px 40px rgba(0, 0, 0, 0.92), 0 0 28px rgba(225, 29, 72, 0.36);
         }
 
-        .theme-preview-motorsport {
-            background:
-                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 4px, transparent 4px 8px),
-                repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 0 4px, transparent 4px 8px),
-                linear-gradient(145deg, #0b0c10 0%, #161922 55%, #0c0d12 100%);
+        .theme-preview-shubh {
+            background-color: #070709;
+            background-image:
+                linear-gradient(180deg, rgba(7, 7, 9, 0.12) 0%, rgba(12, 6, 9, 0.42) 55%, rgba(7, 7, 9, 0.92) 100%),
+                radial-gradient(circle at 82% 20%, rgba(225, 29, 72, 0.28), transparent 55%),
+                url('images/themes/shubh-cover.jpg');
+            background-position: center center;
+            background-size: 106%;
+            background-repeat: no-repeat;
         }
 
-        .theme-preview-motorsport-stripes {
+        .theme-preview-shubh-eq {
             position: absolute;
-            inset: 0;
-            background: linear-gradient(125deg,
-                transparent 0 58%,
-                rgba(56, 189, 248, 0.32) 58% 61.5%,
-                rgba(29, 78, 216, 0.36) 61.5% 64.5%,
-                rgba(239, 35, 60, 0.42) 64.5% 68%,
-                transparent 68% 100%);
-            pointer-events: none;
+            right: 14px;
+            bottom: 12px;
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 22px;
+            z-index: 2;
         }
 
-        .theme-preview-motorsport-dial {
-            position: absolute;
-            right: 18px;
-            top: 56%;
-            transform: translateY(-50%);
-            width: 78px;
-            height: 78px;
-            pointer-events: none;
-            opacity: 0.92;
+        .theme-preview-shubh-eq span {
+            width: 3px;
+            border-radius: 99px;
+            background: linear-gradient(180deg, #ffffff, #e11d48);
+            box-shadow: 0 0 8px rgba(225, 29, 72, 0.65);
         }
 
-        .theme-preview-motorsport-tag {
+        .theme-preview-shubh-eq span:nth-child(1) { height: 10px; }
+        .theme-preview-shubh-eq span:nth-child(2) { height: 20px; }
+        .theme-preview-shubh-eq span:nth-child(3) { height: 14px; }
+        .theme-preview-shubh-eq span:nth-child(4) { height: 18px; }
+        .theme-preview-shubh-eq span:nth-child(5) { height: 9px; }
+
+        .theme-preview-shubh-tag {
             position: absolute;
             top: 10px;
             right: 10px;
-            font-family: 'Orbitron', 'Chakra Petch', sans-serif;
+            font-family: 'Space Mono', monospace;
             font-size: 8.5px;
             font-weight: 700;
             letter-spacing: 1.3px;
             padding: 3px 9px;
             border-radius: 999px;
-            background: rgba(11, 12, 16, 0.9);
-            color: #f8fafc;
-            border: 1px solid rgba(56, 189, 248, 0.48);
+            background: rgba(7, 7, 9, 0.88);
+            color: #ffffff;
+            border: 1px solid rgba(225, 29, 72, 0.55);
             text-transform: uppercase;
             display: inline-flex;
             align-items: center;
@@ -5692,47 +5697,48 @@
             z-index: 2;
         }
 
-        .theme-preview-motorsport-tag::before {
+        .theme-preview-shubh-tag::before {
             content: '';
             width: 5px;
             height: 5px;
             border-radius: 50%;
-            background: #ef233c;
-            box-shadow: 0 0 8px #ef233c;
+            background: #e11d48;
+            box-shadow: 0 0 8px #e11d48;
         }
 
-        .theme-choice-card[data-theme-id="motorsport"] .theme-card-name {
-            font-family: 'Orbitron', 'Chakra Petch', sans-serif;
-            font-size: 0.98rem;
-            font-weight: 800;
-            letter-spacing: 1.1px;
-            background: linear-gradient(90deg, #ffffff 0%, #bae6fd 65%, #38bdf8 100%);
+        .theme-choice-card[data-theme-id="shubh"] .theme-card-name {
+            font-family: 'Bebas Neue', 'Anton', sans-serif;
+            font-size: 1.34rem;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            background: linear-gradient(90deg, #ffffff 0%, #fda4af 62%, #e11d48 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
             text-transform: uppercase;
+            line-height: 1;
         }
 
-        .theme-choice-card[data-theme-id="motorsport"] .theme-feature-chip {
-            font-family: 'Chakra Petch', monospace;
-            background: rgba(56, 189, 248, 0.08);
+        .theme-choice-card[data-theme-id="shubh"] .theme-feature-chip {
+            font-family: 'Space Mono', monospace;
+            background: rgba(225, 29, 72, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.14);
-            color: #e2e8f0;
+            color: #f4f4f5;
         }
 
-        .theme-choice-card[data-theme-id="motorsport"] .theme-action-status {
-            font-family: 'Orbitron', 'Chakra Petch', sans-serif;
+        .theme-choice-card[data-theme-id="shubh"] .theme-action-status {
+            font-family: 'Montserrat', sans-serif;
             font-size: 9.5px;
-            background: rgba(56, 189, 248, 0.12);
-            color: #7dd3fc;
-            border: 1px solid rgba(56, 189, 248, 0.38);
+            background: rgba(225, 29, 72, 0.14);
+            color: #fda4af;
+            border: 1px solid rgba(225, 29, 72, 0.45);
         }
 
-        .theme-choice-card[data-theme-id="motorsport"].is-active .theme-action-status {
-            background: linear-gradient(135deg, #0284c7, #ef233c);
+        .theme-choice-card[data-theme-id="shubh"].is-active .theme-action-status {
+            background: linear-gradient(135deg, #e11d48, #991b1b);
             color: #ffffff;
             border: none;
-            box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+            box-shadow: 0 0 16px rgba(225, 29, 72, 0.5);
         }
 
         /* Enhanced Themes Modal Shell & Hover Holographic Sheen */
@@ -5752,24 +5758,22 @@
             }
         }
 
-        body.theme-motorsport .themes-modal-card {
-            background:
-                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0 4px, transparent 4px 8px),
-                linear-gradient(160deg, rgba(12, 14, 18, 0.97), rgba(20, 24, 32, 0.96)) !important;
-            border: 1.5px solid rgba(56, 189, 248, 0.36) !important;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.94), 0 0 36px rgba(56, 189, 248, 0.16) !important;
+        body.theme-shubh .themes-modal-card {
+            background: linear-gradient(160deg, rgba(10, 10, 14, 0.98), rgba(22, 10, 14, 0.97)) !important;
+            border: 1.5px solid rgba(225, 29, 72, 0.42) !important;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.95), 0 0 36px rgba(225, 29, 72, 0.2) !important;
         }
 
-        body.theme-motorsport .themes-modal-card::before {
-            background: linear-gradient(90deg, transparent, #38bdf8 30%, #ffffff 50%, #ef233c 70%, transparent);
+        body.theme-shubh .themes-modal-card::before {
+            background: linear-gradient(90deg, transparent, #e11d48 30%, #ffffff 50%, #e11d48 70%, transparent);
         }
 
-        body.theme-motorsport .themes-modal-close-main {
-            font-family: 'Orbitron', 'Chakra Petch', sans-serif !important;
-            letter-spacing: 1px;
+        body.theme-shubh .themes-modal-close-main {
+            font-family: 'Montserrat', sans-serif !important;
+            letter-spacing: 1.4px;
             text-transform: uppercase;
-            background: rgba(56, 189, 248, 0.08) !important;
-            border: 1px solid rgba(56, 189, 248, 0.28) !important;
+            background: rgba(225, 29, 72, 0.12) !important;
+            border: 1px solid rgba(225, 29, 72, 0.34) !important;
         }
 
         .themes-modal-card::before {
@@ -8424,53 +8428,50 @@
         }
 
         /* =====================================================================
-           MOTORSPORT CARBON COCKPIT (CHRONOGRAPH EDITION) — body.theme-motorsport
+           SHUBH (NEVER LEFT STUDIO EDITION) — body.theme-shubh
            ===================================================================== */
-        html.theme-motorsport,
-        body.theme-motorsport,
-        body.theme-motorsport.light-mode {
-            --primary: #38bdf8;
-            --primary-glow: rgba(56, 189, 248, 0.35);
-            --moto-red: #ef233c;
-            --moto-blue: #38bdf8;
-            --moto-green: #10b981;
-            --moto-amber: #fbbf24;
-            --bg-start: #090a0d;
-            --bg-end: #101218;
-            --card-bg: rgba(16, 18, 24, 0.9);
-            --nav-bg: rgba(10, 12, 16, 0.94);
-            --text-main: #f8fafc;
-            --text-sub: #94a3b8;
-            --glass: rgba(18, 21, 28, 0.86);
+        html.theme-shubh,
+        body.theme-shubh,
+        body.theme-shubh.light-mode {
+            --primary: #e11d48;
+            --primary-glow: rgba(225, 29, 72, 0.36);
+            --shubh-crimson: #e11d48;
+            --shubh-bright: #fb7185;
+            --shubh-white: #ffffff;
+            --bg-start: #070709;
+            --bg-end: #10090c;
+            --card-bg: rgba(15, 13, 17, 0.92);
+            --nav-bg: rgba(9, 8, 12, 0.95);
+            --text-main: #f4f4f5;
+            --text-sub: #a1a1aa;
+            --glass: rgba(18, 15, 20, 0.88);
             --glass-border: rgba(255, 255, 255, 0.13);
-            --shadow: rgba(0, 0, 0, 0.85);
-            --splash-bg: #090a0d;
-            --danger: #ef233c;
-            --success: #10b981;
-            --accent: #0f172a;
-            --accent-hover: #1e293b;
-            background-color: #090a0d !important;
+            --shadow: rgba(0, 0, 0, 0.88);
+            --splash-bg: #070709;
+            --danger: #ff2e4c;
+            --success: #22c55e;
+            --accent: #181014;
+            --accent-hover: #27131b;
+            background-color: #070709 !important;
             background:
-                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.018) 0 5px, transparent 5px 10px),
-                repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.018) 0 5px, transparent 5px 10px),
-                radial-gradient(circle at 86% 10%, rgba(56, 189, 248, 0.11), transparent 44%),
-                radial-gradient(circle at 12% 90%, rgba(239, 35, 60, 0.12), transparent 46%),
-                linear-gradient(170deg, #07080b 0%, #0e1016 55%, #090b0f 100%) !important;
+                radial-gradient(circle at 86% 12%, rgba(225, 29, 72, 0.16), transparent 46%),
+                radial-gradient(circle at 12% 88%, rgba(255, 255, 255, 0.06), transparent 44%),
+                linear-gradient(170deg, #050507 0%, #0d080b 55%, #07070a 100%) !important;
             background-attachment: fixed !important;
-            color: #f8fafc !important;
+            color: #f4f4f5 !important;
         }
 
-        body.theme-motorsport #global-ambient-orbs {
+        body.theme-shubh #global-ambient-orbs {
             display: none !important;
         }
 
-        body.theme-motorsport #main-content {
+        body.theme-shubh #main-content {
             position: relative;
             z-index: 2;
         }
 
-        /* Background Chronograph Dial Watermark */
-        #motorsport-atmosphere-layer {
+        /* Background Studio Vinyl Disc Watermark */
+        #shubh-atmosphere-layer {
             display: none;
             position: fixed;
             inset: 0;
@@ -8479,132 +8480,205 @@
             overflow: hidden;
         }
 
-        body.theme-motorsport #motorsport-atmosphere-layer {
+        body.theme-shubh #shubh-atmosphere-layer {
             display: block;
         }
 
-        .motorsport-bg-dial {
+        .shubh-bg-vinyl {
             position: fixed;
-            right: -85px;
-            top: 26px;
-            width: min(58vw, 520px);
+            right: -110px;
+            top: 20px;
+            width: min(60vw, 520px);
             height: auto;
             opacity: 0.095;
+            animation: shubhVinylSpin 48s linear infinite;
         }
 
-        .motorsport-bg-stripes {
+        @keyframes shubhVinylSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .shubh-bg-crimson-wash {
             position: fixed;
-            left: -40px;
-            bottom: -30px;
-            width: 340px;
+            left: -60px;
+            bottom: -40px;
+            width: 360px;
             height: 220px;
-            background: linear-gradient(135deg,
-                transparent 0 42%,
-                rgba(56, 189, 248, 0.24) 42% 45%,
-                rgba(29, 78, 216, 0.22) 45% 47%,
-                rgba(239, 35, 60, 0.28) 47% 50%,
-                transparent 50% 100%);
-            opacity: 0.5;
+            background: radial-gradient(circle at 30% 70%, rgba(225, 29, 72, 0.22), transparent 68%);
+            filter: blur(20px);
+            opacity: 0.8;
         }
 
-        /* Motorsport 0.95s Cockpit Ignition Overlay */
-        #motorsport-transition-overlay {
+        /* Full-Screen SHUBH Video Intro Overlay (plays ONLY when selecting SHUBH theme) */
+        #shubh-transition-overlay {
             position: fixed;
             inset: 0;
             z-index: 999999;
             display: none;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 16px;
-            background:
-                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.022) 0 5px, transparent 5px 10px),
-                repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.022) 0 5px, transparent 5px 10px),
-                #08090c;
+            overflow: hidden;
+            background: #060508;
+            pointer-events: all;
             opacity: 0;
             transition: opacity 0.14s ease-out;
         }
 
-        #motorsport-transition-overlay.active {
+        #shubh-transition-overlay.active {
+            display: flex;
             opacity: 1;
         }
 
-        .motorsport-boot-shift-leds {
+        #shubh-transition-overlay.fading-out {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .shubh-intro-stage {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
             display: flex;
-            gap: 10px;
-            padding: 8px 16px;
-            border-radius: 999px;
-            background: #101218;
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            align-items: center;
+            justify-content: center;
+            background: #060508;
         }
 
-        .motorsport-boot-shift-leds span {
-            width: 11px;
-            height: 11px;
-            border-radius: 50%;
-            opacity: 0.2;
-            animation: motoLedIgnite 0.72s ease forwards;
+        .shubh-video-backdrop {
+            position: absolute;
+            inset: -36px;
+            background: url('images/themes/shubh-cover.jpg') center/cover no-repeat;
+            filter: blur(44px) brightness(0.32) saturate(1.2);
+            transform: scale(1.1);
+            pointer-events: none;
+            z-index: 0;
         }
 
-        .motorsport-boot-shift-leds span:nth-child(1) { background: #10b981; animation-delay: 0.04s; }
-        .motorsport-boot-shift-leds span:nth-child(2) { background: #10b981; animation-delay: 0.12s; }
-        .motorsport-boot-shift-leds span:nth-child(3) { background: #38bdf8; animation-delay: 0.2s; }
-        .motorsport-boot-shift-leds span:nth-child(4) { background: #ef233c; animation-delay: 0.28s; }
-        .motorsport-boot-shift-leds span:nth-child(5) { background: #ef233c; animation-delay: 0.36s; }
-
-        @keyframes motoLedIgnite {
-            0% { opacity: 0.2; transform: scale(0.9); box-shadow: none; }
-            100% { opacity: 1; transform: scale(1.1); box-shadow: 0 0 12px currentColor; }
+        .shubh-intro-mount {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .motorsport-boot-dial {
-            width: 118px;
-            height: 118px;
+        .shubh-intro-mount video {
+            height: 100%;
+            width: auto;
+            max-width: 100vw;
+            display: block;
+            border: 0;
+            pointer-events: none;
+            object-fit: contain;
+            box-shadow: 0 0 80px rgba(225, 29, 72, 0.38);
+            background: #000000;
         }
 
-        .motorsport-boot-dial .needle {
-            transform-origin: 80px 80px;
-            animation: motoNeedleSweep 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        @media (max-aspect-ratio: 4/5) {
+            .shubh-video-backdrop {
+                display: none;
+            }
+            .shubh-intro-mount video {
+                width: 100vw;
+                height: 100vh;
+                height: 100dvh;
+                max-width: none;
+                object-fit: cover;
+                object-position: center center;
+                box-shadow: none;
+            }
         }
 
-        @keyframes motoNeedleSweep {
-            0% { transform: rotate(-125deg); }
-            55% { transform: rotate(125deg); }
-            100% { transform: rotate(-35deg); }
+        .shubh-intro-vignette {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(6, 5, 8, 0.25) 0%, transparent 14%, transparent 82%, rgba(6, 5, 8, 0.72) 100%);
         }
 
-        .motorsport-boot-title {
-            font-family: 'Orbitron', 'Chakra Petch', sans-serif;
-            font-size: 1.38rem;
-            font-weight: 800;
-            letter-spacing: 3.5px;
+        .shubh-intro-shield {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            background: transparent;
+        }
+
+        .shubh-intro-veil {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            background: radial-gradient(circle at 50% 42%, #1d0911 0%, #070709 72%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            opacity: 1;
+            transition: opacity 0.32s ease;
+            pointer-events: none;
+        }
+
+        .shubh-intro-veil.hidden {
+            opacity: 0;
+        }
+
+        .shubh-intro-wordmark {
+            font-family: 'Bebas Neue', 'Anton', sans-serif;
+            font-size: clamp(2.4rem, 7vw, 4rem);
+            letter-spacing: 8px;
             color: #ffffff;
-            text-transform: uppercase;
+            text-shadow: 0 0 28px rgba(225, 29, 72, 0.75);
             margin: 0;
         }
 
-        .motorsport-boot-sub {
-            font-family: 'Space Mono', monospace;
-            font-size: 0.72rem;
-            letter-spacing: 2px;
-            color: #94a3b8;
-            text-transform: uppercase;
+        .shubh-intro-hud-actions {
+            position: fixed;
+            bottom: max(20px, env(safe-area-inset-bottom));
+            left: 20px;
+            right: 20px;
+            z-index: 12;
             display: flex;
             align-items: center;
-            gap: 8px;
+            justify-content: space-between;
+            gap: 10px;
+            pointer-events: none;
         }
 
-        .motorsport-boot-sub::before {
-            content: '';
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #38bdf8;
-            box-shadow: 0 0 10px #38bdf8;
+        .shubh-intro-ctrl-btn {
+            pointer-events: auto;
+            background: rgba(9, 8, 12, 0.82);
+            border: 1px solid rgba(225, 29, 72, 0.55);
+            color: #ffffff;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 9px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+            transition: all 0.2s;
         }
 
-        /* Fast 0.28s Aero Racing-Stripe Switch Streak */
-        #motorsport-switch-overlay {
+        .shubh-intro-ctrl-btn:hover {
+            background: #e11d48;
+            border-color: #ffffff;
+        }
+
+        /* Fast 0.34s Crimson Equalizer Switch Streak (Tabs Only) */
+        #shubh-switch-overlay {
             position: fixed;
             top: 0;
             left: 0;
@@ -8616,36 +8690,33 @@
             background: transparent;
         }
 
-        #motorsport-switch-overlay.active {
+        #shubh-switch-overlay.active {
             display: block;
         }
 
-        #motorsport-switch-overlay::after {
+        #shubh-switch-overlay::after {
             content: '';
             display: block;
-            width: 42%;
+            width: 44%;
             height: 100%;
             border-radius: 99px;
-            background: linear-gradient(90deg, transparent, #38bdf8 28%, #ffffff 50%, #ef233c 72%, transparent);
-            box-shadow: 0 0 18px rgba(56, 189, 248, 0.8), 0 0 12px rgba(239, 35, 60, 0.5);
-            animation: motoSwitchStreak 0.28s ease-out forwards;
+            background: linear-gradient(90deg, transparent, #e11d48 25%, #ffffff 50%, #e11d48 75%, transparent);
+            box-shadow: 0 0 20px rgba(225, 29, 72, 0.9), 0 0 12px rgba(255, 255, 255, 0.6);
+            animation: shubhSwitchStreak 0.34s ease-out forwards;
         }
 
-        @keyframes motoSwitchStreak {
+        @keyframes shubhSwitchStreak {
             0% { transform: translateX(-45%); opacity: 0.35; }
             50% { transform: translateX(65%); opacity: 1; }
             100% { transform: translateX(240%); opacity: 0; }
         }
 
-        /* Brand Header -> Forged Carbon Chronograph Emblem */
-        body.theme-motorsport #main-hub-brand-header {
-            background:
-                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 4px, transparent 4px 8px),
-                linear-gradient(135deg, #101218, #191d26);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-left: 3px solid #38bdf8;
-            border-right: 3px solid #ef233c;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        /* Brand Header -> SHUBH Studio Pass */
+        body.theme-shubh #main-hub-brand-header {
+            background: linear-gradient(135deg, #0b0a0e, #180d12);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-left: 3.5px solid #e11d48;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.12);
             padding: 8px 16px 8px 10px;
             border-radius: 16px;
             width: fit-content;
@@ -8653,413 +8724,445 @@
             margin-bottom: 12px !important;
         }
 
-        body.theme-motorsport #main-hub-brand-header img {
+        body.theme-shubh #main-hub-brand-header img {
             border-radius: 10px !important;
-            border: 1px solid rgba(56, 189, 248, 0.48);
-            box-shadow: 0 0 14px rgba(56, 189, 248, 0.26) !important;
+            border: 1px solid rgba(225, 29, 72, 0.55);
+            box-shadow: 0 0 14px rgba(225, 29, 72, 0.32) !important;
         }
 
-        body.theme-motorsport #main-hub-brand-header h1 {
-            font-family: 'Orbitron', 'Chakra Petch', sans-serif !important;
-            font-size: 1.24rem !important;
-            font-weight: 800 !important;
-            letter-spacing: 1.8px !important;
-            background: linear-gradient(90deg, #ffffff 0%, #e2e8f0 60%, #7dd3fc 100%) !important;
+        body.theme-shubh #main-hub-brand-header h1 {
+            font-family: 'Bebas Neue', 'Montserrat', sans-serif !important;
+            font-size: 1.46rem !important;
+            font-weight: 700 !important;
+            letter-spacing: 2.2px !important;
+            background: linear-gradient(90deg, #ffffff 0%, #f4f4f5 65%, #fda4af 100%) !important;
             -webkit-background-clip: text !important;
             background-clip: text !important;
             -webkit-text-fill-color: transparent !important;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
         }
 
-        body.theme-motorsport #main-hub-brand-header h1 span {
-            color: #ef233c !important;
-            -webkit-text-fill-color: #ef233c !important;
+        body.theme-shubh #main-hub-brand-header h1 span {
+            color: #e11d48 !important;
+            -webkit-text-fill-color: #e11d48 !important;
         }
 
-        body.theme-motorsport #main-hub-brand-header h1::after {
-            content: 'GT';
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.66rem;
-            font-weight: 800;
+        body.theme-shubh #main-hub-brand-header h1::after {
+            content: 'SHUBH';
+            font-family: 'Space Mono', monospace;
+            font-size: 0.62rem;
+            font-weight: 700;
             letter-spacing: 1.4px;
             padding: 2px 7px;
             border-radius: 6px;
-            background: linear-gradient(135deg, #0284c7, #ef233c);
+            background: linear-gradient(135deg, #e11d48, #991b1b);
             color: #ffffff;
             -webkit-text-fill-color: #ffffff;
             margin-left: 2px;
         }
 
-        /* Steering Wheel Multi-Function Telemetry HUD Strip */
-        #motorsport-hud-bar {
+        /* Studio Equalizer Telemetry HUD Strip */
+        #shubh-hud-bar {
             display: none;
         }
 
-        body.theme-motorsport #motorsport-hud-bar {
+        body.theme-shubh #shubh-hud-bar {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            background:
-                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0 4px, transparent 4px 8px),
-                linear-gradient(90deg, #0d0f14, #151922, #0d0f14);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-top: 2px solid #38bdf8;
-            border-bottom: 2px solid rgba(239, 35, 60, 0.72);
+            background: linear-gradient(90deg, #0b0a0e, #180c12, #0b0a0e);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-top: 2px solid #e11d48;
+            border-bottom: 1.5px solid rgba(255, 255, 255, 0.16);
             border-radius: 16px;
             padding: 9px 14px;
             margin: 0 auto 20px auto;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8);
         }
 
-        body.theme-motorsport.in-music-lounge #motorsport-hud-bar,
-        body.theme-motorsport.in-movies-hub #motorsport-hud-bar {
+        body.theme-shubh.in-music-lounge #shubh-hud-bar,
+        body.theme-shubh.in-movies-hub #shubh-hud-bar {
             display: none !important;
         }
 
-        .motorsport-hud-group {
+        .shubh-hud-group {
             display: flex;
             align-items: center;
             gap: 7px;
             flex-wrap: wrap;
         }
 
-        .motorsport-shift-leds {
+        .shubh-eq-bars {
             display: inline-flex;
-            align-items: center;
-            gap: 4px;
+            align-items: flex-end;
+            gap: 3px;
+            height: 22px;
             padding: 4px 8px;
             border-radius: 8px;
-            background: rgba(0, 0, 0, 0.45);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(225, 29, 72, 0.35);
+            box-sizing: border-box;
         }
 
-        .motorsport-shift-leds .led {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.14);
-            transition: all 0.25s;
+        .shubh-eq-bars .bar {
+            width: 3px;
+            height: 4px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.18);
+            transition: height 0.3s, background 0.3s;
         }
 
-        .motorsport-shift-leds .led.lit-g { background: #10b981; box-shadow: 0 0 8px #10b981; }
-        .motorsport-shift-leds .led.lit-b { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
-        .motorsport-shift-leds .led.lit-r { background: #ef233c; box-shadow: 0 0 8px #ef233c; }
+        .shubh-eq-bars .bar.lit-w { background: #ffffff; box-shadow: 0 0 6px rgba(255, 255, 255, 0.7); }
+        .shubh-eq-bars .bar.lit-r { background: #e11d48; box-shadow: 0 0 8px rgba(225, 29, 72, 0.85); }
+        .shubh-eq-bars .bar:nth-child(1).lit-w, .shubh-eq-bars .bar:nth-child(1).lit-r { height: 7px; }
+        .shubh-eq-bars .bar:nth-child(2).lit-w, .shubh-eq-bars .bar:nth-child(2).lit-r { height: 12px; }
+        .shubh-eq-bars .bar:nth-child(3).lit-w, .shubh-eq-bars .bar:nth-child(3).lit-r { height: 9px; }
+        .shubh-eq-bars .bar:nth-child(4).lit-w, .shubh-eq-bars .bar:nth-child(4).lit-r { height: 13px; }
+        .shubh-eq-bars .bar:nth-child(5).lit-w, .shubh-eq-bars .bar:nth-child(5).lit-r { height: 8px; }
 
-        .motorsport-hud-chip {
-            font-family: 'Chakra Petch', 'Space Mono', monospace;
-            font-size: 11px;
+        .shubh-hud-chip {
+            font-family: 'Space Mono', monospace;
+            font-size: 10.5px;
             font-weight: 700;
-            letter-spacing: 0.85px;
+            letter-spacing: 0.75px;
             text-transform: uppercase;
             font-variant-numeric: tabular-nums;
             padding: 4px 10px;
             border-radius: 8px;
             background: rgba(255, 255, 255, 0.055);
             border: 1px solid rgba(255, 255, 255, 0.13);
-            color: #e2e8f0;
+            color: #e4e4e7;
             display: inline-flex;
             align-items: center;
             gap: 6px;
         }
 
-        .motorsport-hud-chip.flag-green {
-            color: #34d399;
-            background: rgba(16, 185, 129, 0.12);
-            border-color: rgba(16, 185, 129, 0.48);
+        .shubh-hud-chip.status-rollin {
+            color: #ffffff;
+            background: rgba(225, 29, 72, 0.16);
+            border-color: rgba(225, 29, 72, 0.55);
         }
 
-        .motorsport-hud-chip.flag-green::before {
+        .shubh-hud-chip.status-rollin::before {
             content: '';
             width: 6px;
             height: 6px;
             border-radius: 50%;
-            background: #10b981;
-            box-shadow: 0 0 8px #10b981;
+            background: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
         }
 
-        .motorsport-hud-chip.flag-pit {
+        .shubh-hud-chip.status-drop {
             color: #fda4af;
-            background: rgba(239, 35, 60, 0.18);
-            border-color: rgba(239, 35, 60, 0.65);
+            background: rgba(225, 29, 72, 0.24);
+            border-color: #e11d48;
         }
 
-        .motorsport-hud-chip.flag-pit::before {
+        .shubh-hud-chip.status-drop::before {
             content: '';
             width: 6px;
             height: 6px;
             border-radius: 50%;
-            background: #ef233c;
-            animation: motoPitBlink 0.75s ease-in-out infinite;
+            background: #e11d48;
+            animation: shubhPulseDot 0.75s ease-in-out infinite;
         }
 
-        .motorsport-hud-chip.pts {
-            color: #fbbf24;
-            border-color: rgba(251, 191, 36, 0.42);
-            background: rgba(251, 191, 36, 0.09);
+        .shubh-hud-chip.credits {
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.24);
+            background: rgba(255, 255, 255, 0.08);
         }
 
-        .motorsport-hud-chip.lapclock {
-            font-family: 'Orbitron', monospace;
-            font-size: 10.5px;
-            color: #7dd3fc;
-            border-color: rgba(56, 189, 248, 0.35);
-            background: rgba(56, 189, 248, 0.08);
+        .shubh-hud-chip.clock {
+            color: #fda4af;
+            border-color: rgba(225, 29, 72, 0.38);
+            background: rgba(225, 29, 72, 0.09);
         }
 
-        @keyframes motoPitBlink {
+        @keyframes shubhPulseDot {
             0%, 100% { opacity: 1; }
             50% { opacity: 0.3; }
         }
 
         /* Top-Right 3-Dots & Menu */
-        body.theme-motorsport .main-fab {
-            background: linear-gradient(145deg, #13161e, #0c0e13);
-            border: 1.5px solid rgba(56, 189, 248, 0.45);
+        body.theme-shubh .main-fab {
+            background: linear-gradient(145deg, #141016, #09080b);
+            border: 1.5px solid rgba(225, 29, 72, 0.52);
             color: #ffffff;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
         }
 
-        body.theme-motorsport .main-fab.active {
-            background: linear-gradient(135deg, #0284c7, #ef233c);
+        body.theme-shubh .main-fab.active {
+            background: linear-gradient(135deg, #e11d48, #991b1b);
             border-color: #ffffff;
-            box-shadow: 0 0 22px rgba(56, 189, 248, 0.55);
+            box-shadow: 0 0 22px rgba(225, 29, 72, 0.6);
         }
 
-        body.theme-motorsport .fab-menu {
-            background: #0d0f14;
-            border: 1px solid rgba(56, 189, 248, 0.32);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+        body.theme-shubh .fab-menu {
+            background: #0b0a0e;
+            border: 1px solid rgba(225, 29, 72, 0.35);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.92);
         }
 
-        body.theme-motorsport .fab-item {
-            font-family: 'Chakra Petch', sans-serif;
+        body.theme-shubh .fab-item {
+            font-family: 'Montserrat', sans-serif;
             border-left: 2px solid transparent;
         }
 
-        body.theme-motorsport .fab-item:hover {
-            background: rgba(56, 189, 248, 0.12);
-            border-left-color: #ef233c;
+        body.theme-shubh .fab-item:hover {
+            background: rgba(225, 29, 72, 0.14);
+            border-left-color: #e11d48;
         }
 
-        body.theme-motorsport .fab-theme-pill {
-            background: linear-gradient(135deg, #0284c7, #ef233c) !important;
+        body.theme-shubh .fab-theme-pill {
+            background: linear-gradient(135deg, #e11d48, #991b1b) !important;
             color: #ffffff !important;
-            font-family: 'Orbitron', sans-serif;
+            font-family: 'Space Mono', monospace;
         }
 
-        /* Navigation Dock -> GT Steering Pod */
-        body.theme-motorsport .app-nav {
-            background: rgba(11, 13, 18, 0.94);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(56, 189, 248, 0.25);
+        /* Navigation Dock -> Studio Console Bar */
+        body.theme-shubh .app-nav {
+            background: rgba(9, 8, 12, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(225, 29, 72, 0.25);
         }
 
-        body.theme-motorsport .nav-item {
-            color: #94a3b8;
-            font-family: 'Chakra Petch', sans-serif;
+        body.theme-shubh .nav-item {
+            color: #a1a1aa;
+            font-family: 'Space Mono', monospace;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.5px;
             border-radius: 14px;
             border: 1px solid transparent;
         }
 
-        body.theme-motorsport .nav-item.active {
+        body.theme-shubh .nav-item.active {
             color: #ffffff !important;
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(239, 35, 60, 0.18)) !important;
-            border-color: rgba(56, 189, 248, 0.5) !important;
-            box-shadow: 0 0 18px rgba(56, 189, 248, 0.24) !important;
+            background: linear-gradient(135deg, rgba(225, 29, 72, 0.32), rgba(153, 27, 27, 0.24)) !important;
+            border-color: rgba(225, 29, 72, 0.62) !important;
+            box-shadow: 0 0 18px rgba(225, 29, 72, 0.28) !important;
         }
 
-        body.theme-motorsport .nav-item.active svg {
-            stroke: #38bdf8 !important;
-            filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.85)) !important;
+        body.theme-shubh .nav-item.active svg {
+            stroke: #ffffff !important;
+            filter: drop-shadow(0 0 8px rgba(225, 29, 72, 0.9)) !important;
         }
 
-        /* Student ID Card -> Forged Carbon Racing License */
-        body.theme-motorsport .id-card {
-            background: #0d0f14;
-            border: 1.5px solid rgba(56, 189, 248, 0.42);
-            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.88), 0 8px 26px rgba(56, 189, 248, 0.16);
+        /* Student ID Card -> SHUBH Backstage VIP Pass */
+        body.theme-shubh .id-card {
+            background: #0a090d;
+            border: 1.5px solid rgba(225, 29, 72, 0.48);
+            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.9), 0 8px 28px rgba(225, 29, 72, 0.2);
         }
 
-        body.theme-motorsport .id-card[data-theme="motorsport"]::after,
-        body.theme-motorsport .id-card::after {
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(29, 78, 216, 0.24), rgba(239, 35, 60, 0.32)) !important;
+        body.theme-shubh .id-card[data-theme="shubh"]::after,
+        body.theme-shubh .id-card::after {
+            background: linear-gradient(135deg, rgba(225, 29, 72, 0.38), rgba(255, 255, 255, 0.16), rgba(153, 27, 27, 0.36)) !important;
             opacity: 0.72 !important;
             filter: blur(22px) !important;
         }
 
-        body.theme-motorsport .id-card::before {
+        body.theme-shubh .id-card::before {
             background:
-                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 4px, transparent 4px 8px),
-                repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 0 4px, transparent 4px 8px),
-                linear-gradient(128deg, rgba(16, 19, 26, 0.92) 0%, rgba(24, 30, 42, 0.88) 58%, rgba(239, 35, 60, 0.16) 100%) !important;
-            border: 1.5px solid rgba(255, 255, 255, 0.18) !important;
-            border-bottom-color: rgba(239, 35, 60, 0.55) !important;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+                linear-gradient(128deg, rgba(12, 11, 15, 0.95) 0%, rgba(22, 12, 18, 0.92) 56%, rgba(225, 29, 72, 0.22) 100%) !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.16) !important;
+            border-bottom-color: rgba(225, 29, 72, 0.62) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
         }
 
-        body.theme-motorsport .id-avatar.story-ring {
-            background: linear-gradient(#0d0f14, #0d0f14) padding-box, linear-gradient(135deg, #38bdf8, #ffffff, #ef233c) border-box;
+        body.theme-shubh .id-avatar.story-ring {
+            background: linear-gradient(#0b0a0e, #0b0a0e) padding-box, linear-gradient(135deg, #e11d48, #ffffff, #e11d48) border-box;
         }
 
-        body.theme-motorsport .id-name {
-            font-family: 'Orbitron', 'Chakra Petch', sans-serif;
-            letter-spacing: 1.4px;
-            font-size: 1.32rem;
+        body.theme-shubh .id-name {
+            font-family: 'Bebas Neue', 'Montserrat', sans-serif;
+            letter-spacing: 2px;
+            font-size: 1.62rem;
             color: #ffffff;
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
         }
 
-        body.theme-motorsport .id-reg {
+        body.theme-shubh .id-reg {
             font-family: 'Space Mono', monospace;
-            color: #7dd3fc;
+            color: #fda4af;
             opacity: 1;
-            letter-spacing: 1.1px;
+            letter-spacing: 1px;
         }
 
-        body.theme-motorsport .id-reg::after {
-            content: '  // FIA GT LICENSE';
+        body.theme-shubh .id-reg::after {
+            content: '  // NEVER LEFT PASS';
             font-size: 0.7em;
-            color: #ef233c;
+            color: #e11d48;
             font-weight: 700;
         }
 
-        body.theme-motorsport .id-details {
-            max-width: calc(100% - 120px);
-            font-family: 'Chakra Petch', sans-serif;
+        body.theme-shubh .id-details {
+            max-width: calc(100% - 126px);
+            font-family: 'Montserrat', sans-serif;
         }
 
-        body.theme-motorsport .id-details span svg {
-            stroke: #38bdf8;
+        body.theme-shubh .id-details span svg {
+            stroke: #e11d48;
         }
 
-        body.theme-motorsport .id-theme-art {
+        body.theme-shubh .id-theme-art {
             position: absolute !important;
-            right: 20px !important;
+            right: 18px !important;
             top: 50% !important;
             transform: translateY(-50%) !important;
             z-index: 2 !important;
             pointer-events: none;
         }
 
-        .id-theme-motorsport-badge {
-            width: 116px;
-            height: 116px;
-            filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.85));
+        .id-theme-shubh-badge {
+            position: relative;
+            width: 108px;
+            height: 108px;
+            border-radius: 50%;
+            padding: 4px;
+            background: conic-gradient(from 0deg, #e11d48, #ffffff, #7f1d1d, #e11d48);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.85), 0 0 24px rgba(225, 29, 72, 0.42);
+        }
+
+        .id-theme-shubh-badge img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 22%;
+            display: block;
+            border: 2px solid #09080c;
+        }
+
+        .id-theme-shubh-tag {
+            position: absolute;
+            left: 50%;
+            bottom: -7px;
+            transform: translateX(-50%);
+            background: #e11d48;
+            color: #ffffff;
+            font-family: 'Space Mono', monospace;
+            font-size: 8.5px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1.5px solid #09080c;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(225, 29, 72, 0.6);
         }
 
         @media (max-width: 480px) {
-            body.theme-motorsport .id-details {
-                max-width: calc(100% - 92px);
+            body.theme-shubh .id-details {
+                max-width: calc(100% - 96px);
             }
-            body.theme-motorsport .id-reg::after {
+            body.theme-shubh .id-reg::after {
                 content: '';
             }
-            body.theme-motorsport .id-theme-art {
+            body.theme-shubh .id-theme-art {
                 right: 12px !important;
-                top: 56% !important;
+                top: 55% !important;
             }
-            .id-theme-motorsport-badge {
-                width: 84px;
-                height: 84px;
+            .id-theme-shubh-badge {
+                width: 82px;
+                height: 82px;
             }
         }
 
-        /* Stats Bar -> 3-Gauge Instrument Cluster */
-        body.theme-motorsport .stats-bar {
-            background:
-                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0 4px, transparent 4px 8px),
-                linear-gradient(145deg, #10131a, #0b0d12);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78);
+        /* Stats Bar -> Studio Level Deck */
+        body.theme-shubh .stats-bar {
+            background: linear-gradient(145deg, #100e13, #0a090d);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.8);
             position: relative;
             overflow: hidden;
         }
 
-        body.theme-motorsport .stats-bar::after {
+        body.theme-shubh .stats-bar::after {
             content: '';
             position: absolute;
             bottom: 0;
             left: 0;
             right: 0;
             height: 3px;
-            background: linear-gradient(90deg, #10b981 0%, #38bdf8 50%, #ef233c 100%);
+            background: linear-gradient(90deg, #ffffff 0%, #e11d48 50%, #ffffff 100%);
         }
 
-        body.theme-motorsport .stat-box {
+        body.theme-shubh .stat-box {
             position: relative;
             padding-bottom: 11px;
-            border-right: 1px solid rgba(255, 255, 255, 0.09);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
         }
-        body.theme-motorsport .stat-box:last-child { border-right: none; }
+        body.theme-shubh .stat-box:last-child { border-right: none; }
 
-        body.theme-motorsport .stat-box::after {
+        body.theme-shubh .stat-box::after {
             content: '';
             position: absolute;
             bottom: 2px;
-            left: 24%;
-            right: 24%;
-            height: 4px;
+            left: 26%;
+            right: 26%;
+            height: 3.5px;
             border-radius: 99px;
-            background: repeating-linear-gradient(90deg, #10b981 0 12px, transparent 12px 15px);
+            background: #22c55e;
         }
-        body.theme-motorsport .stat-box:nth-child(2)::after {
-            background: repeating-linear-gradient(90deg, #38bdf8 0 12px, transparent 12px 15px);
+        body.theme-shubh .stat-box:nth-child(2)::after {
+            background: #ffffff;
         }
-        body.theme-motorsport .stat-box:nth-child(3)::after {
-            background: repeating-linear-gradient(90deg, #ef233c 0 12px, transparent 12px 15px);
+        body.theme-shubh .stat-box:nth-child(3)::after {
+            background: #e11d48;
         }
 
-        body.theme-motorsport .stat-val {
-            font-family: 'Orbitron', 'Chakra Petch', sans-serif !important;
-            font-weight: 800 !important;
-            font-size: 1.56rem;
+        body.theme-shubh .stat-val {
+            font-family: 'Bebas Neue', 'Montserrat', sans-serif !important;
+            font-weight: 700 !important;
+            letter-spacing: 1px;
+            font-size: 1.82rem;
         }
-        body.theme-motorsport .stat-val.green { color: #34d399; }
-        body.theme-motorsport .stat-val.blue { color: #38bdf8; }
-        body.theme-motorsport .stat-val.orange { color: #ef233c; }
+        body.theme-shubh .stat-val.green { color: #4ade80; }
+        body.theme-shubh .stat-val.blue { color: #ffffff; }
+        body.theme-shubh .stat-val.orange { color: #e11d48; }
 
-        body.theme-motorsport .stat-label {
-            font-family: 'Chakra Petch', sans-serif;
+        body.theme-shubh .stat-label {
+            font-family: 'Space Mono', monospace;
             letter-spacing: 1.2px;
-            color: #94a3b8;
+            color: #a1a1aa;
         }
 
         /* Section Titles & Gallery Headers */
-        body.theme-motorsport .section-title,
-        body.theme-motorsport .gallery-title {
-            font-family: 'Orbitron', 'Chakra Petch', sans-serif !important;
-            letter-spacing: 1.6px !important;
-            background: linear-gradient(90deg, #ffffff 0%, #bae6fd 62%, #38bdf8 100%) !important;
+        body.theme-shubh .section-title,
+        body.theme-shubh .gallery-title {
+            font-family: 'Bebas Neue', 'Montserrat', sans-serif !important;
+            font-size: 1.38rem !important;
+            letter-spacing: 2.2px !important;
+            background: linear-gradient(90deg, #ffffff 0%, #f4f4f5 62%, #fb7185 100%) !important;
             -webkit-background-clip: text !important;
             background-clip: text !important;
             -webkit-text-fill-color: transparent !important;
             text-transform: uppercase;
         }
 
-        body.theme-motorsport .section-title::before {
-            content: '// ';
-            color: #ef233c;
-            -webkit-text-fill-color: #ef233c;
+        body.theme-shubh .section-title::before {
+            content: '● ';
+            color: #e11d48;
+            -webkit-text-fill-color: #e11d48;
+            font-size: 0.72em;
+            vertical-align: middle;
         }
 
-        /* Quick Actions -> Carbon Cockpit Toggle Switches */
-        body.theme-motorsport .action-card {
-            background:
-                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.018) 0 4px, transparent 4px 8px),
-                linear-gradient(145deg, #10131a, #0b0d12) !important;
-            border: 1px solid rgba(255, 255, 255, 0.14) !important;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+        /* Quick Actions -> Vinyl / Studio Sample Pads */
+        body.theme-shubh .action-card {
+            background: linear-gradient(145deg, #110f14, #09080c) !important;
+            border: 1px solid rgba(255, 255, 255, 0.13) !important;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
             position: relative;
             transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease !important;
         }
 
-        body.theme-motorsport .action-card::after {
+        body.theme-shubh .action-card::after {
             content: '';
             position: absolute;
             top: 14px;
@@ -9067,301 +9170,296 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: #38bdf8;
-            opacity: 0.45;
+            background: #e11d48;
+            opacity: 0.55;
             transition: all 0.22s;
         }
 
-        body.theme-motorsport .action-card:nth-child(even)::after {
-            background: #ef233c;
+        body.theme-shubh .action-card:nth-child(even)::after {
+            background: #ffffff;
         }
 
-        body.theme-motorsport .action-card:hover {
+        body.theme-shubh .action-card:hover {
             transform: translateY(-3px) !important;
-            border-color: rgba(56, 189, 248, 0.65) !important;
-            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.85), 0 0 18px rgba(56, 189, 248, 0.18) !important;
+            border-color: rgba(225, 29, 72, 0.72) !important;
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.88), 0 0 20px rgba(225, 29, 72, 0.22) !important;
         }
 
-        body.theme-motorsport .action-card:hover::after {
+        body.theme-shubh .action-card:hover::after {
             opacity: 1;
             box-shadow: 0 0 10px currentColor;
         }
 
-        body.theme-motorsport .action-card .action-icon {
-            background: rgba(56, 189, 248, 0.1) !important;
-            border: 1px solid rgba(56, 189, 248, 0.35) !important;
-            color: #38bdf8 !important;
-        }
-
-        body.theme-motorsport .action-card:nth-child(even) .action-icon {
-            background: rgba(239, 35, 60, 0.12) !important;
-            border-color: rgba(239, 35, 60, 0.42) !important;
+        body.theme-shubh .action-card .action-icon {
+            background: rgba(225, 29, 72, 0.14) !important;
+            border: 1px solid rgba(225, 29, 72, 0.42) !important;
             color: #fb7185 !important;
         }
 
-        body.theme-motorsport .action-card .action-icon svg {
+        body.theme-shubh .action-card:nth-child(even) .action-icon {
+            background: rgba(255, 255, 255, 0.09) !important;
+            border-color: rgba(255, 255, 255, 0.28) !important;
+            color: #ffffff !important;
+        }
+
+        body.theme-shubh .action-card .action-icon svg {
             stroke: currentColor !important;
         }
 
-        body.theme-motorsport .action-card .action-title {
-            font-family: 'Chakra Petch', sans-serif;
+        body.theme-shubh .action-card .action-title {
+            font-family: 'Montserrat', sans-serif;
             font-weight: 700;
-            color: #f8fafc;
+            color: #ffffff;
         }
 
-        body.theme-motorsport .action-card .action-sub {
-            color: #94a3b8;
+        body.theme-shubh .action-card .action-sub {
+            color: #a1a1aa;
         }
 
         /* Attendance, Marks, Calendar, Timetable & Icon Fallbacks */
-        body.theme-motorsport i.fas {
+        body.theme-shubh i.fas {
             font-style: normal !important;
             font-family: 'Segoe UI Symbol', 'Apple Symbols', sans-serif !important;
             line-height: 1;
         }
-        body.theme-motorsport i.fas.fa-user-check::before { content: '\2713'; font-weight: 900; font-size: 13px; color: #38bdf8; }
-        body.theme-motorsport i.fas.fa-trophy::before { content: '\2605'; font-size: 13px; color: #fbbf24; }
-        body.theme-motorsport i.fas.fa-chart-line::before { content: '\25C8'; font-size: 13px; color: #38bdf8; }
-        body.theme-motorsport i.fas.fa-calculator::before { content: '\229E'; font-size: 14px; color: #ef233c; }
+        body.theme-shubh i.fas.fa-user-check::before { content: '\2713'; font-weight: 900; font-size: 13px; color: #ffffff; }
+        body.theme-shubh i.fas.fa-trophy::before { content: '\2605'; font-size: 13px; color: #e11d48; }
+        body.theme-shubh i.fas.fa-chart-line::before { content: '\25C8'; font-size: 13px; color: #fb7185; }
+        body.theme-shubh i.fas.fa-calculator::before { content: '\229E'; font-size: 14px; color: #e11d48; }
 
-        body.theme-motorsport #attendance-view .icon-btn,
-        body.theme-motorsport #marks-view .icon-btn,
-        body.theme-motorsport #calendar-view .view-header .icon-btn {
-            background: #11141c !important;
-            border: 1px solid rgba(56, 189, 248, 0.4) !important;
-            color: #7dd3fc !important;
-            font-family: 'Chakra Petch', sans-serif;
-        }
-
-        body.theme-motorsport #attendance-view .icon-btn:hover,
-        body.theme-motorsport #marks-view .icon-btn:hover,
-        body.theme-motorsport #calendar-view .view-header .icon-btn:hover {
-            border-color: #ef233c !important;
+        body.theme-shubh #attendance-view .icon-btn,
+        body.theme-shubh #marks-view .icon-btn,
+        body.theme-shubh #calendar-view .view-header .icon-btn {
+            background: #120f15 !important;
+            border: 1px solid rgba(225, 29, 72, 0.45) !important;
             color: #ffffff !important;
+            font-family: 'Space Mono', monospace;
         }
 
-        body.theme-motorsport #attendance-list > .glass-card:first-child,
-        body.theme-motorsport #marks-list > .glass-card:first-child {
-            background:
-                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.022) 0 5px, transparent 5px 10px),
-                linear-gradient(135deg, #0d1321 0%, #152238 56%, #450a1e 100%) !important;
-            border: 1.5px solid rgba(56, 189, 248, 0.42) !important;
-            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.85) !important;
+        body.theme-shubh #attendance-view .icon-btn:hover,
+        body.theme-shubh #marks-view .icon-btn:hover,
+        body.theme-shubh #calendar-view .view-header .icon-btn:hover {
+            border-color: #ffffff !important;
+            background: rgba(225, 29, 72, 0.25) !important;
         }
 
-        body.theme-motorsport #attendance-list > .glass-card:first-child button,
-        body.theme-motorsport #marks-list > .glass-card:first-child button {
-            background: rgba(9, 12, 18, 0.65) !important;
-            border: 1px solid rgba(56, 189, 248, 0.42) !important;
+        body.theme-shubh #attendance-list > .glass-card:first-child,
+        body.theme-shubh #marks-list > .glass-card:first-child {
+            background: linear-gradient(135deg, #100b0f 0%, #240c16 56%, #450a1e 100%) !important;
+            border: 1.5px solid rgba(225, 29, 72, 0.5) !important;
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.88) !important;
+        }
+
+        body.theme-shubh #attendance-list > .glass-card:first-child button,
+        body.theme-shubh #marks-list > .glass-card:first-child button {
+            background: rgba(9, 8, 12, 0.72) !important;
+            border: 1px solid rgba(225, 29, 72, 0.5) !important;
             color: #ffffff !important;
-            font-family: 'Chakra Petch', sans-serif !important;
+            font-family: 'Space Mono', monospace !important;
         }
 
-        body.theme-motorsport #attendance-list > div:nth-child(2) > span,
-        body.theme-motorsport #marks-list > div:nth-child(2) > span {
-            font-family: 'Orbitron', sans-serif !important;
-            color: #38bdf8 !important;
-            letter-spacing: 3px !important;
+        body.theme-shubh #attendance-list > div:nth-child(2) > span,
+        body.theme-shubh #marks-list > div:nth-child(2) > span {
+            font-family: 'Bebas Neue', sans-serif !important;
+            color: #e11d48 !important;
+            letter-spacing: 3.5px !important;
         }
 
-        body.theme-motorsport #attendance-list > div:nth-child(2) > div,
-        body.theme-motorsport #marks-list > div:nth-child(2) > div {
-            background: linear-gradient(90deg, #38bdf8, #ef233c, transparent) !important;
+        body.theme-shubh #attendance-list > div:nth-child(2) > div,
+        body.theme-shubh #marks-list > div:nth-child(2) > div {
+            background: linear-gradient(90deg, #e11d48, #ffffff, transparent) !important;
         }
 
-        body.theme-motorsport #attendance-list > .glass-card:not(:first-child),
-        body.theme-motorsport #marks-list > .glass-card:not(:first-child) {
-            background: linear-gradient(145deg, #10131a, #0b0d12) !important;
-            border: 1px solid rgba(255, 255, 255, 0.14) !important;
-            border-left: 3.5px solid #38bdf8 !important;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72) !important;
+        body.theme-shubh #attendance-list > .glass-card:not(:first-child),
+        body.theme-shubh #marks-list > .glass-card:not(:first-child) {
+            background: linear-gradient(145deg, #110f14, #09080c) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            border-left: 3.5px solid #e11d48 !important;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.75) !important;
         }
 
         /* Calendar & Timetable */
-        body.theme-motorsport .calendar-glass-container {
-            background:
-                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.018) 0 5px, transparent 5px 10px),
-                #0d1016 !important;
-            border: 1.5px solid rgba(56, 189, 248, 0.3) !important;
-            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.85) !important;
+        body.theme-shubh .calendar-glass-container {
+            background: #0d0b10 !important;
+            border: 1.5px solid rgba(225, 29, 72, 0.35) !important;
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.88) !important;
         }
 
-        body.theme-motorsport .calendar-glass-container > div[style*="filter: blur"] {
+        body.theme-shubh .calendar-glass-container > div[style*="filter: blur"] {
             display: none !important;
         }
 
-        body.theme-motorsport .cal-header {
-            font-family: 'Orbitron', sans-serif !important;
+        body.theme-shubh .cal-header {
+            font-family: 'Space Mono', monospace !important;
             font-size: 0.7rem;
-            color: #38bdf8 !important;
+            color: #fb7185 !important;
         }
 
-        body.theme-motorsport .cal-day {
+        body.theme-shubh .cal-day {
             background: rgba(255, 255, 255, 0.03) !important;
             border: 1px solid rgba(255, 255, 255, 0.09) !important;
             box-shadow: none !important;
         }
 
-        body.theme-motorsport .cal-day.planner-day-order {
-            border-color: rgba(56, 189, 248, 0.42) !important;
+        body.theme-shubh .cal-day.planner-day-order {
+            border-color: rgba(255, 255, 255, 0.25) !important;
             box-shadow: none !important;
         }
 
-        body.theme-motorsport .cal-day.today {
-            background: linear-gradient(135deg, #0284c7, #ef233c) !important;
+        body.theme-shubh .cal-day.today {
+            background: linear-gradient(135deg, #e11d48, #991b1b) !important;
             color: #ffffff !important;
             border-color: #ffffff !important;
-            box-shadow: 0 0 18px rgba(56, 189, 248, 0.45) !important;
+            box-shadow: 0 0 18px rgba(225, 29, 72, 0.52) !important;
         }
 
-        body.theme-motorsport .cal-day.planner-holiday {
-            border-color: #ef233c !important;
-            background: rgba(239, 35, 60, 0.16) !important;
+        body.theme-shubh .cal-day.planner-holiday {
+            border-color: #e11d48 !important;
+            background: rgba(225, 29, 72, 0.16) !important;
         }
 
-        body.theme-motorsport .day-btn,
-        body.theme-motorsport .tab-btn {
-            background: #10131a !important;
-            border: 1px solid rgba(255, 255, 255, 0.16) !important;
-            color: #94a3b8 !important;
-            font-family: 'Chakra Petch', sans-serif !important;
+        body.theme-shubh .day-btn,
+        body.theme-shubh .tab-btn {
+            background: #100e14 !important;
+            border: 1px solid rgba(255, 255, 255, 0.15) !important;
+            color: #a1a1aa !important;
+            font-family: 'Space Mono', monospace !important;
         }
 
-        body.theme-motorsport .day-btn.active,
-        body.theme-motorsport .tab-btn.active {
-            background: linear-gradient(135deg, #0284c7, #ef233c) !important;
+        body.theme-shubh .day-btn.active,
+        body.theme-shubh .tab-btn.active {
+            background: linear-gradient(135deg, #e11d48, #991b1b) !important;
             color: #ffffff !important;
             border-color: rgba(255, 255, 255, 0.35) !important;
-            box-shadow: 0 0 16px rgba(56, 189, 248, 0.32) !important;
+            box-shadow: 0 0 18px rgba(225, 29, 72, 0.36) !important;
         }
 
-        body.theme-motorsport .tt-card {
-            background: linear-gradient(145deg, #10131a, #0b0d12) !important;
-            border: 1px solid rgba(255, 255, 255, 0.14) !important;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72) !important;
+        body.theme-shubh .tt-card {
+            background: linear-gradient(145deg, #110f14, #09080c) !important;
+            border: 1px solid rgba(255, 255, 255, 0.13) !important;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.75) !important;
         }
 
-        body.theme-motorsport .tt-card::before {
-            background: linear-gradient(180deg, #38bdf8, #0284c7);
+        body.theme-shubh .tt-card::before {
+            background: linear-gradient(180deg, #ffffff, #e11d48);
             width: 4.5px;
         }
 
-        body.theme-motorsport .tt-lab-card::before {
-            background: linear-gradient(180deg, #ef233c, #fb7185);
+        body.theme-shubh .tt-lab-card::before {
+            background: linear-gradient(180deg, #e11d48, #fb7185);
         }
 
-        body.theme-motorsport .tt-time {
-            color: #7dd3fc !important;
+        body.theme-shubh .tt-time {
+            color: #fda4af !important;
             font-family: 'Space Mono', monospace;
         }
 
-        body.theme-motorsport .active-badge {
-            background: #10b981 !important;
-            color: #04130d !important;
-            font-family: 'Chakra Petch', monospace;
-        }
-
-        body.theme-motorsport .image-card,
-        body.theme-motorsport .sync-confirm-card,
-        body.theme-motorsport .sync-modal-content,
-        body.theme-motorsport .modal-content,
-        body.theme-motorsport .music-upload-modal,
-        body.theme-motorsport #cal-event-details,
-        body.theme-motorsport #class-chat-history,
-        body.theme-motorsport .liquid-glass,
-        body.theme-motorsport #pwa-install-bottom-bar {
-            background: #0e1016 !important;
-            border: 1px solid rgba(56, 189, 248, 0.28) !important;
-            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.85) !important;
-        }
-
-        body.theme-motorsport .btn-primary {
-            background: linear-gradient(135deg, #0284c7, #ef233c) !important;
+        body.theme-shubh .active-badge {
+            background: #e11d48 !important;
             color: #ffffff !important;
-            font-family: 'Orbitron', sans-serif !important;
+            font-family: 'Space Mono', monospace;
         }
 
-        body.theme-motorsport .back-btn {
-            background: #10131a !important;
-            border: 1px solid rgba(56, 189, 248, 0.35) !important;
-            color: #7dd3fc !important;
-            font-family: 'Chakra Petch', sans-serif !important;
+        body.theme-shubh .image-card,
+        body.theme-shubh .sync-confirm-card,
+        body.theme-shubh .sync-modal-content,
+        body.theme-shubh .modal-content,
+        body.theme-shubh .music-upload-modal,
+        body.theme-shubh #cal-event-details,
+        body.theme-shubh #class-chat-history,
+        body.theme-shubh .liquid-glass,
+        body.theme-shubh #pwa-install-bottom-bar {
+            background: #0c0a0f !important;
+            border: 1px solid rgba(225, 29, 72, 0.34) !important;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.88) !important;
         }
 
-        /* Music Lounge -> GT Cockpit Audio Skin */
-        body.theme-motorsport #music-view {
-            --levyra-canvas-dark: #090a0d;
-            --levyra-border: rgba(56, 189, 248, 0.24);
-            --levyra-border-hover: rgba(239, 35, 60, 0.5);
-            background: linear-gradient(180deg, #08090c 0%, #10131b 100%) !important;
+        body.theme-shubh .btn-primary {
+            background: linear-gradient(135deg, #e11d48, #991b1b) !important;
+            color: #ffffff !important;
+            font-family: 'Space Mono', monospace !important;
         }
 
-        body.theme-motorsport #music-screen-title::before {
-            content: 'GT AUDIO • ';
-            color: #38bdf8;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.84rem;
-            letter-spacing: 1.5px;
+        body.theme-shubh .back-btn {
+            background: #100e14 !important;
+            border: 1px solid rgba(225, 29, 72, 0.42) !important;
+            color: #ffffff !important;
+            font-family: 'Space Mono', monospace !important;
         }
 
-        body.theme-motorsport .levyra-bottom-dock,
-        body.theme-motorsport .music-player-bar {
-            background: rgba(12, 14, 19, 0.94) !important;
-            border: 1px solid rgba(56, 189, 248, 0.3) !important;
+        /* Music Lounge -> SHUBH FM Studio Skin */
+        body.theme-shubh #music-view {
+            --levyra-canvas-dark: #070709;
+            --levyra-border: rgba(225, 29, 72, 0.28);
+            --levyra-border-hover: rgba(255, 255, 255, 0.45);
+            background: linear-gradient(180deg, #070709 0%, #140a0f 100%) !important;
         }
 
-        body.theme-motorsport .holiday-banner {
-            background:
-                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0 5px, transparent 5px 10px),
-                linear-gradient(135deg, #10141e, #1a1019) !important;
-            border: 1px solid rgba(56, 189, 248, 0.4) !important;
-            border-left: 3.5px solid #ef233c !important;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7) !important;
-        }
-        body.theme-motorsport .holiday-banner h3 {
-            font-family: 'Orbitron', 'Chakra Petch', sans-serif !important;
-            color: #7dd3fc !important;
+        body.theme-shubh #music-screen-title::before {
+            content: 'SHUBH FM • ';
+            color: #e11d48;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.05rem;
+            letter-spacing: 2px;
         }
 
-        body.theme-motorsport .footer {
-            border-top: 1px solid rgba(56, 189, 248, 0.2);
+        body.theme-shubh .levyra-bottom-dock,
+        body.theme-shubh .music-player-bar {
+            background: rgba(10, 8, 13, 0.96) !important;
+            border: 1px solid rgba(225, 29, 72, 0.36) !important;
         }
 
-        body.theme-motorsport .view-counter-box {
-            background: #0e1016;
-            border: 1px solid rgba(56, 189, 248, 0.3);
+        body.theme-shubh .holiday-banner {
+            background: linear-gradient(135deg, #120d11, #1e0c14) !important;
+            border: 1px solid rgba(225, 29, 72, 0.44) !important;
+            border-left: 3.5px solid #e11d48 !important;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75) !important;
+        }
+        body.theme-shubh .holiday-banner h3 {
+            font-family: 'Bebas Neue', sans-serif !important;
+            letter-spacing: 2px;
+            color: #ffffff !important;
+        }
+
+        body.theme-shubh .footer {
+            border-top: 1px solid rgba(225, 29, 72, 0.26);
+        }
+
+        body.theme-shubh .view-counter-box {
+            background: #0c0a0f;
+            border: 1px solid rgba(225, 29, 72, 0.36);
             width: fit-content;
             margin: 0 auto 14px auto;
         }
 
-        body.theme-motorsport .developer-credit strong {
-            color: #38bdf8;
+        body.theme-shubh .developer-credit strong {
+            color: #fb7185;
         }
 
-        body.theme-motorsport ::selection {
-            background: rgba(239, 35, 60, 0.45);
+        body.theme-shubh ::selection {
+            background: rgba(225, 29, 72, 0.48);
             color: #ffffff;
         }
 
-        body.theme-motorsport::-webkit-scrollbar {
+        body.theme-shubh::-webkit-scrollbar {
             width: 8px;
         }
-        body.theme-motorsport::-webkit-scrollbar-track {
-            background: #090a0d;
+        body.theme-shubh::-webkit-scrollbar-track {
+            background: #070709;
         }
-        body.theme-motorsport::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, #38bdf8, #ef233c);
+        body.theme-shubh::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #e11d48, #ffffff);
             border-radius: 99px;
         }
 
         @media (max-width: 520px) {
-            body.theme-motorsport #motorsport-hud-bar {
+            body.theme-shubh #shubh-hud-bar {
                 padding: 8px 10px;
                 gap: 6px;
                 margin-bottom: 16px;
             }
-            body.theme-motorsport .motorsport-hud-chip {
-                font-size: 9.5px;
+            body.theme-shubh .shubh-hud-chip {
+                font-size: 9px;
                 padding: 3px 8px;
             }
         }
@@ -9374,8 +9472,8 @@
             document.body.classList.add('theme-gta6');
         } else if (document.documentElement.classList.contains('theme-nothing')) {
             document.body.classList.add('theme-nothing');
-        } else if (document.documentElement.classList.contains('theme-motorsport')) {
-            document.body.classList.add('theme-motorsport');
+        } else if (document.documentElement.classList.contains('theme-shubh')) {
+            document.body.classList.add('theme-shubh');
         }
     </script>
 
@@ -9391,16 +9489,17 @@
         <div class="nothing-bg-corner-dot"></div>
     </div>
 
-    <!-- Motorsport Carbon Cockpit Global Atmosphere Layer (visible ONLY in theme-motorsport) -->
-    <div id="motorsport-atmosphere-layer" aria-hidden="true">
-        <svg class="motorsport-bg-dial" viewBox="0 0 400 400" fill="none">
-            <circle cx="200" cy="200" r="156" stroke="#ffffff" stroke-width="2" stroke-dasharray="4 10"/>
-            <path d="M 88 292 A 144 144 0 1 1 312 292" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
-            <path d="M 294 94 A 144 144 0 0 1 338 232" stroke="#ef233c" stroke-width="9" stroke-linecap="round"/>
-            <line x1="200" y1="200" x2="294" y2="114" stroke="#ef233c" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="200" cy="200" r="14" stroke="#ffffff" stroke-width="3"/>
+    <!-- SHUBH (Never Left Studio Edition) Global Atmosphere Layer (visible ONLY in theme-shubh) -->
+    <div id="shubh-atmosphere-layer" aria-hidden="true">
+        <svg class="shubh-bg-vinyl" viewBox="0 0 400 400" fill="none">
+            <circle cx="200" cy="200" r="182" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.25"/>
+            <circle cx="200" cy="200" r="154" stroke="#ffffff" stroke-width="1" stroke-dasharray="10 6" stroke-opacity="0.35"/>
+            <circle cx="200" cy="200" r="126" stroke="#ffffff" stroke-width="1" stroke-opacity="0.25"/>
+            <circle cx="200" cy="200" r="98" stroke="#e11d48" stroke-width="2" stroke-opacity="0.5"/>
+            <circle cx="200" cy="200" r="46" stroke="#e11d48" stroke-width="6" fill="rgba(225,29,72,0.18)"/>
+            <circle cx="200" cy="200" r="9" fill="#ffffff" fill-opacity="0.7"/>
         </svg>
-        <div class="motorsport-bg-stripes"></div>
+        <div class="shubh-bg-crimson-wash"></div>
     </div>
 
     <!-- GTA 6 (Vice City / Leonida) Global Atmosphere Layer (visible ONLY in theme-gta6) -->
@@ -9543,24 +9642,27 @@
     <!-- Nothing OS 0.28s Minimalist Switch Light-Bar -->
     <div id="nothing-switch-overlay" aria-hidden="true"></div>
 
-    <!-- Motorsport 0.95s Cockpit Ignition Overlay -->
-    <div id="motorsport-transition-overlay" aria-hidden="true">
-        <div class="motorsport-boot-shift-leds" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span>
+    <!-- SHUBH Full-Screen Intro Video Overlay (plays ONLY when clicking SHUBH theme) -->
+    <div id="shubh-transition-overlay" aria-hidden="true">
+        <div class="shubh-intro-stage" id="shubh-intro-stage">
+            <div class="shubh-video-backdrop" aria-hidden="true"></div>
+            <div class="shubh-intro-mount" id="shubh-intro-mount"></div>
+            <div class="shubh-intro-vignette"></div>
+            <div class="shubh-intro-shield" onclick="handleShubhStageTap()"></div>
+            <div class="shubh-intro-veil" id="shubh-intro-veil">
+                <h2 class="shubh-intro-wordmark">SHUBH</h2>
+                <div id="shubh-intro-veil-msg" style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2.4px;color:rgba(253,164,175,0.85);text-transform:uppercase;">Loading Never Left Intro...</div>
+                <button type="button" id="shubh-intro-tap-play" class="shubh-intro-ctrl-btn" style="display:none;pointer-events:auto;" onclick="event.stopPropagation(); retryShubhIntroPlay();">&#9654; Tap to Play Intro</button>
+            </div>
         </div>
-        <svg class="motorsport-boot-dial" viewBox="0 0 160 160" fill="none">
-            <path d="M 30 116 A 62 62 0 1 1 130 116" stroke="rgba(255,255,255,0.22)" stroke-width="6" stroke-linecap="round"/>
-            <path d="M 30 116 A 62 62 0 0 1 80 18" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
-            <path d="M 114 28 A 62 62 0 0 1 138 98" stroke="#ef233c" stroke-width="7" stroke-linecap="round"/>
-            <line class="needle" x1="80" y1="80" x2="80" y2="28" stroke="#ef233c" stroke-width="4.5" stroke-linecap="round"/>
-            <circle cx="80" cy="80" r="8" fill="#181b22" stroke="#ffffff" stroke-width="2.5"/>
-        </svg>
-        <h2 class="motorsport-boot-title">CHRONO // GT</h2>
-        <div class="motorsport-boot-sub">ENGAGING CARBON COCKPIT TELEMETRY</div>
+        <div class="shubh-intro-hud-actions">
+            <button type="button" id="shubh-intro-unmute-btn" class="shubh-intro-ctrl-btn" style="display:none;" onclick="unmuteShubhIntro()">&#128266; Tap for Audio</button>
+            <button type="button" id="shubh-intro-skip-btn" class="shubh-intro-ctrl-btn" style="margin-left:auto;" onclick="skipShubhTransition()">Skip Intro &rarr;</button>
+        </div>
     </div>
 
-    <!-- Motorsport 0.28s Aero Racing-Stripe Switch Streak -->
-    <div id="motorsport-switch-overlay" aria-hidden="true"></div>
+    <!-- SHUBH 0.34s Crimson Equalizer Switch Streak (tabs only) -->
+    <div id="shubh-switch-overlay" aria-hidden="true"></div>
 
     <!-- THEMES PICKER MODAL -->
     <div id="themes-modal" class="depth-blur-overlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:25500; justify-content:center; align-items:center;" onclick="if(event.target===this) closeThemesModal()">
@@ -9715,42 +9817,37 @@
                     </div>
                 </button>
 
-                <!-- Card 4: Motorsport Carbon Cockpit (Chronograph Edition) -->
-                <button type="button" id="theme-card-motorsport" class="theme-choice-card" data-theme-id="motorsport" onclick="selectUiTheme('motorsport')">
-                    <div class="theme-preview-banner theme-preview-motorsport">
-                        <div class="theme-preview-motorsport-stripes"></div>
-                        <svg class="theme-preview-motorsport-dial" viewBox="0 0 140 140" fill="none">
-                            <path d="M 28 102 A 54 54 0 1 1 112 102" stroke="rgba(255,255,255,0.22)" stroke-width="4.5" stroke-linecap="round"/>
-                            <path d="M 22 86 A 52 52 0 0 1 70 18" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round"/>
-                            <path d="M 98 28 A 52 52 0 0 1 118 86" stroke="#ef233c" stroke-width="6" stroke-linecap="round"/>
-                            <line x1="70" y1="70" x2="104" y2="42" stroke="#ef233c" stroke-width="4" stroke-linecap="round"/>
-                            <circle cx="70" cy="70" r="6" fill="#181b22" stroke="#ffffff" stroke-width="2"/>
-                        </svg>
-                        <span class="theme-preview-motorsport-tag">Chrono • GT</span>
-                        <div class="theme-card-logo-badge" style="border-color:rgba(56,189,248,0.52); box-shadow:0 8px 22px rgba(0,0,0,0.85);">
-                            <img src="images/themes/motorsport-logo.svg" alt="Motorsport Carbon Logo">
+                <!-- Card 4: SHUBH (Artist Studio Edition) -->
+                <button type="button" id="theme-card-shubh" class="theme-choice-card" data-theme-id="shubh" onclick="selectUiTheme('shubh')">
+                    <div class="theme-preview-banner theme-preview-shubh">
+                        <div class="theme-preview-shubh-eq" aria-hidden="true">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <span class="theme-preview-shubh-tag">Never Left &bull; 26</span>
+                        <div class="theme-card-logo-badge" style="border-color:rgba(225,29,72,0.62); box-shadow:0 8px 22px rgba(0,0,0,0.88), 0 0 16px rgba(225,29,72,0.38);">
+                            <img src="images/themes/shubh-logo.svg" alt="Shubh Artist Logo">
                         </div>
                     </div>
                     <div class="theme-card-body">
                         <div class="theme-card-title-row">
-                            <h4 class="theme-card-name">Motorsport</h4>
-                            <span class="theme-badge-pill" style="background:rgba(56,189,248,0.14); color:#7dd3fc; border:1px solid rgba(56,189,248,0.4);">Chronograph</span>
+                            <h4 class="theme-card-name">SHUBH</h4>
+                            <span class="theme-badge-pill" style="background:rgba(225,29,72,0.18); color:#fda4af; border:1px solid rgba(225,29,72,0.45);">Artist Edition</span>
                         </div>
-                        <p class="theme-card-desc">Forged carbon cockpit UI, GT shift-LED HUD, racing stripes &amp; GT Audio lounge.</p>
+                        <p class="theme-card-desc">Obsidian vinyl studio UI, Never Left video intro, custom 808 switch beat &amp; live stage ID pass.</p>
                         <div class="theme-feature-pills">
-                            <span class="theme-feature-chip">Carbon UI</span>
-                            <span class="theme-feature-chip">Shift HUD</span>
-                            <span class="theme-feature-chip">0.3s Aero</span>
-                            <span class="theme-feature-chip">GT Audio</span>
+                            <span class="theme-feature-chip">Intro MP4</span>
+                            <span class="theme-feature-chip">808 Select</span>
+                            <span class="theme-feature-chip">Studio HUD</span>
+                            <span class="theme-feature-chip">VIP ID Pass</span>
                         </div>
                         <div class="theme-card-footer">
                             <div class="theme-swatches">
-                                <span class="theme-swatch-dot" style="background:#0a0b0f;"></span>
-                                <span class="theme-swatch-dot" style="background:#38bdf8;"></span>
-                                <span class="theme-swatch-dot" style="background:#ef233c;"></span>
-                                <span class="theme-swatch-dot" style="background:#f8fafc;"></span>
+                                <span class="theme-swatch-dot" style="background:#070709;"></span>
+                                <span class="theme-swatch-dot" style="background:#e11d48;"></span>
+                                <span class="theme-swatch-dot" style="background:#ffffff;"></span>
+                                <span class="theme-swatch-dot" style="background:#991b1b;"></span>
                             </div>
-                            <span class="theme-action-status" id="theme-status-motorsport">Ignition</span>
+                            <span class="theme-action-status" id="theme-status-shubh">Enter Stage</span>
                         </div>
                     </div>
                 </button>
@@ -10368,22 +10465,22 @@
             </div>
         </div>
 
-        <!-- Motorsport Steering-Wheel Telemetry HUD Strip (visible ONLY in theme-motorsport) -->
-        <div id="motorsport-hud-bar" aria-label="Motorsport Telemetry HUD">
-            <div class="motorsport-hud-group">
-                <div class="motorsport-shift-leds" id="motorsport-shift-leds" title="Shift RPM / Attendance">
-                    <span class="led lit-g"></span>
-                    <span class="led lit-g"></span>
-                    <span class="led lit-b"></span>
-                    <span class="led lit-r"></span>
-                    <span class="led lit-r"></span>
+        <!-- SHUBH Studio Equalizer HUD Strip (visible ONLY in theme-shubh) -->
+        <div id="shubh-hud-bar" aria-label="Shubh Studio Telemetry HUD">
+            <div class="shubh-hud-group">
+                <div class="shubh-eq-bars" id="shubh-eq-bars" title="Studio Levels / Attendance">
+                    <span class="bar lit-w"></span>
+                    <span class="bar lit-w"></span>
+                    <span class="bar lit-r"></span>
+                    <span class="bar lit-r"></span>
+                    <span class="bar lit-w"></span>
                 </div>
-                <span class="motorsport-hud-chip flag-green" id="motorsport-status-chip">GREEN • 85%</span>
-                <span class="motorsport-hud-chip" id="motorsport-dayorder-hud">SECTOR: FREE</span>
+                <span class="shubh-hud-chip status-rollin" id="shubh-status-chip">STILL ROLLIN &bull; 85%</span>
+                <span class="shubh-hud-chip" id="shubh-dayorder-hud">STUDIO: FREE</span>
             </div>
-            <div class="motorsport-hud-group">
-                <span class="motorsport-hud-chip pts" id="motorsport-credits-hud">-- PTS</span>
-                <span class="motorsport-hud-chip lapclock" id="motorsport-clock-hud">00:00</span>
+            <div class="shubh-hud-group">
+                <span class="shubh-hud-chip credits" id="shubh-credits-hud">-- CR</span>
+                <span class="shubh-hud-chip clock" id="shubh-clock-hud">00:00</span>
             </div>
         </div>
 
@@ -15443,7 +15540,7 @@
         function initApp() {
             try {
                 const _bootTheme = localStorage.getItem('srm_ui_theme');
-                if (_bootTheme !== 'gta6' && _bootTheme !== 'nothing' && _bootTheme !== 'motorsport' && localStorage.getItem('srmTheme') === 'light') {
+                if (_bootTheme !== 'gta6' && _bootTheme !== 'nothing' && _bootTheme !== 'shubh' && localStorage.getItem('srmTheme') === 'light') {
                     document.body.classList.add('light-mode');
                 }
                 if (typeof initUiThemeSystem === 'function') {
@@ -19650,23 +19747,15 @@ function checkAndShowHolidayBanner(viewId) {
                 }
                 return;
             }
-            if (activeCustomTheme === 'motorsport') {
-                idCard.dataset.theme = 'motorsport';
+            if (activeCustomTheme === 'shubh') {
+                idCard.dataset.theme = 'shubh';
                 if (themeArt) {
                     themeArt.className = 'id-theme-art';
                     themeArt.innerHTML = `
-                        <svg class="id-theme-motorsport-badge" viewBox="0 0 180 180" aria-hidden="true">
-                            <polygon points="18,162 56,124 68,136 30,168" fill="#38bdf8" opacity="0.9"/>
-                            <polygon points="36,168 72,132 82,142 54,168" fill="#1d4ed8" opacity="0.9"/>
-                            <polygon points="58,168 88,138 98,148 76,168" fill="#ef233c" opacity="0.95"/>
-                            <path d="M 38 134 A 66 66 0 1 1 142 134" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="5" stroke-linecap="round"/>
-                            <path d="M 30 116 A 64 64 0 0 1 90 26" fill="none" stroke="#38bdf8" stroke-width="6.5" stroke-linecap="round"/>
-                            <path d="M 128 38 A 64 64 0 0 1 150 116" fill="none" stroke="#ef233c" stroke-width="7.5" stroke-linecap="round"/>
-                            <text x="90" y="90" text-anchor="middle" font-family="Orbitron, Impact, sans-serif" font-size="28" font-weight="900" fill="#ffffff" letter-spacing="2">GT</text>
-                            <text x="90" y="114" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#38bdf8" letter-spacing="2">CHRONO</text>
-                            <line x1="90" y1="92" x2="128" y2="54" stroke="#ef233c" stroke-width="4.5" stroke-linecap="round"/>
-                            <circle cx="90" cy="92" r="7" fill="#11141c" stroke="#ffffff" stroke-width="2"/>
-                        </svg>`;
+                        <div class="id-theme-shubh-badge" aria-hidden="true">
+                            <img src="images/themes/shubh-stage.jpg" alt="Shubh Live Stage">
+                            <span class="id-theme-shubh-tag">SHUBH</span>
+                        </div>`;
                 }
                 return;
             }
@@ -24567,6 +24656,63 @@ function predictDateRangeUI() {
             return false;
         }
 
+        function playShubhSelectSound(ctx) {
+            try {
+                const now = ctx.currentTime;
+                // 1. Tight 808 sub-bass kick sweep (118Hz -> 46Hz)
+                const subOsc = ctx.createOscillator();
+                const subGain = ctx.createGain();
+                subOsc.type = 'sine';
+                subOsc.frequency.setValueAtTime(118, now);
+                subOsc.frequency.exponentialRampToValueAtTime(46, now + 0.11);
+                subGain.gain.setValueAtTime(0.001, now);
+                subGain.gain.linearRampToValueAtTime(0.15, now + 0.006);
+                subGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.125);
+                subOsc.connect(subGain);
+                subGain.connect(ctx.destination);
+                subOsc.start(now);
+                subOsc.stop(now + 0.13);
+
+                // 2. Crisp trap hi-hat transient tick
+                if (!window._shubhNoiseBuf) {
+                    const len = Math.floor(ctx.sampleRate * 0.032);
+                    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+                    const ch = buf.getChannelData(0);
+                    for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.28));
+                    window._shubhNoiseBuf = buf;
+                }
+                const hatSrc = ctx.createBufferSource();
+                hatSrc.buffer = window._shubhNoiseBuf;
+                const hatFilter = ctx.createBiquadFilter();
+                hatFilter.type = 'highpass';
+                hatFilter.frequency.setValueAtTime(6800, now);
+                const hatGain = ctx.createGain();
+                hatGain.gain.setValueAtTime(0.055, now);
+                hatGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+                hatSrc.connect(hatFilter);
+                hatFilter.connect(hatGain);
+                hatGain.connect(ctx.destination);
+                hatSrc.start(now);
+
+                // 3. Dark D-minor studio synth pluck cycling per option selection
+                const scale = [293.66, 349.23, 392.00, 440.00, 523.25];
+                window._shubhNoteIdx = ((window._shubhNoteIdx || 0) + 1) % scale.length;
+                const note = scale[window._shubhNoteIdx];
+                const pluckOsc = ctx.createOscillator();
+                const pluckGain = ctx.createGain();
+                pluckOsc.type = 'triangle';
+                pluckOsc.frequency.setValueAtTime(note, now);
+                pluckGain.gain.setValueAtTime(0.045, now);
+                pluckGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.095);
+                pluckOsc.connect(pluckGain);
+                pluckGain.connect(ctx.destination);
+                pluckOsc.start(now);
+                pluckOsc.stop(now + 0.10);
+
+                window._shubhLastSelectAudio = { ts: Date.now(), freq: note, theme: 'shubh' };
+            } catch (e) {}
+        }
+
         window.playUiSound = function(type = 'tab') {
             if (localStorage.getItem('srm_sound_effects') === 'false') return;
             if (isMusicActiveOrInLounge()) return; // 100% soundproof inside Music Lounge!
@@ -24584,6 +24730,10 @@ function predictDateRangeUI() {
                 const now = ctx.currentTime;
 
                 if (type === 'tab' || type === 'click') {
+                    if (document.body.classList.contains('theme-shubh')) {
+                        playShubhSelectSound(ctx);
+                        return;
+                    }
                     // Apple-style tactile click
                     const osc = ctx.createOscillator();
                     const gain = ctx.createGain();
@@ -24629,6 +24779,14 @@ function predictDateRangeUI() {
                 }
             } catch(e) {}
         };
+
+        document.addEventListener('click', (e) => {
+            if (!document.body.classList.contains('theme-shubh')) return;
+            const target = e.target && e.target.closest ? e.target.closest('.action-card, .day-btn, .tab-btn, .main-fab, .fab-item') : null;
+            if (!target || target.classList.contains('nav-item') || target.closest('.theme-choice-card')) return;
+            if (target.id === 'themesBtn') return;
+            if (typeof playUiSound === 'function') playUiSound('tab');
+        }, { passive: true });
 
         window.synthNotificationSound = function() {
             try {
@@ -25004,7 +25162,7 @@ function predictDateRangeUI() {
             default: { themeClass: null, logo: 'images/app-icon.svg', themeColor: '#000000', navColor: '#000000', pill: 'SRM', label: 'Select' },
             gta6: { themeClass: 'theme-gta6', logo: 'images/themes/gta6-logo.svg', themeColor: '#15052b', navColor: '#090218', pill: 'VI', label: 'Enter Vice City' },
             nothing: { themeClass: 'theme-nothing', logo: 'images/themes/nothing-logo.svg', themeColor: '#000000', navColor: '#000000', pill: 'OS', label: 'Enter OS' },
-            motorsport: { themeClass: 'theme-motorsport', logo: 'images/themes/motorsport-logo.svg', themeColor: '#090a0d', navColor: '#090a0d', pill: 'GT', label: 'Ignition' }
+            shubh: { themeClass: 'theme-shubh', logo: 'images/themes/shubh-logo.svg', themeColor: '#070709', navColor: '#070709', pill: 'S·H', label: 'Enter Stage' }
         };
         let _gta6TransTimers = [];
         let _gta6TransActive = false;
@@ -25024,6 +25182,7 @@ function predictDateRangeUI() {
             if (!modal) return;
             preloadGta5IntroAudio();
             if (typeof ensureGta6PreloadVideo === 'function') ensureGta6PreloadVideo(true);
+            if (typeof ensureShubhPreloadVideo === 'function') ensureShubhPreloadVideo(true);
             updateThemesModalUI();
             modal.style.display = 'flex';
             if (typeof playUiSound === 'function') playUiSound('tab');
@@ -25713,8 +25872,256 @@ function predictDateRangeUI() {
             runQuickBootOverlay('nothing-transition-overlay', 'nothing', [880, 1318.5], 'sine', 0.085);
         }
 
-        function playMotorsportTransition() {
-            runQuickBootOverlay('motorsport-transition-overlay', 'motorsport', [440, 587.3, 880], 'triangle', 0.075);
+        // SHUBH Never Left Full-Screen Intro Video Engine (plays ONLY on theme activation)
+        let _shubhLocalVideoUrl = '/video/shubh-intro.mp4';
+        let _shubhIntroBlobUrl = null;
+        let _shubhIntroBlobPromise = null;
+        let _shubhVideoEl = null;
+        let _shubhStarted = false;
+        let _shubhAppliedUnderneath = false;
+        let _shubhActive = false;
+        let _shubhStartTs = 0;
+
+        try {
+            fetch('/api/shubh-intro-asset')
+                .then(r => (r && r.ok ? r.json() : null))
+                .then(d => {
+                    if (d && d.url) _shubhLocalVideoUrl = d.url;
+                })
+                .catch(() => {});
+        } catch (e) {}
+
+        function ensureShubhPreloadVideo(eager = false) {
+            if (!eager || !_shubhLocalVideoUrl) return _shubhIntroBlobUrl;
+            if (_shubhIntroBlobUrl) return _shubhIntroBlobUrl;
+            if (!_shubhIntroBlobPromise && window.fetch) {
+                _shubhIntroBlobPromise = fetch(_shubhLocalVideoUrl)
+                    .then(r => (r && r.ok ? r.blob() : null))
+                    .then(b => {
+                        if (b && b.size > 0) {
+                            _shubhIntroBlobUrl = URL.createObjectURL(b);
+                        }
+                        return _shubhIntroBlobUrl;
+                    })
+                    .catch(() => null);
+            }
+            return _shubhIntroBlobUrl;
+        }
+
+        function hideShubhVeilNow(instant = false) {
+            const veil = document.getElementById('shubh-intro-veil');
+            if (veil) {
+                if (instant) veil.style.transition = 'none';
+                veil.classList.add('hidden');
+            }
+            const tapPlay = document.getElementById('shubh-intro-tap-play');
+            if (tapPlay) tapPlay.style.display = 'none';
+        }
+
+        function cleanupShubhIntroPlayer() {
+            if (_shubhVideoEl) {
+                try {
+                    _shubhVideoEl.pause();
+                    _shubhVideoEl.removeAttribute('src');
+                    _shubhVideoEl.load();
+                } catch (e) {}
+                _shubhVideoEl = null;
+            }
+            const mount = document.getElementById('shubh-intro-mount');
+            if (mount) mount.innerHTML = '';
+            _shubhStarted = false;
+            _shubhAppliedUnderneath = false;
+            const veil = document.getElementById('shubh-intro-veil');
+            if (veil) {
+                veil.style.transition = '';
+                veil.classList.remove('hidden');
+            }
+            const msg = document.getElementById('shubh-intro-veil-msg');
+            if (msg) msg.innerText = 'Loading Never Left Intro...';
+            const tapPlay = document.getElementById('shubh-intro-tap-play');
+            if (tapPlay) tapPlay.style.display = 'none';
+            const unmuteBtn = document.getElementById('shubh-intro-unmute-btn');
+            if (unmuteBtn) unmuteBtn.style.display = 'none';
+        }
+
+        function unmuteShubhIntro() {
+            if (_shubhVideoEl) {
+                _shubhVideoEl.muted = false;
+                _shubhVideoEl.volume = 1;
+            }
+            const btn = document.getElementById('shubh-intro-unmute-btn');
+            if (btn) btn.style.display = 'none';
+        }
+
+        function retryShubhIntroPlay() {
+            const msg = document.getElementById('shubh-intro-veil-msg');
+            if (msg) msg.innerText = 'Starting Never Left Intro...';
+            const tapPlay = document.getElementById('shubh-intro-tap-play');
+            if (tapPlay) tapPlay.style.display = 'none';
+            if (_shubhVideoEl) {
+                const isSfxMuted = localStorage.getItem('srm_sound_effects') === 'false';
+                _shubhVideoEl.muted = isSfxMuted;
+                _shubhVideoEl.volume = 1;
+                const p = _shubhVideoEl.play();
+                if (p && typeof p.catch === 'function') {
+                    p.catch(() => {
+                        _shubhVideoEl.muted = true;
+                        _shubhVideoEl.play().catch(() => {});
+                    });
+                }
+            }
+        }
+
+        function handleShubhStageTap() {
+            if (!_shubhActive) return;
+            if (!_shubhStarted) {
+                retryShubhIntroPlay();
+            } else {
+                const unmuteBtn = document.getElementById('shubh-intro-unmute-btn');
+                if (unmuteBtn && unmuteBtn.style.display !== 'none') {
+                    unmuteShubhIntro();
+                }
+            }
+        }
+
+        function finishShubhTransition() {
+            if (!_shubhActive) return;
+            _shubhActive = false;
+            clearGta6TransitionTimers();
+            applyUiTheme('shubh');
+            const overlay = document.getElementById('shubh-transition-overlay');
+            if (overlay) {
+                overlay.classList.add('fading-out');
+                setTimeout(() => {
+                    overlay.classList.remove('active', 'fading-out');
+                    overlay.style.display = 'none';
+                    cleanupShubhIntroPlayer();
+                }, 600);
+            } else {
+                cleanupShubhIntroPlayer();
+            }
+            if (typeof triggerHaptic === 'function') triggerHaptic('pop');
+        }
+
+        function skipShubhTransition() {
+            if (!_shubhActive) return;
+            if (Date.now() - _shubhStartTs < 350) return;
+            finishShubhTransition();
+        }
+
+        function playShubhTransition() {
+            const overlay = document.getElementById('shubh-transition-overlay');
+            const mount = document.getElementById('shubh-intro-mount');
+            if (!overlay || !mount || !_shubhLocalVideoUrl) {
+                applyUiTheme('shubh');
+                return;
+            }
+
+            // Pause Music Lounge track if active so SHUBH intro audio plays cleanly
+            try {
+                if (typeof audioPlayer !== 'undefined' && audioPlayer && !audioPlayer.paused) {
+                    audioPlayer.pause();
+                }
+            } catch (e) {}
+
+            clearGta6TransitionTimers();
+            cleanupShubhIntroPlayer();
+            _shubhActive = true;
+            _shubhStartTs = Date.now();
+
+            overlay.classList.remove('fading-out');
+            overlay.style.display = 'flex';
+            void overlay.offsetWidth;
+            overlay.classList.add('active');
+            if (typeof triggerHaptic === 'function') triggerHaptic('success');
+
+            const isSfxMuted = localStorage.getItem('srm_sound_effects') === 'false';
+            const srcUrl = _shubhIntroBlobUrl || _shubhLocalVideoUrl;
+
+            const vid = document.createElement('video');
+            vid.id = 'shubh-intro-video';
+            vid.playsInline = true;
+            vid.setAttribute('playsinline', '');
+            vid.controls = false;
+            vid.disablePictureInPicture = true;
+            vid.preload = 'auto';
+            vid.muted = isSfxMuted;
+            vid.volume = 1;
+            vid.src = srcUrl;
+            mount.appendChild(vid);
+            _shubhVideoEl = vid;
+
+            const markStarted = (instant = false) => {
+                if (!_shubhActive) return;
+                if (!_shubhStarted) {
+                    _shubhStarted = true;
+                    hideShubhVeilNow(instant);
+                }
+            };
+
+            vid.addEventListener('loadeddata', () => markStarted(true));
+            vid.addEventListener('playing', () => markStarted(false));
+            vid.addEventListener('timeupdate', () => {
+                if (!_shubhActive || _shubhVideoEl !== vid) return;
+                const dur = (vid.duration && isFinite(vid.duration)) ? vid.duration : 21.4;
+                const cur = vid.currentTime || 0;
+                if (!_shubhStarted && cur > 0.02) markStarted(true);
+                if (!_shubhAppliedUnderneath && cur >= Math.max(1.0, dur - 4.0)) {
+                    _shubhAppliedUnderneath = true;
+                    applyUiTheme('shubh');
+                }
+            });
+            vid.addEventListener('ended', () => {
+                if (_shubhActive && _shubhVideoEl === vid) finishShubhTransition();
+            });
+            vid.addEventListener('error', () => {
+                if (_shubhIntroBlobUrl && vid.src === _shubhIntroBlobUrl) {
+                    _shubhIntroBlobUrl = null;
+                    vid.src = _shubhLocalVideoUrl;
+                    vid.play().catch(() => finishShubhTransition());
+                    return;
+                }
+                finishShubhTransition();
+            });
+
+            if (_shubhIntroBlobUrl) {
+                hideShubhVeilNow(true);
+            }
+
+            const playPromise = vid.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+                playPromise.then(() => {
+                    markStarted(true);
+                }).catch(() => {
+                    if (!_shubhActive || _shubhVideoEl !== vid) return;
+                    vid.muted = true;
+                    vid.play().then(() => {
+                        markStarted(true);
+                        if (!isSfxMuted) {
+                            const unmuteBtn = document.getElementById('shubh-intro-unmute-btn');
+                            if (unmuteBtn) unmuteBtn.style.display = 'inline-flex';
+                        }
+                    }).catch(() => {
+                        const tapPlay = document.getElementById('shubh-intro-tap-play');
+                        const msg = document.getElementById('shubh-intro-veil-msg');
+                        if (tapPlay) tapPlay.style.display = 'inline-flex';
+                        if (msg) msg.innerText = 'Tap below to start intro with audio';
+                    });
+                });
+            }
+
+            _gta6TransTimers.push(setTimeout(() => {
+                if (_shubhActive && !_shubhStarted) {
+                    const tapPlay = document.getElementById('shubh-intro-tap-play');
+                    const msg = document.getElementById('shubh-intro-veil-msg');
+                    if (tapPlay) tapPlay.style.display = 'inline-flex';
+                    if (msg) msg.innerText = 'Tap below to start intro with audio';
+                }
+            }, 4200));
+
+            _gta6TransTimers.push(setTimeout(() => {
+                if (_shubhActive) finishShubhTransition();
+            }, 26000));
         }
 
         function selectUiTheme(themeId) {
@@ -25725,14 +26132,14 @@ function predictDateRangeUI() {
             if (target === current) {
                 if (target === 'gta6') playGta6Transition();
                 else if (target === 'nothing') playNothingTransition();
-                else if (target === 'motorsport') playMotorsportTransition();
+                else if (target === 'shubh') playShubhTransition();
                 else if (typeof triggerHaptic === 'function') triggerHaptic('light');
                 return;
             }
 
             if (target === 'gta6') playGta6Transition();
             else if (target === 'nothing') playNothingTransition();
-            else if (target === 'motorsport') playMotorsportTransition();
+            else if (target === 'shubh') playShubhTransition();
             else playSrmRestoreTransition();
         }
 
@@ -25747,8 +26154,8 @@ function predictDateRangeUI() {
             const favicon = document.getElementById('dynamic-favicon');
             const navMeta = document.querySelector('meta[name="navigation-bar-color"]');
 
-            root.classList.remove('theme-gta6', 'theme-nothing', 'theme-motorsport');
-            if (body) body.classList.remove('theme-gta6', 'theme-nothing', 'theme-motorsport');
+            root.classList.remove('theme-gta6', 'theme-nothing', 'theme-shubh');
+            if (body) body.classList.remove('theme-gta6', 'theme-nothing', 'theme-shubh');
 
             if (meta.themeClass) {
                 root.classList.add(meta.themeClass);
@@ -25847,47 +26254,51 @@ function predictDateRangeUI() {
             }
         }
 
-        function updateMotorsportHudBar(t = null) {
-            const ledsWrap = document.getElementById('motorsport-shift-leds');
-            const statusChip = document.getElementById('motorsport-status-chip');
-            const dayOrderChip = document.getElementById('motorsport-dayorder-hud');
-            const creditsChip = document.getElementById('motorsport-credits-hud');
-            const clockChip = document.getElementById('motorsport-clock-hud');
+        function updateShubhHudBar(t = null) {
+            const eqWrap = document.getElementById('shubh-eq-bars');
+            const statusChip = document.getElementById('shubh-status-chip');
+            const dayOrderChip = document.getElementById('shubh-dayorder-hud');
+            const creditsChip = document.getElementById('shubh-credits-hud');
+            const clockChip = document.getElementById('shubh-clock-hud');
             if (!statusChip && !dayOrderChip && !creditsChip && !clockChip) return;
 
             const data = t || getLiveThemeTelemetry();
-            if (clockChip) clockChip.innerText = `${data.hh}:${data.mm} LAP`;
-            if (creditsChip) creditsChip.innerText = data.credits ? `${data.credits} PTS` : '-- PTS';
+            if (clockChip) clockChip.innerText = `${data.hh}:${data.mm} N·L`;
+            if (creditsChip) creditsChip.innerText = data.credits ? `${data.credits} CR` : '-- CR';
             if (dayOrderChip) {
                 if (data.dayState === 'class' && data.dayOrderLabel) {
-                    dayOrderChip.innerText = data.dayOrderLabel.replace('DAY ORDER ', 'SECTOR DO-');
+                    dayOrderChip.innerText = data.dayOrderLabel;
+                } else if (data.dayState === 'weekend') {
+                    dayOrderChip.innerText = 'WEEKEND STUDIO';
+                } else if (data.dayState === 'holiday') {
+                    dayOrderChip.innerText = 'HOLIDAY DROP';
                 } else {
-                    dayOrderChip.innerText = data.dayOrderLabel || 'SECTOR: FREE';
+                    dayOrderChip.innerText = data.dayOrderLabel || 'STUDIO: FREE';
                 }
             }
 
-            let litLeds = 5;
-            let isPit = false;
+            let litBars = 5;
+            let isDrop = false;
             if (!isNaN(data.pctVal)) {
-                if (data.pctVal >= 90) litLeds = 5;
-                else if (data.pctVal >= 82) litLeds = 4;
-                else if (data.pctVal >= 75) litLeds = 3;
-                else if (data.pctVal >= 65) { litLeds = 2; isPit = true; }
-                else { litLeds = 1; isPit = true; }
+                if (data.pctVal >= 90) litBars = 5;
+                else if (data.pctVal >= 82) litBars = 4;
+                else if (data.pctVal >= 75) litBars = 3;
+                else if (data.pctVal >= 65) { litBars = 2; isDrop = true; }
+                else { litBars = 1; isDrop = true; }
             }
             if (statusChip) {
                 if (!isNaN(data.pctVal)) {
-                    statusChip.innerText = isPit ? `PIT • ${data.pctVal.toFixed(0)}%` : `GREEN • ${data.pctVal.toFixed(0)}%`;
-                    statusChip.className = `motorsport-hud-chip ${isPit ? 'flag-pit' : 'flag-green'}`;
+                    statusChip.innerText = isDrop ? `DANGER • ${data.pctVal.toFixed(0)}%` : `STILL ROLLIN • ${data.pctVal.toFixed(0)}%`;
+                    statusChip.className = `shubh-hud-chip ${isDrop ? 'status-drop' : 'status-rollin'}`;
                 } else {
-                    statusChip.innerText = 'TRACK READY';
-                    statusChip.className = 'motorsport-hud-chip flag-green';
+                    statusChip.innerText = 'NEVER LEFT';
+                    statusChip.className = 'shubh-hud-chip status-rollin';
                 }
             }
-            if (ledsWrap) {
-                const clsMap = ['lit-g', 'lit-g', 'lit-b', 'lit-r', 'lit-r'];
-                ledsWrap.querySelectorAll('.led').forEach((el, idx) => {
-                    el.className = idx < litLeds ? `led ${clsMap[idx]}` : 'led';
+            if (eqWrap) {
+                eqWrap.querySelectorAll('.bar').forEach((el, idx) => {
+                    if (idx >= litBars) el.className = 'bar';
+                    else el.className = (idx % 2 === 0 || isDrop) ? 'bar lit-r' : 'bar lit-w';
                 });
             }
         }
@@ -25895,7 +26306,7 @@ function predictDateRangeUI() {
         function updateGta6HudBar() {
             const t = getLiveThemeTelemetry();
             updateNothingHudBar(t);
-            updateMotorsportHudBar(t);
+            updateShubhHudBar(t);
 
             const starsWrap = document.getElementById('gta6-wanted-stars');
             const statusChip = document.getElementById('gta6-status-chip');
@@ -26126,11 +26537,11 @@ function predictDateRangeUI() {
         let _quickSwitchTimer = null;
         let _activeQuickBarId = null;
         function triggerThemeQuickSwitch(prevViewId, nextViewId) {
-            if (_gta6TransActive || !prevViewId || prevViewId === nextViewId) return;
+            if (_gta6TransActive || _shubhActive || !prevViewId || prevViewId === nextViewId) return;
             if (!GTA6_SWITCH_VIEWS.has(nextViewId)) return;
             let barId = null;
             if (document.body.classList.contains('theme-nothing')) barId = 'nothing-switch-overlay';
-            else if (document.body.classList.contains('theme-motorsport')) barId = 'motorsport-switch-overlay';
+            else if (document.body.classList.contains('theme-shubh')) barId = 'shubh-switch-overlay';
             if (!barId) return;
 
             const bar = document.getElementById(barId);
@@ -26146,7 +26557,7 @@ function predictDateRangeUI() {
             bar.classList.add('active');
             _quickSwitchTimer = setTimeout(() => {
                 bar.classList.remove('active');
-            }, 300);
+            }, 360);
         }
 
         function initUiThemeSystem() {
@@ -26154,15 +26565,16 @@ function predictDateRangeUI() {
             if (getActiveUiTheme() === 'gta6') ensureGta6SwitchVideo();
         }
 
-        // Escape key closes Themes modal too
+        // Escape key closes Themes modal or skips SHUBH intro
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
+                if (_shubhActive) { skipShubhTransition(); return; }
                 const tm = document.getElementById('themes-modal');
                 if (tm && tm.style.display !== 'none') closeThemesModal();
             }
         });
 
-        // Apply immediately on parse & warm up GTA 6 intro video on idle broadband/4G
+        // Apply immediately on parse & warm up theme intro videos on idle broadband/4G
         initUiThemeSystem();
         document.addEventListener('DOMContentLoaded', initUiThemeSystem);
         window.addEventListener('load', () => setTimeout(() => {
@@ -26170,12 +26582,13 @@ function predictDateRangeUI() {
             const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
             const eagerBoot = !(conn && (conn.saveData || (conn.effectiveType && conn.effectiveType !== '4g')));
             ensureGta6PreloadVideo(eagerBoot);
+            ensureShubhPreloadVideo(eagerBoot);
         }, 1200));
         setInterval(() => {
             const active = getActiveUiTheme();
             if (active === 'gta6') updateGta6HudBar();
             else if (active === 'nothing') updateNothingHudBar();
-            else if (active === 'motorsport') updateMotorsportHudBar();
+            else if (active === 'shubh') updateShubhHudBar();
         }, 30000);
     </script>
 </body>
