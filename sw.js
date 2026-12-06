@@ -1,5 +1,5 @@
 // Change this version number every time you want to force phones to update!
-const CACHE_NAME = 'srm-hub-v129-shubh-theme';
+const CACHE_NAME = 'srm-hub-v130-shubh-compact-themes';
 
 const ASSETS_TO_CACHE = [
     '/',

@@ -5157,633 +5157,35 @@
             box-shadow: 0 0 10px rgba(255, 46, 147, 0.35);
         }
 
-        /* ================= THEMES PICKER MODAL ================= */
+        /* ================= THEMES PICKER MODAL (COMPACT MUSIC-ROW STYLE) ================= */
         .themes-modal-card {
             width: 92%;
-            max-width: 580px;
-            max-height: 88vh;
+            max-width: 440px;
+            max-height: calc(100vh - 28px);
+            max-height: calc(100dvh - 28px);
             overflow-y: auto;
-            padding: 24px;
+            overflow-x: hidden;
+            padding: 20px 18px 18px 18px;
             background: rgba(14, 15, 22, 0.96);
             border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 26px;
-            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.82);
+            border-radius: 24px;
+            box-shadow: 0 28px 75px rgba(0, 0, 0, 0.86), inset 0 1px 0 rgba(255, 255, 255, 0.12);
             backdrop-filter: blur(32px);
             -webkit-backdrop-filter: blur(32px);
             position: relative;
             text-align: left;
             box-sizing: border-box;
-            animation: popIn 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .themes-modal-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
-            margin-bottom: 18px;
-        }
-
-        @media (max-width: 540px) {
-            .themes-modal-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .theme-choice-card {
-            position: relative;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1.5px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.28s, box-shadow 0.28s;
-            display: flex;
-            flex-direction: column;
-            text-align: left;
-            padding: 0;
-            color: #ffffff;
-        }
-
-        .theme-choice-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(255, 255, 255, 0.28);
-        }
-
-        .theme-choice-card:active {
-            transform: scale(0.98);
-        }
-
-        .theme-choice-card[data-theme-id="default"].is-active {
-            border-color: #f59e0b;
-            box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45), 0 14px 34px rgba(245, 158, 11, 0.22);
-        }
-
-        .theme-choice-card[data-theme-id="gta6"]:hover {
-            border-color: rgba(255, 46, 147, 0.65);
-            box-shadow: 0 14px 34px rgba(255, 46, 147, 0.24), 0 0 18px rgba(0, 245, 212, 0.2);
-        }
-
-        .theme-choice-card[data-theme-id="gta6"].is-active {
-            border-color: #00f5d4;
-            box-shadow: 0 0 0 1px rgba(255, 46, 147, 0.6), 0 14px 38px rgba(255, 46, 147, 0.35), 0 0 24px rgba(0, 245, 212, 0.25);
-        }
-
-        .theme-choice-card[data-theme-id="nothing"]:hover {
-            border-color: rgba(255, 255, 255, 0.62);
-            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.8), 0 0 18px rgba(215, 25, 33, 0.18);
-        }
-
-        .theme-choice-card[data-theme-id="nothing"].is-active {
-            border-color: #ffffff;
-            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65), 0 14px 38px rgba(0, 0, 0, 0.88), 0 0 22px rgba(215, 25, 33, 0.28);
-        }
-
-        .theme-preview-banner {
-            position: relative;
-            height: 118px;
-            width: 100%;
-            overflow: hidden;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        /* Default SRM Student Hub Card Preview Scene */
-        .theme-preview-srm {
-            background: radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.28), transparent 55%),
-                        radial-gradient(circle at 85% 85%, rgba(138, 43, 226, 0.32), transparent 55%),
-                        linear-gradient(135deg, #0b0b0f 0%, #15151d 100%);
-        }
-
-        .theme-preview-srm-mini-ui {
-            position: absolute;
-            right: 14px;
-            bottom: 12px;
-            width: 116px;
-            height: 68px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(245, 158, 11, 0.32);
-            backdrop-filter: blur(8px);
-            padding: 8px;
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .theme-preview-srm-bar {
-            height: 6px;
-            border-radius: 99px;
-            background: linear-gradient(90deg, #f59e0b, #fbbf24);
-            width: 72%;
-        }
-
-        .theme-preview-srm-lines span {
-            display: block;
-            height: 4px;
-            border-radius: 99px;
-            background: rgba(255, 255, 255, 0.16);
-            margin-top: 5px;
-        }
-
-        .theme-preview-srm {
-            background:
-                radial-gradient(circle at 22% 28%, rgba(245, 158, 11, 0.28), transparent 58%),
-                radial-gradient(circle at 86% 80%, rgba(138, 43, 226, 0.22), transparent 56%),
-                linear-gradient(145deg, #0d0d13 0%, #171722 60%, #101018 100%);
-        }
-
-        .theme-preview-srm-grid {
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 18px 18px;
-            pointer-events: none;
-        }
-
-        /* GTA 6 Card Preview Scene */
-        .theme-preview-gta6 {
-            background:
-                radial-gradient(circle at 72% 84%, rgba(255, 209, 102, 0.35), transparent 46%),
-                linear-gradient(180deg, #0f0224 0%, #3d0a59 44%, #d92678 80%, #ff8c42 100%);
-        }
-
-        .theme-preview-gta6-stars {
-            position: absolute;
-            inset: 0;
-            background-image:
-                radial-gradient(1.5px 1.5px at 18% 22%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
-                radial-gradient(1.5px 1.5px at 42% 14%, rgba(0, 245, 212, 0.85) 50%, transparent 100%),
-                radial-gradient(1px 1px at 66% 24%, rgba(255, 255, 255, 0.7) 50%, transparent 100%),
-                radial-gradient(1.5px 1.5px at 84% 38%, rgba(255, 179, 217, 0.85) 50%, transparent 100%),
-                radial-gradient(1px 1px at 29% 38%, rgba(255, 224, 102, 0.75) 50%, transparent 100%);
-            pointer-events: none;
-        }
-
-        .theme-preview-gta6-sun {
-            position: absolute;
-            right: 24px;
-            bottom: -14px;
-            width: 82px;
-            height: 82px;
-            border-radius: 50%;
-            background: linear-gradient(180deg, #fff099 0%, #ff8c42 48%, #ff2e93 100%);
-            box-shadow: 0 0 34px rgba(255, 46, 147, 0.78), 0 0 18px rgba(255, 209, 102, 0.5);
-            mask-image: repeating-linear-gradient(to bottom, #000 0px, #000 9px, transparent 9px, transparent 12px);
-            -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0px, #000 9px, transparent 9px, transparent 12px);
-            animation: gtaPreviewSunFloat 5.5s ease-in-out infinite alternate;
-        }
-
-        @keyframes gtaPreviewSunFloat {
-            0% { transform: translateY(0px) scale(1); filter: saturate(1); }
-            100% { transform: translateY(-3px) scale(1.03); filter: saturate(1.16); }
-        }
-
-        .theme-preview-gta6-water {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 16px;
-            background: linear-gradient(180deg, rgba(16, 4, 34, 0.55) 0%, rgba(9, 2, 22, 0.96) 100%);
-            border-top: 1px solid rgba(0, 245, 212, 0.65);
-            box-shadow: 0 -2px 12px rgba(0, 245, 212, 0.4);
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .theme-preview-gta6-water::after {
-            content: '';
-            position: absolute;
-            right: 36px;
-            top: 4px;
-            width: 58px;
-            height: 2px;
-            border-radius: 99px;
-            background: linear-gradient(90deg, transparent, rgba(255, 224, 102, 0.8), rgba(255, 46, 147, 0.8), transparent);
-            box-shadow: 0 5px 0 rgba(0, 245, 212, 0.35);
-        }
-
-        .theme-preview-gta6-palms {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-        }
-
-        .theme-preview-gta6-tag {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            font-family: 'Chakra Petch', 'Montserrat', sans-serif;
-            font-size: 9px;
-            font-weight: 700;
-            letter-spacing: 1.4px;
-            padding: 3px 9px;
-            border-radius: 999px;
-            background: rgba(12, 3, 25, 0.78);
-            color: #00f5d4;
-            border: 1px solid rgba(0, 245, 212, 0.5);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-            text-transform: uppercase;
-            z-index: 2;
-        }
-
-        .theme-card-logo-badge {
-            position: absolute;
-            left: 14px;
-            bottom: 12px;
-            width: 54px;
-            height: 54px;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
-            border: 1.5px solid rgba(255, 255, 255, 0.2);
-            background: #09090d;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 2;
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s;
-        }
-
-        .theme-choice-card:hover .theme-card-logo-badge {
-            transform: translateY(-2px) scale(1.06);
-        }
-
-        .theme-card-logo-badge img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .theme-card-body {
-            padding: 15px 16px 16px 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-            flex: 1;
-            position: relative;
-        }
-
-        .theme-card-title-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .theme-card-name {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.96rem;
-            font-weight: 800;
-            color: #ffffff;
-            margin: 0;
-            white-space: nowrap;
-        }
-
-        .theme-choice-card[data-theme-id="gta6"] .theme-card-name {
-            font-family: 'Anton', 'Montserrat', sans-serif;
-            letter-spacing: 1.2px;
-            font-size: 1.18rem;
-            background: linear-gradient(90deg, #ffffff 0%, #ffb3d9 52%, #00f5d4 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .theme-badge-pill {
-            font-size: 9px;
-            font-weight: 800;
-            letter-spacing: 0.9px;
-            padding: 3px 8px;
-            border-radius: 999px;
-            text-transform: uppercase;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        .theme-card-desc {
-            font-size: 0.76rem;
-            color: rgba(255, 255, 255, 0.68);
-            line-height: 1.45;
-            margin: 0;
-        }
-
-        .theme-feature-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-            margin-top: 2px;
-        }
-
-        .theme-feature-chip {
-            font-family: 'Chakra Petch', 'Montserrat', sans-serif;
-            font-size: 9.5px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            padding: 3px 7px;
-            border-radius: 7px;
-            background: rgba(255, 255, 255, 0.055);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: rgba(255, 255, 255, 0.8);
-            white-space: nowrap;
-        }
-
-        .theme-choice-card[data-theme-id="gta6"] .theme-feature-chip {
-            background: rgba(255, 46, 147, 0.11);
-            border-color: rgba(0, 245, 212, 0.24);
-            color: #d9f9f4;
-        }
-
-        .theme-card-footer {
-            margin-top: auto;
-            padding-top: 10px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .theme-swatches {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .theme-swatch-dot {
-            width: 11px;
-            height: 11px;
-            border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
-        }
-
-        .theme-action-status {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 10.5px;
-            font-weight: 800;
-            letter-spacing: 0.7px;
-            text-transform: uppercase;
-            padding: 5px 12px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.08);
-            color: rgba(255, 255, 255, 0.85);
-            transition: all 0.22s;
-        }
-
-        .theme-choice-card[data-theme-id="default"].is-active .theme-action-status {
-            background: rgba(245, 158, 11, 0.2);
-            color: #fbbf24;
-            border: 1px solid rgba(245, 158, 11, 0.45);
-        }
-
-        .theme-choice-card[data-theme-id="gta6"] .theme-action-status {
-            background: rgba(255, 46, 147, 0.16);
-            color: #ff85c0;
-            border: 1px solid rgba(255, 46, 147, 0.38);
-        }
-
-        .theme-choice-card[data-theme-id="gta6"].is-active .theme-action-status {
-            background: linear-gradient(135deg, #ff2e93, #ff8c42);
-            color: #ffffff;
-            border: none;
-            box-shadow: 0 0 16px rgba(255, 46, 147, 0.65);
-        }
-
-        /* Nothing OS Card Preview Scene */
-        .theme-preview-nothing {
-            background:
-                radial-gradient(circle, rgba(255, 255, 255, 0.085) 1px, transparent 1px),
-                linear-gradient(155deg, #060608 0%, #111114 65%, #070709 100%);
-            background-size: 14px 14px, 100% 100%;
-        }
-
-        .theme-preview-nothing-glyph {
-            position: absolute;
-            right: 20px;
-            top: 58%;
-            transform: translateY(-50%);
-            width: 72px;
-            height: 72px;
-            pointer-events: none;
-            opacity: 0.92;
-        }
-
-        .theme-preview-nothing-tag {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            font-family: 'Doto', 'Space Mono', monospace;
-            font-size: 9px;
-            font-weight: 800;
-            letter-spacing: 1.4px;
-            padding: 3px 9px;
-            border-radius: 999px;
-            background: rgba(10, 10, 12, 0.9);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            text-transform: uppercase;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            z-index: 2;
-        }
-
-        .theme-preview-nothing-tag::before {
-            content: '';
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background: #d71921;
-            box-shadow: 0 0 8px #d71921;
-        }
-
-        .theme-choice-card[data-theme-id="nothing"] .theme-card-name {
-            font-family: 'Doto', 'Space Mono', monospace;
-            font-size: 1.04rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            color: #ffffff;
-            text-transform: uppercase;
-        }
-
-        .theme-choice-card[data-theme-id="nothing"] .theme-feature-chip {
-            font-family: 'Space Mono', monospace;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px dashed rgba(255, 255, 255, 0.22);
-            color: #e4e4e7;
-        }
-
-        .theme-choice-card[data-theme-id="nothing"] .theme-action-status {
-            font-family: 'Space Mono', monospace;
-            background: rgba(255, 255, 255, 0.08);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-        }
-
-        .theme-choice-card[data-theme-id="nothing"].is-active .theme-action-status {
-            background: #ffffff;
-            color: #000000;
-            border-color: #ffffff;
-            box-shadow: 0 0 16px rgba(255, 255, 255, 0.35);
-        }
-
-        /* SHUBH (Artist Edition) Card Preview Scene */
-        .theme-choice-card[data-theme-id="shubh"]:hover {
-            border-color: rgba(225, 29, 72, 0.78);
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.88), 0 0 24px rgba(225, 29, 72, 0.3);
-        }
-
-        .theme-choice-card[data-theme-id="shubh"].is-active {
-            border-color: #e11d48;
-            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45), 0 14px 40px rgba(0, 0, 0, 0.92), 0 0 28px rgba(225, 29, 72, 0.36);
-        }
-
-        .theme-preview-shubh {
-            background-color: #070709;
-            background-image:
-                linear-gradient(180deg, rgba(7, 7, 9, 0.12) 0%, rgba(12, 6, 9, 0.42) 55%, rgba(7, 7, 9, 0.92) 100%),
-                radial-gradient(circle at 82% 20%, rgba(225, 29, 72, 0.28), transparent 55%),
-                url('images/themes/shubh-cover.jpg');
-            background-position: center center;
-            background-size: 106%;
-            background-repeat: no-repeat;
-        }
-
-        .theme-preview-shubh-eq {
-            position: absolute;
-            right: 14px;
-            bottom: 12px;
-            display: inline-flex;
-            align-items: flex-end;
-            gap: 3px;
-            height: 22px;
-            z-index: 2;
-        }
-
-        .theme-preview-shubh-eq span {
-            width: 3px;
-            border-radius: 99px;
-            background: linear-gradient(180deg, #ffffff, #e11d48);
-            box-shadow: 0 0 8px rgba(225, 29, 72, 0.65);
-        }
-
-        .theme-preview-shubh-eq span:nth-child(1) { height: 10px; }
-        .theme-preview-shubh-eq span:nth-child(2) { height: 20px; }
-        .theme-preview-shubh-eq span:nth-child(3) { height: 14px; }
-        .theme-preview-shubh-eq span:nth-child(4) { height: 18px; }
-        .theme-preview-shubh-eq span:nth-child(5) { height: 9px; }
-
-        .theme-preview-shubh-tag {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            font-family: 'Space Mono', monospace;
-            font-size: 8.5px;
-            font-weight: 700;
-            letter-spacing: 1.3px;
-            padding: 3px 9px;
-            border-radius: 999px;
-            background: rgba(7, 7, 9, 0.88);
-            color: #ffffff;
-            border: 1px solid rgba(225, 29, 72, 0.55);
-            text-transform: uppercase;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            z-index: 2;
-        }
-
-        .theme-preview-shubh-tag::before {
-            content: '';
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background: #e11d48;
-            box-shadow: 0 0 8px #e11d48;
-        }
-
-        .theme-choice-card[data-theme-id="shubh"] .theme-card-name {
-            font-family: 'Bebas Neue', 'Anton', sans-serif;
-            font-size: 1.34rem;
-            font-weight: 700;
-            letter-spacing: 2.2px;
-            background: linear-gradient(90deg, #ffffff 0%, #fda4af 62%, #e11d48 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-transform: uppercase;
-            line-height: 1;
-        }
-
-        .theme-choice-card[data-theme-id="shubh"] .theme-feature-chip {
-            font-family: 'Space Mono', monospace;
-            background: rgba(225, 29, 72, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            color: #f4f4f5;
-        }
-
-        .theme-choice-card[data-theme-id="shubh"] .theme-action-status {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 9.5px;
-            background: rgba(225, 29, 72, 0.14);
-            color: #fda4af;
-            border: 1px solid rgba(225, 29, 72, 0.45);
-        }
-
-        .theme-choice-card[data-theme-id="shubh"].is-active .theme-action-status {
-            background: linear-gradient(135deg, #e11d48, #991b1b);
-            color: #ffffff;
-            border: none;
-            box-shadow: 0 0 16px rgba(225, 29, 72, 0.5);
-        }
-
-        /* Enhanced Themes Modal Shell & Hover Holographic Sheen */
-        .themes-modal-card {
-            max-width: 740px;
-            max-height: calc(100vh - 28px);
-            max-height: calc(100dvh - 28px);
-            overflow-y: auto;
-            overflow-x: hidden;
-            position: relative;
-            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-        }
-
-        @media (min-width: 720px) {
-            .themes-modal-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        body.theme-shubh .themes-modal-card {
-            background: linear-gradient(160deg, rgba(10, 10, 14, 0.98), rgba(22, 10, 14, 0.97)) !important;
-            border: 1.5px solid rgba(225, 29, 72, 0.42) !important;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.95), 0 0 36px rgba(225, 29, 72, 0.2) !important;
-        }
-
-        body.theme-shubh .themes-modal-card::before {
-            background: linear-gradient(90deg, transparent, #e11d48 30%, #ffffff 50%, #e11d48 70%, transparent);
-        }
-
-        body.theme-shubh .themes-modal-close-main {
-            font-family: 'Montserrat', sans-serif !important;
-            letter-spacing: 1.4px;
-            text-transform: uppercase;
-            background: rgba(225, 29, 72, 0.12) !important;
-            border: 1px solid rgba(225, 29, 72, 0.34) !important;
+            animation: popIn 0.24s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
         .themes-modal-card::before {
             content: '';
             position: absolute;
             top: 0;
-            left: 10%;
-            right: 10%;
+            left: 12%;
+            right: 12%;
             height: 2px;
-            background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.7), rgba(255, 46, 147, 0.85), rgba(0, 245, 212, 0.75), rgba(255, 255, 255, 0.8), transparent);
+            background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.7), rgba(255, 46, 147, 0.85), rgba(0, 245, 212, 0.75), rgba(225, 29, 72, 0.85), transparent);
             pointer-events: none;
         }
 
@@ -5814,26 +5216,197 @@
             border: 1px dashed rgba(255, 255, 255, 0.28) !important;
         }
 
+        body.theme-shubh .themes-modal-card {
+            background: linear-gradient(160deg, rgba(10, 10, 14, 0.98), rgba(22, 10, 14, 0.97)) !important;
+            border: 1.5px solid rgba(225, 29, 72, 0.42) !important;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.95), 0 0 36px rgba(225, 29, 72, 0.2) !important;
+        }
+
+        body.theme-shubh .themes-modal-card::before {
+            background: linear-gradient(90deg, transparent, #e11d48 30%, #ffffff 50%, #e11d48 70%, transparent);
+        }
+
+        body.theme-shubh .themes-modal-close-main {
+            font-family: 'Montserrat', sans-serif !important;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            background: rgba(225, 29, 72, 0.12) !important;
+            border: 1px solid rgba(225, 29, 72, 0.34) !important;
+        }
+
+        .themes-modal-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
         .theme-choice-card {
             position: relative;
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            text-align: left;
+            color: #ffffff;
             overflow: hidden;
+            transition: transform 0.18s ease, background 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .theme-choice-card::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -75%;
-            width: 55%;
-            height: 200%;
-            background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.08) 50%, transparent 80%);
-            transform: rotate(12deg);
-            pointer-events: none;
-            transition: left 0.65s ease;
+        .theme-choice-card:hover {
+            background: rgba(255, 255, 255, 0.075);
+            border-color: rgba(255, 255, 255, 0.22);
+            transform: translateX(2px);
         }
 
-        .theme-choice-card:hover::after {
-            left: 130%;
+        .theme-choice-card:active {
+            transform: scale(0.985);
+        }
+
+        .theme-row-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .theme-thumb {
+            width: 48px;
+            height: 48px;
+            border-radius: 11px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #0a0a0e;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+        }
+
+        .theme-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .theme-card-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .theme-action-status {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.65px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.07);
+            color: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .theme-choice-card[data-theme-id="default"].is-active {
+            background: rgba(245, 158, 11, 0.09);
+            border-color: rgba(245, 158, 11, 0.65);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.14);
+        }
+        .theme-choice-card[data-theme-id="default"].is-active .theme-action-status {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fbbf24;
+            border-color: rgba(245, 158, 11, 0.45);
+        }
+
+        .theme-choice-card[data-theme-id="gta6"]:hover {
+            border-color: rgba(255, 46, 147, 0.55);
+        }
+        .theme-choice-card[data-theme-id="gta6"].is-active {
+            background: linear-gradient(90deg, rgba(255, 46, 147, 0.12), rgba(0, 245, 212, 0.08));
+            border-color: #00f5d4;
+            box-shadow: 0 6px 22px rgba(255, 46, 147, 0.24);
+        }
+        .theme-choice-card[data-theme-id="gta6"] .theme-card-name {
+            font-family: 'Anton', 'Montserrat', sans-serif;
+            letter-spacing: 1px;
+            font-size: 1.08rem;
+            background: linear-gradient(90deg, #ffffff 0%, #ffb3d9 52%, #00f5d4 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .theme-choice-card[data-theme-id="gta6"].is-active .theme-action-status {
+            background: linear-gradient(135deg, #ff2e93, #ff8c42);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 0 14px rgba(255, 46, 147, 0.5);
+        }
+
+        .theme-choice-card[data-theme-id="nothing"]:hover {
+            border-color: rgba(255, 255, 255, 0.55);
+        }
+        .theme-choice-card[data-theme-id="nothing"].is-active {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: #ffffff;
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.12);
+        }
+        .theme-choice-card[data-theme-id="nothing"] .theme-card-name {
+            font-family: 'Doto', 'Space Mono', monospace;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+        }
+        .theme-choice-card[data-theme-id="nothing"].is-active .theme-action-status {
+            background: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+        }
+
+        .theme-choice-card[data-theme-id="shubh"]:hover {
+            border-color: rgba(225, 29, 72, 0.65);
+        }
+        .theme-choice-card[data-theme-id="shubh"].is-active {
+            background: linear-gradient(90deg, rgba(225, 29, 72, 0.16), rgba(153, 27, 27, 0.1));
+            border-color: #e11d48;
+            box-shadow: 0 6px 22px rgba(225, 29, 72, 0.25);
+        }
+        .theme-choice-card[data-theme-id="shubh"] .theme-thumb {
+            border-color: rgba(225, 29, 72, 0.5);
+        }
+        .theme-choice-card[data-theme-id="shubh"] .theme-thumb img {
+            object-position: center 22%;
+        }
+        .theme-choice-card[data-theme-id="shubh"] .theme-card-name {
+            font-family: 'Bebas Neue', 'Anton', sans-serif;
+            font-size: 1.24rem;
+            letter-spacing: 1.8px;
+            background: linear-gradient(90deg, #ffffff 0%, #fda4af 62%, #e11d48 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+        .theme-choice-card[data-theme-id="shubh"].is-active .theme-action-status {
+            background: linear-gradient(135deg, #e11d48, #991b1b);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 0 14px rgba(225, 29, 72, 0.45);
         }
 
         .themes-modal-close-main:hover {
@@ -5849,18 +5422,12 @@
 
         @media (max-width: 580px) {
             .themes-modal-card {
-                padding: 15px 14px 14px 14px;
+                padding: 16px 14px 14px 14px;
             }
-            .theme-preview-banner {
-                height: 92px;
-            }
-            .theme-card-body {
-                padding: 11px 12px 12px 12px;
-                gap: 6px;
-            }
-            .theme-card-name {
-                font-size: 0.92rem;
-                white-space: normal;
+            .theme-thumb {
+                width: 44px;
+                height: 44px;
+                border-radius: 10px;
             }
         }
 
@@ -9667,193 +9234,56 @@
     <!-- THEMES PICKER MODAL -->
     <div id="themes-modal" class="depth-blur-overlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:25500; justify-content:center; align-items:center;" onclick="if(event.target===this) closeThemesModal()">
         <div class="themes-modal-card">
-            <!-- Modal Header -->
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
-                <div style="display:flex; align-items:center; gap:12px;">
-                    <div style="width:42px; height:42px; border-radius:13px; background:linear-gradient(135deg, rgba(245,158,11,0.18), rgba(255,46,147,0.22)); display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.14);">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 2.5a9.5 9.5 0 0 0 0 19c1.38 0 2.5-1.12 2.5-2.5 0-.65-.24-1.24-.65-1.69-.39-.42-.6-.98-.6-1.56 0-1.24 1.01-2.25 2.25-2.25H18a3.5 3.5 0 0 0 3.5-3.5C21.5 5.65 17.24 2.5 12 2.5Z"/>
-                            <circle cx="7.5" cy="10.5" r="1.25" fill="#f59e0b" stroke="none"/>
-                            <circle cx="10.5" cy="7" r="1.25" fill="#ff2e93" stroke="none"/>
-                            <circle cx="15" cy="7.5" r="1.25" fill="#00f5d4" stroke="none"/>
-                            <circle cx="7.8" cy="14.8" r="1.25" fill="#a855f7" stroke="none"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h3 style="margin:0; font-family:'Montserrat',sans-serif; font-size:1.18rem; font-weight:800; color:#fff; letter-spacing:-0.2px;">Themes</h3>
-                        <p style="margin:2px 0 0 0; font-size:11.5px; color:var(--text-sub);">Transform the entire SRM Student Hub UI</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeThemesModal()" style="background:rgba(255,255,255,0.08); border:none; border-radius:50%; width:34px; height:34px; color:var(--text-sub); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background 0.2s;">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <h3 style="margin:0; font-family:'Montserrat',sans-serif; font-size:1.08rem; font-weight:800; color:#fff; letter-spacing:0.2px;">Themes</h3>
+                <button type="button" onclick="closeThemesModal()" style="background:rgba(255,255,255,0.08); border:none; border-radius:50%; width:32px; height:32px; color:var(--text-sub); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background 0.2s;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                 </button>
             </div>
 
-            <!-- Theme Cards Grid -->
             <div class="themes-modal-grid">
-                <!-- Card 1: SRM Student Hub (Default) -->
                 <button type="button" id="theme-card-default" class="theme-choice-card is-active" data-theme-id="default" onclick="selectUiTheme('default')">
-                    <div class="theme-preview-banner theme-preview-srm">
-                        <div class="theme-preview-srm-grid"></div>
-                        <div class="theme-preview-srm-mini-ui">
-                            <div class="theme-preview-srm-bar"></div>
-                            <div class="theme-preview-srm-lines">
-                                <span style="width:88%;"></span>
-                                <span style="width:62%;"></span>
-                                <span style="width:74%;"></span>
-                            </div>
+                    <div class="theme-row-left">
+                        <div class="theme-thumb">
+                            <img src="images/app-icon.svg" alt="SRM Student Hub">
                         </div>
-                        <div class="theme-card-logo-badge" style="border-color:rgba(245,158,11,0.52); box-shadow:0 0 18px rgba(245,158,11,0.28);">
-                            <img src="images/app-icon.svg" alt="SRM Student Hub Logo">
-                        </div>
+                        <h4 class="theme-card-name">SRM Student Hub</h4>
                     </div>
-                    <div class="theme-card-body">
-                        <div class="theme-card-title-row">
-                            <h4 class="theme-card-name">SRM Student Hub</h4>
-                            <span class="theme-badge-pill" style="background:rgba(245,158,11,0.16); color:#fbbf24; border:1px solid rgba(245,158,11,0.35);">Default</span>
-                        </div>
-                        <p class="theme-card-desc">Signature obsidian glassmorphism, SRM gold accents &amp; daily hero ID cards.</p>
-                        <div class="theme-feature-pills">
-                            <span class="theme-feature-chip">Obsidian Glass</span>
-                            <span class="theme-feature-chip">Gold Accents</span>
-                            <span class="theme-feature-chip">Hero IDs</span>
-                        </div>
-                        <div class="theme-card-footer">
-                            <div class="theme-swatches">
-                                <span class="theme-swatch-dot" style="background:#0a0a0c;"></span>
-                                <span class="theme-swatch-dot" style="background:#f59e0b;"></span>
-                                <span class="theme-swatch-dot" style="background:#8a2be2;"></span>
-                                <span class="theme-swatch-dot" style="background:#10b981;"></span>
-                            </div>
-                            <span class="theme-action-status" id="theme-status-default">Active</span>
-                        </div>
-                    </div>
+                    <span class="theme-action-status" id="theme-status-default">Active</span>
                 </button>
 
-                <!-- Card 2: GTA 6 (Vice City / Leonida) -->
                 <button type="button" id="theme-card-gta6" class="theme-choice-card" data-theme-id="gta6" onclick="selectUiTheme('gta6')">
-                    <div class="theme-preview-banner theme-preview-gta6">
-                        <div class="theme-preview-gta6-stars"></div>
-                        <div class="theme-preview-gta6-sun"></div>
-                        <svg class="theme-preview-gta6-palms" viewBox="0 0 320 120" preserveAspectRatio="none">
-                            <path d="M0,120 L0,94 L22,94 L22,74 L46,74 L46,88 L74,88 L74,64 L96,64 L96,98 L160,98 L160,82 L190,82 L190,104 L250,104 L250,70 L276,70 L276,88 L320,88 L320,120 Z" fill="#090118" opacity="0.86"/>
-                            <path d="M276 120 Q262 78 242 42 L236 44 Q252 80 264 120 Z" fill="#080115"/>
-                            <path d="M240 43 C262 28 286 30 304 44 C282 38 262 40 242 47 Z" fill="#080115"/>
-                            <path d="M240 42 C252 20 272 10 292 12 C270 22 254 34 242 44 Z" fill="#080115"/>
-                            <path d="M238 43 C232 20 212 10 192 14 C212 22 226 34 236 45 Z" fill="#080115"/>
-                        </svg>
-                        <div class="theme-preview-gta6-water"></div>
-                        <span class="theme-preview-gta6-tag">Leonida • Vice</span>
-                        <div class="theme-card-logo-badge" style="border-color:rgba(0,245,212,0.62); box-shadow:0 0 22px rgba(255,46,147,0.58);">
-                            <img src="images/themes/gta6-logo.svg" alt="GTA 6 Logo">
+                    <div class="theme-row-left">
+                        <div class="theme-thumb">
+                            <img src="images/themes/gta6-logo.svg" alt="GTA 6">
                         </div>
+                        <h4 class="theme-card-name">GTA 6</h4>
                     </div>
-                    <div class="theme-card-body">
-                        <div class="theme-card-title-row">
-                            <h4 class="theme-card-name">GTA 6</h4>
-                            <span class="theme-badge-pill" style="background:rgba(255,46,147,0.2); color:#ff85c0; border:1px solid rgba(255,46,147,0.45);">Vice Edition</span>
-                        </div>
-                        <p class="theme-card-desc">Full Leonida sunset UI, Wanted Star HUD, Vice FM music lounge &amp; aerial switch clips.</p>
-                        <div class="theme-feature-pills">
-                            <span class="theme-feature-chip">Intro MP4</span>
-                            <span class="theme-feature-chip">6&#9733; HUD</span>
-                            <span class="theme-feature-chip">Aerial Switch</span>
-                            <span class="theme-feature-chip">Vice FM</span>
-                        </div>
-                        <div class="theme-card-footer">
-                            <div class="theme-swatches">
-                                <span class="theme-swatch-dot" style="background:#090218;"></span>
-                                <span class="theme-swatch-dot" style="background:#ff2e93;"></span>
-                                <span class="theme-swatch-dot" style="background:#00f5d4;"></span>
-                                <span class="theme-swatch-dot" style="background:#ff8c42;"></span>
-                            </div>
-                            <span class="theme-action-status" id="theme-status-gta6">Select</span>
-                        </div>
-                    </div>
+                    <span class="theme-action-status" id="theme-status-gta6">Select</span>
                 </button>
 
-                <!-- Card 3: Nothing OS (Monochrome Dot-Matrix Edition) -->
                 <button type="button" id="theme-card-nothing" class="theme-choice-card" data-theme-id="nothing" onclick="selectUiTheme('nothing')">
-                    <div class="theme-preview-banner theme-preview-nothing">
-                        <svg class="theme-preview-nothing-glyph" viewBox="0 0 140 140" fill="none">
-                            <path d="M 96 38 A 36 36 0 1 0 105 78" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>
-                            <path d="M 106 58 L 106 70" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
-                            <line x1="70" y1="112" x2="70" y2="124" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
-                            <circle cx="70" cy="131" r="3" fill="#d71921"/>
-                            <circle cx="58" cy="58" r="2.6" fill="#ffffff"/>
-                            <circle cx="70" cy="70" r="2.6" fill="#ffffff"/>
-                            <circle cx="82" cy="82" r="2.6" fill="#ffffff"/>
-                            <circle cx="58" cy="70" r="2.6" fill="#ffffff"/>
-                            <circle cx="58" cy="82" r="2.6" fill="#ffffff"/>
-                            <circle cx="82" cy="58" r="2.6" fill="#ffffff"/>
-                            <circle cx="82" cy="70" r="2.6" fill="#ffffff"/>
-                        </svg>
-                        <span class="theme-preview-nothing-tag">Glyph • 3.0</span>
-                        <div class="theme-card-logo-badge" style="border-color:rgba(255,255,255,0.28); box-shadow:0 8px 20px rgba(0,0,0,0.85);">
-                            <img src="images/themes/nothing-logo.svg" alt="Nothing OS Logo">
+                    <div class="theme-row-left">
+                        <div class="theme-thumb">
+                            <img src="images/themes/nothing-logo.svg" alt="Nothing OS">
                         </div>
+                        <h4 class="theme-card-name">Nothing OS</h4>
                     </div>
-                    <div class="theme-card-body">
-                        <div class="theme-card-title-row">
-                            <h4 class="theme-card-name">Nothing OS</h4>
-                            <span class="theme-badge-pill" style="background:rgba(255,255,255,0.1); color:#ffffff; border:1px dashed rgba(255,255,255,0.28);">Dot-Matrix</span>
-                        </div>
-                        <p class="theme-card-desc">AMOLED black studio UI, Doto dot-matrix typography, Glyph bar &amp; crisp white active pills.</p>
-                        <div class="theme-feature-pills">
-                            <span class="theme-feature-chip">Dot-Matrix</span>
-                            <span class="theme-feature-chip">Glyph HUD</span>
-                            <span class="theme-feature-chip">0.3s Pulse</span>
-                            <span class="theme-feature-chip">OLED Black</span>
-                        </div>
-                        <div class="theme-card-footer">
-                            <div class="theme-swatches">
-                                <span class="theme-swatch-dot" style="background:#000000;"></span>
-                                <span class="theme-swatch-dot" style="background:#1c1c1e;"></span>
-                                <span class="theme-swatch-dot" style="background:#ffffff;"></span>
-                                <span class="theme-swatch-dot" style="background:#d71921;"></span>
-                            </div>
-                            <span class="theme-action-status" id="theme-status-nothing">Enter OS</span>
-                        </div>
-                    </div>
+                    <span class="theme-action-status" id="theme-status-nothing">Select</span>
                 </button>
 
-                <!-- Card 4: SHUBH (Artist Studio Edition) -->
                 <button type="button" id="theme-card-shubh" class="theme-choice-card" data-theme-id="shubh" onclick="selectUiTheme('shubh')">
-                    <div class="theme-preview-banner theme-preview-shubh">
-                        <div class="theme-preview-shubh-eq" aria-hidden="true">
-                            <span></span><span></span><span></span><span></span><span></span>
+                    <div class="theme-row-left">
+                        <div class="theme-thumb">
+                            <img src="images/themes/shubh-stage.jpg" alt="SHUBH">
                         </div>
-                        <span class="theme-preview-shubh-tag">Never Left &bull; 26</span>
-                        <div class="theme-card-logo-badge" style="border-color:rgba(225,29,72,0.62); box-shadow:0 8px 22px rgba(0,0,0,0.88), 0 0 16px rgba(225,29,72,0.38);">
-                            <img src="images/themes/shubh-logo.svg" alt="Shubh Artist Logo">
-                        </div>
+                        <h4 class="theme-card-name">SHUBH</h4>
                     </div>
-                    <div class="theme-card-body">
-                        <div class="theme-card-title-row">
-                            <h4 class="theme-card-name">SHUBH</h4>
-                            <span class="theme-badge-pill" style="background:rgba(225,29,72,0.18); color:#fda4af; border:1px solid rgba(225,29,72,0.45);">Artist Edition</span>
-                        </div>
-                        <p class="theme-card-desc">Obsidian vinyl studio UI, Never Left video intro, custom 808 switch beat &amp; live stage ID pass.</p>
-                        <div class="theme-feature-pills">
-                            <span class="theme-feature-chip">Intro MP4</span>
-                            <span class="theme-feature-chip">808 Select</span>
-                            <span class="theme-feature-chip">Studio HUD</span>
-                            <span class="theme-feature-chip">VIP ID Pass</span>
-                        </div>
-                        <div class="theme-card-footer">
-                            <div class="theme-swatches">
-                                <span class="theme-swatch-dot" style="background:#070709;"></span>
-                                <span class="theme-swatch-dot" style="background:#e11d48;"></span>
-                                <span class="theme-swatch-dot" style="background:#ffffff;"></span>
-                                <span class="theme-swatch-dot" style="background:#991b1b;"></span>
-                            </div>
-                            <span class="theme-action-status" id="theme-status-shubh">Enter Stage</span>
-                        </div>
-                    </div>
+                    <span class="theme-action-status" id="theme-status-shubh">Select</span>
                 </button>
             </div>
 
-            <button type="button" class="themes-modal-close-main" onclick="closeThemesModal()" style="width:100%; padding:13px; border-radius:14px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14); color:#ffffff; font-family:'Montserrat',sans-serif; font-weight:800; font-size:13px; cursor:pointer; transition:all 0.2s;">Close</button>
+            <button type="button" class="themes-modal-close-main" onclick="closeThemesModal()" style="width:100%; padding:11px; border-radius:13px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14); color:#ffffff; font-family:'Montserrat',sans-serif; font-weight:800; font-size:12.5px; cursor:pointer; transition:all 0.2s;">Close</button>
         </div>
     </div>
     <!-- Crawlable SEO Semantic Header for Bravebot, Bingbot, Googlebot & Screen Readers -->
@@ -25160,9 +24590,9 @@ function predictDateRangeUI() {
         const UI_THEME_KEY = 'srm_ui_theme';
         const UI_THEME_META = {
             default: { themeClass: null, logo: 'images/app-icon.svg', themeColor: '#000000', navColor: '#000000', pill: 'SRM', label: 'Select' },
-            gta6: { themeClass: 'theme-gta6', logo: 'images/themes/gta6-logo.svg', themeColor: '#15052b', navColor: '#090218', pill: 'VI', label: 'Enter Vice City' },
-            nothing: { themeClass: 'theme-nothing', logo: 'images/themes/nothing-logo.svg', themeColor: '#000000', navColor: '#000000', pill: 'OS', label: 'Enter OS' },
-            shubh: { themeClass: 'theme-shubh', logo: 'images/themes/shubh-logo.svg', themeColor: '#070709', navColor: '#070709', pill: 'S·H', label: 'Enter Stage' }
+            gta6: { themeClass: 'theme-gta6', logo: 'images/themes/gta6-logo.svg', themeColor: '#15052b', navColor: '#090218', pill: 'VI', label: 'Select' },
+            nothing: { themeClass: 'theme-nothing', logo: 'images/themes/nothing-logo.svg', themeColor: '#000000', navColor: '#000000', pill: 'OS', label: 'Select' },
+            shubh: { themeClass: 'theme-shubh', logo: 'images/themes/shubh-logo.svg', themeColor: '#070709', navColor: '#070709', pill: 'S·H', label: 'Select' }
         };
         let _gta6TransTimers = [];
         let _gta6TransActive = false;
