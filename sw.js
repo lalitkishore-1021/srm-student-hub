@@ -1,5 +1,5 @@
 // Change this version number every time you want to force phones to update!
-const CACHE_NAME = 'srm-hub-v130-shubh-compact-themes';
+const CACHE_NAME = 'srm-hub-v131-shubh-custom-art';
 
 const ASSETS_TO_CACHE = [
     '/',
@@ -11,7 +11,7 @@ const ASSETS_TO_CACHE = [
     '/images/themes/nothing-logo.svg',
     '/images/themes/shubh-logo.svg',
     '/images/themes/shubh-cover.jpg',
-    '/images/themes/shubh-stage.jpg',
+    '/images/themes/stage.png',
     '/audio/srm-notification.wav',
     '/audio/gta5-intro.wav'
 ];
