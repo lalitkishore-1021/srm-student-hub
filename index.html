@@ -136,7 +136,7 @@
     <link rel="icon" id="dynamic-favicon" type="image/svg+xml" href="images/app-icon.svg">
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Chakra+Petch:wght@500;600;700&family=Doto:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;600&family=Orbitron:wght@600;700;800;900&family=Space+Mono:wght@400;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Chakra+Petch:wght@500;600;700&family=Doto:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;600&family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap"
         rel="stylesheet">
     <script>
         (function() {
@@ -1997,106 +1997,245 @@
         }
 
         /* ====== ONBOARDING WALKTHROUGH ====== */
-        .onboarding-overlay {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+        /* ====== ANIMATED LANDING SEQUENCE (LOGO SLIDE LEFT + TEXTROLL) ====== */
+        .landing-sequence {
+            position: fixed;
+            inset: 0;
             z-index: 99999;
-            background: linear-gradient(135deg, #0a0a12 0%, #12121f 40%, #0d0d1a 100%);
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            opacity: 1; transition: opacity 0.6s ease, transform 0.6s ease;
+            background: #000000;
+            display: none;
+            align-items: center;
+            justify-content: center;
             overflow: hidden;
+            opacity: 1;
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
         }
-        .onboarding-overlay.closing {
-            opacity: 0; transform: scale(1.05);
+        .landing-sequence.closing {
+            opacity: 0;
+            transform: scale(1.04);
             pointer-events: none;
         }
-        .onboarding-orb {
-            position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.3;
-            animation: orbFloat 8s ease-in-out infinite alternate;
+        .cosmic-grid-backdrop {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(168, 85, 247, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(168, 85, 247, 0.045) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0.35) 100%);
+            -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0.35) 100%);
         }
-        .onboarding-orb-1 { width: 300px; height: 300px; background: #ffaa00; top: -80px; left: -100px; }
-        .onboarding-orb-2 { width: 250px; height: 250px; background: #8a2be2; bottom: -60px; right: -80px; animation-delay: 3s; }
-        .onboarding-orb-3 { width: 200px; height: 200px; background: #1DB954; top: 40%; left: 60%; animation-delay: 5s; }
-        @keyframes orbFloat {
-            0% { transform: translate(0,0) scale(1); }
-            100% { transform: translate(30px, -20px) scale(1.15); }
+        .cosmic-purple-ball {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            background: radial-gradient(
+                circle at 36% 32%,
+                rgba(233, 213, 255, 0.42) 0%,
+                rgba(192, 132, 252, 0.34) 24%,
+                rgba(147, 51, 234, 0.24) 48%,
+                rgba(88, 28, 135, 0.09) 68%,
+                transparent 80%
+            );
+            filter: blur(42px);
+            box-shadow: inset 0 0 45px rgba(243, 232, 255, 0.16);
+            will-change: transform, opacity;
+        }
+        .cosmic-purple-ball.ball-br {
+            width: clamp(280px, 44vw, 500px);
+            height: clamp(280px, 44vw, 500px);
+            bottom: -110px;
+            right: -90px;
+            animation: purpleBallDriftA 11s ease-in-out infinite alternate;
+        }
+        .cosmic-purple-ball.ball-tl {
+            width: clamp(240px, 38vw, 420px);
+            height: clamp(240px, 38vw, 420px);
+            top: -110px;
+            left: -90px;
+            opacity: 0.72;
+            animation: purpleBallDriftB 13s ease-in-out infinite alternate;
+        }
+        .cosmic-purple-ball.ball-glass-core {
+            width: clamp(200px, 31vw, 330px);
+            height: clamp(200px, 31vw, 330px);
+            right: 7%;
+            bottom: 9%;
+            filter: blur(8px);
+            border: 1.5px solid rgba(233, 213, 255, 0.34);
+            background: radial-gradient(
+                circle at 30% 28%,
+                rgba(250, 245, 255, 0.38) 0%,
+                rgba(216, 180, 254, 0.28) 28%,
+                rgba(168, 85, 247, 0.22) 52%,
+                rgba(107, 33, 168, 0.08) 76%,
+                transparent 88%
+            );
+            box-shadow: inset 0 4px 28px rgba(255, 255, 255, 0.28), 0 0 65px rgba(168, 85, 247, 0.34);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            opacity: 0.78;
+            animation: purpleBallDriftC 9s ease-in-out infinite alternate;
+        }
+        @keyframes purpleBallDriftA {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(-28px, -24px, 0) scale(1.08); }
+            100% { transform: translate3d(-10px, -42px, 0) scale(0.96); }
+        }
+        @keyframes purpleBallDriftB {
+            0% { transform: translate3d(0, 0, 0) scale(0.96); }
+            50% { transform: translate3d(26px, 22px, 0) scale(1.08); }
+            100% { transform: translate3d(12px, 36px, 0) scale(1); }
+        }
+        @keyframes purpleBallDriftC {
+            0% { transform: translate3d(0, 0, 0) scale(0.94); opacity: 0.48; }
+            100% { transform: translate3d(-26px, -28px, 0) scale(1.1); opacity: 0.78; }
         }
 
-        .onboarding-slides {
-            position: relative; width: 100%; max-width: 400px; height: 480px;
-            overflow: hidden; touch-action: pan-y;
+        .landing-lockup {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            padding: 0 22px;
+            max-width: 94vw;
+            transition: gap 0.72s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .onboarding-slide {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            padding: 30px; box-sizing: border-box; text-align: center;
-            opacity: 0; transform: translateX(100%);
-            transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        .landing-lockup.expanded {
+            gap: clamp(14px, 3vw, 24px);
         }
-        .onboarding-slide.active {
-            opacity: 1; transform: translateX(0);
+        .landing-logo-badge {
+            width: clamp(64px, 14vw, 84px);
+            height: clamp(64px, 14vw, 84px);
+            border-radius: 22px;
+            background: linear-gradient(145deg, rgba(168, 85, 247, 0.18), rgba(20, 16, 36, 0.85));
+            border: 1.5px solid rgba(192, 132, 252, 0.35);
+            box-shadow: 0 18px 46px rgba(147, 51, 234, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transform: scale(0.5);
+            opacity: 0;
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
         }
-        .onboarding-slide.exiting-left {
-            opacity: 0; transform: translateX(-100%);
+        .landing-sequence.stage-logo .landing-logo-badge,
+        .landing-sequence.stage-roll .landing-logo-badge {
+            transform: scale(1);
+            opacity: 1;
         }
-        .onboarding-slide.entering-right {
-            opacity: 0; transform: translateX(100%);
+        .landing-logo-badge img, .landing-logo-badge svg {
+            width: 58%;
+            height: 58%;
+            display: block;
+            filter: drop-shadow(0 0 14px rgba(192, 132, 252, 0.55));
         }
-
-        .onboarding-icon-container {
-            width: 130px; height: 130px; border-radius: 30px;
-            display: flex; align-items: center; justify-content: center;
-            margin-bottom: 30px; position: relative;
-            animation: iconPulse 3s ease-in-out infinite;
+        .landing-textroll-wrap {
+            max-width: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-width 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
         }
-        @keyframes iconPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
+        .landing-lockup.expanded .landing-textroll-wrap {
+            max-width: 680px;
+            opacity: 1;
         }
-        .onboarding-icon-container svg {
-            width: 64px; height: 64px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+        .mp-text-roll {
+            font-family: 'Space Grotesk', 'Montserrat', sans-serif;
+            font-size: clamp(1.38rem, 4.6vw, 2.55rem);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            line-height: 1.1;
+            color: #ffffff;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
         }
-
-        .onboarding-slide h2 {
-            font-family: 'Montserrat', sans-serif; font-size: 1.6rem;
-            font-weight: 800; margin: 0 0 12px 0; color: #fff;
-            letter-spacing: -0.5px;
+        .mp-tr-char {
+            position: relative;
+            display: inline-block;
+            perspective: 10000px;
+            transform-style: preserve-3d;
         }
-        .onboarding-slide p {
-            color: rgba(255,255,255,0.6); font-size: 0.95rem;
-            line-height: 1.6; margin: 0; max-width: 320px;
+        .mp-tr-front, .mp-tr-back {
+            position: absolute;
+            inset: 0;
+            display: inline-block;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            will-change: transform, opacity;
         }
-
-        .onboarding-dots {
-            display: flex; gap: 10px; margin-top: 30px; position: relative; z-index: 2;
+        .mp-tr-front {
+            transform-origin: 50% 25%;
+            transform: rotateX(0deg);
+            color: rgba(192, 132, 252, 0.45);
         }
-        .onboarding-dot {
-            width: 10px; height: 10px; border-radius: 50%;
-            background: rgba(255,255,255,0.2);
-            transition: all 0.4s ease; cursor: pointer;
+        .mp-tr-back {
+            transform-origin: 50% 100%;
+            transform: rotateX(90deg);
+            background: linear-gradient(180deg, #ffffff 30%, #e9d5ff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        .onboarding-dot.active {
-            background: #ffaa00; width: 28px; border-radius: 5px;
-            box-shadow: 0 0 12px rgba(255,170,0,0.5);
+        .mp-tr-ghost { visibility: hidden; }
+        .landing-sequence.stage-roll .mp-tr-front {
+            animation: mpTextRollOut 0.46s cubic-bezier(0.4, 0, 0.8, 1) var(--d-out, 0ms) forwards;
         }
-
-        .onboarding-nav {
-            display: flex; gap: 14px; margin-top: 30px; position: relative; z-index: 2;
+        .landing-sequence.stage-roll .mp-tr-back {
+            animation: mpTextRollIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) var(--d-in, 90ms) forwards;
         }
-        .onboarding-btn {
-            padding: 14px 36px; border-radius: 14px; border: none;
-            font-weight: 700; font-size: 0.95rem; cursor: pointer;
-            transition: all 0.3s ease; font-family: 'Inter', sans-serif;
+        @keyframes mpTextRollOut {
+            0% { transform: rotateX(0deg); opacity: 1; }
+            100% { transform: rotateX(90deg); opacity: 0; }
         }
-        .onboarding-btn.skip {
-            background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.5);
-            border: 1px solid rgba(255,255,255,0.08);
+        @keyframes mpTextRollIn {
+            0% { transform: rotateX(90deg); opacity: 0; }
+            100% { transform: rotateX(0deg); opacity: 1; }
         }
-        .onboarding-btn.skip:hover { background: rgba(255,255,255,0.12); color: #fff; }
-        .onboarding-btn.next {
-            background: linear-gradient(135deg, #ffaa00, #ff8800);
-            color: #000; box-shadow: 0 4px 20px rgba(255,170,0,0.3);
+        .landing-sub-tagline {
+            font-family: 'Space Grotesk', 'Montserrat', sans-serif;
+            font-size: clamp(0.65rem, 1.8vw, 0.78rem);
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: rgba(216, 180, 254, 0.68);
+            margin-top: 6px;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.45s ease 0.45s, transform 0.45s ease 0.45s;
         }
-        .onboarding-btn.next:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,170,0,0.4); }
+        .landing-sequence.stage-roll .landing-sub-tagline {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .landing-tap-hint {
+            position: absolute;
+            bottom: 34px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: rgba(216, 180, 254, 0.45);
+            opacity: 0;
+            animation: hintFadeIn 0.5s ease 0.8s forwards;
+            pointer-events: none;
+        }
+        @keyframes hintFadeIn { to { opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) {
+            .cosmic-purple-ball, .mp-tr-front, .mp-tr-back { animation: none !important; }
+            .mp-tr-front { opacity: 0; }
+            .mp-tr-back { transform: none; opacity: 1; }
+        }
 
         /* ====== SKELETON LOADING ====== */
         .skeleton {
@@ -2406,78 +2545,347 @@
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         .upload-spinner { width: 18px; height: 18px; border: 2px solid rgba(0,0,0,0.2); border-top: 2px solid #000; border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block; }
 
-        /* LOGIN PAGE ENHANCED MASTER THEME */
+        /* ====== SCULPTED COSMIC CIRCLE LOGIN + INTERACTIVE PURPLE PENGUIN ====== */
         .login-grid-bg {
             position: fixed; inset: 0; pointer-events: none; z-index: 0;
-            background-image: linear-gradient(rgba(245,158,11,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(245,158,11,0.03) 1px, transparent 1px);
+            background-image: linear-gradient(rgba(168,85,247,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,0.04) 1px, transparent 1px);
             background-size: 40px 40px;
         }
-        .orb-1, .orb-2, .orb-3 { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(65px); }
-        .orb-1 { width: 440px; height: 440px; background: radial-gradient(circle, rgba(245,158,11,0.14), transparent 70%); top: 10%; left: 5%; animation: floatOrbAmber 12s ease-in-out infinite; }
-        .orb-2 { width: 440px; height: 440px; background: radial-gradient(circle, rgba(138,43,226,0.28), transparent 70%); bottom: -100px; right: -80px; animation: floatOrbViolet 15s ease-in-out infinite reverse; }
-        .orb-3 { width: 320px; height: 320px; background: radial-gradient(circle, rgba(138,43,226,0.22), transparent 70%); bottom: -60px; right: -50px; animation: floatOrbViolet 18s ease-in-out infinite alternate; }
-        @keyframes floatOrbAmber { 0%, 100% { transform: translate(0,0) scale(1); } 50% { transform: translate(40px, -40px) scale(1.1); } }
-        @keyframes floatOrbViolet { 0%, 100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-20px, 20px) scale(1.05); } }
-        
-        
-        @keyframes loginCardEnter {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .orb-1, .orb-2, .orb-3 { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(55px); }
+        .orb-1 {
+            width: clamp(280px, 40vw, 460px); height: clamp(280px, 40vw, 460px);
+            background: radial-gradient(circle at 38% 36%, rgba(216,180,254,0.28), rgba(147,51,234,0.18) 45%, transparent 72%);
+            top: -80px; left: -80px;
+            animation: floatOrbViolet 12s ease-in-out infinite;
+        }
+        .orb-2 {
+            width: clamp(320px, 46vw, 520px); height: clamp(320px, 46vw, 520px);
+            background: radial-gradient(circle at 36% 32%, rgba(233,213,255,0.42), rgba(168,85,247,0.34) 30%, rgba(126,34,206,0.22) 55%, transparent 76%);
+            bottom: -110px; right: -90px;
+            animation: floatOrbViolet 14s ease-in-out infinite reverse;
+        }
+        .orb-3 {
+            width: clamp(210px, 28vw, 310px); height: clamp(210px, 28vw, 310px);
+            background: radial-gradient(circle at 30% 30%, rgba(243,232,255,0.24), rgba(168,85,247,0.18) 50%, transparent 75%);
+            border: 1px solid rgba(216,180,254,0.14);
+            backdrop-filter: blur(18px);
+            bottom: 8%; right: 6%;
+            filter: blur(22px);
+            animation: floatOrbViolet 10s ease-in-out infinite alternate;
+        }
+        @keyframes floatOrbViolet {
+            0%, 100% { transform: translate3d(0,0,0) scale(1); }
+            50% { transform: translate3d(-24px, 18px, 0) scale(1.07); }
         }
 
+        .penguin-stage-wrap {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 470px;
+            padding: 12px 12px 16px;
+            box-sizing: border-box;
+            animation: cardEntrance 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes cardEntrance { from { opacity:0; transform: translateY(24px) scale(0.95); } to { opacity:1; transform: translateY(0) scale(1); } }
+
+        /* Interactive Purple Penguin Character */
+        .penguin-actor {
+            width: 132px;
+            height: 104px;
+            margin-bottom: -24px;
+            position: relative;
+            z-index: 8;
+            pointer-events: none;
+            filter: drop-shadow(0 12px 24px rgba(107, 33, 168, 0.5));
+            animation: pengFloat 3.6s ease-in-out infinite;
+            transform-origin: center bottom;
+        }
+        @keyframes pengFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .peng-head-group {
+            transform-origin: 80px 66px;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .peng-tuft {
+            transform-origin: 80px 18px;
+            animation: pengTuftSway 2.8s ease-in-out infinite alternate;
+        }
+        @keyframes pengTuftSway {
+            0% { transform: rotate(-4deg); }
+            100% { transform: rotate(5deg); }
+        }
+        .peng-eye-blink {
+            transform-origin: center;
+            transform-box: fill-box;
+            animation: pengBlink 4.6s ease-in-out infinite;
+        }
+        @keyframes pengBlink {
+            0%, 92%, 100% { transform: scaleY(1); }
+            96% { transform: scaleY(0.08); }
+        }
+        .peng-pupils {
+            transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .peng-brow-l, .peng-brow-r {
+            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s;
+            transform-origin: center;
+            transform-box: fill-box;
+            opacity: 0;
+        }
+        .peng-hand-l, .peng-hand-r {
+            transition: transform 0.36s cubic-bezier(0.34, 1.45, 0.64, 1);
+            transform-origin: center;
+            transform-box: fill-box;
+        }
+        .peng-cheek {
+            transition: opacity 0.3s ease;
+            opacity: 0.45;
+        }
+        .peng-eye-lid-peek {
+            transition: transform 0.25s ease, opacity 0.25s ease;
+            opacity: 0;
+        }
+
+        /* Penguin States */
+        .penguin-actor[data-state="hide"] .peng-hand-l {
+            transform: translate(23px, -48px) rotate(22deg) scale(1.18);
+        }
+        .penguin-actor[data-state="hide"] .peng-hand-r {
+            transform: translate(-23px, -48px) rotate(-22deg) scale(1.18);
+        }
+        .penguin-actor[data-state="hide"] .peng-cheek {
+            opacity: 0.85;
+        }
+        .penguin-actor[data-state="peek"] .peng-hand-l {
+            transform: translate(7px, -7px) rotate(3deg) scale(1.04);
+        }
+        .penguin-actor[data-state="peek"] .peng-hand-r {
+            transform: translate(-22px, -48px) rotate(-22deg) scale(1.18);
+        }
+        .penguin-actor[data-state="peek"] .peng-brow-l {
+            opacity: 1;
+            transform: translateY(-2.5px) rotate(-14deg);
+        }
+        .penguin-actor[data-state="peek"] .peng-eye-lid-peek {
+            opacity: 1;
+        }
+        .penguin-actor[data-state="peek"] .peng-pupils {
+            transform: translate(1.2px, 4.2px);
+        }
+        .penguin-actor[data-state="peek"] .peng-head-group {
+            transform: rotate(-4deg) translateY(1.5px);
+        }
+
+        /* Sculpted Circular Glass Card (Image 3 shape + Image 2 cosmic black/purple aesthetic) */
         .login-card-enhanced {
-            max-width: 480px; width: 90vw; margin: auto; border-radius: 35px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(40px) saturate(200%); -webkit-backdrop-filter: blur(40px) saturate(200%);
-            box-shadow: inset 6px 6px 15px rgba(255,255,255,0.05), inset -6px -6px 15px rgba(0,0,0,0.4), 0 30px 60px rgba(0,0,0,0.7);
-            padding: 48px 40px; position: relative; overflow: hidden;
-            animation: cardEntrance 0.6s cubic-bezier(0.34,1.56,0.64,1); z-index: 1; text-align: center;
+            width: min(444px, 94vw);
+            min-height: min(444px, 94vw);
+            border-radius: 50%;
+            background: radial-gradient(
+                circle at 30% 22%,
+                rgba(168, 85, 247, 0.16) 0%,
+                rgba(20, 16, 34, 0.90) 56%,
+                rgba(8, 7, 15, 0.97) 100%
+            );
+            border: 1.5px solid rgba(192, 132, 252, 0.28);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            box-shadow:
+                inset 0 2px 14px rgba(243, 232, 255, 0.16),
+                inset 0 -14px 28px rgba(0, 0, 0, 0.7),
+                0 32px 80px rgba(0, 0, 0, 0.9),
+                0 0 65px rgba(147, 51, 234, 0.24);
+            padding: 38px 50px 34px;
+            position: relative;
+            overflow: clip;
+            z-index: 2;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
         }
-        @keyframes cardEntrance { from { opacity:0; transform: translateY(32px) scale(0.96); } to { opacity:1; transform: translateY(0) scale(1); } }
+        .login-card-enhanced.is-loading-state {
+            border-radius: 36px;
+            min-height: 320px;
+            padding: 36px 32px;
+        }
         .login-card-enhanced::before {
-            content: ''; position: absolute; top: -1px; left: 20%; right: 20%; height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(245,158,11,0.6), transparent);
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border-radius: inherit;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            pointer-events: none;
         }
-        .login-logo-ring {
-            width: 72px; height: 72px; border-radius: 50%; background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.20);
-            box-shadow: 0 0 30px rgba(245,158,11,0.15); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;
+        .login-headline {
+            font-family: 'Space Grotesk', 'Montserrat', sans-serif;
+            font-size: clamp(1.55rem, 4.8vw, 1.9rem);
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+            margin: 0 0 4px 0;
         }
-        .login-headline { font-size: 28px; font-weight: 800; color: #ffffff; letter-spacing: 0.02em; margin: 0 0 8px 0; }
-        .login-subtext { color: rgba(156,163,175,0.8); font-size: 14px; margin: 0 0 32px 0; }
-        .login-input-wrapper { position: relative; margin-bottom: 14px; width: 100%; text-align: left; }
+        .login-subtext {
+            color: rgba(216, 180, 254, 0.72);
+            font-size: 0.82rem;
+            font-weight: 500;
+            margin: 0 0 18px 0;
+            max-width: 260px;
+        }
+        #login-form-container, .portal-orb-form {
+            width: 100%;
+            max-width: 288px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .login-input-wrapper { position: relative; margin: 0; width: 100%; text-align: left; }
         .login-input {
-            background: rgba(0,0,0,0.25); border: none; border-radius: 18px; padding: 18px 18px 18px 44px;
-            color: #ffffff; font-size: 15px; width: 100%; transition: all 0.2s; box-sizing: border-box;
-            box-shadow: inset 4px 4px 10px rgba(0,0,0,0.7), inset -4px -4px 10px rgba(255,255,255,0.04);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(216, 180, 254, 0.14);
+            border-radius: 9999px;
+            padding: 13px 44px 13px 42px;
+            color: #ffffff;
+            font-size: 0.88rem;
+            width: 100%;
+            transition: border-color 0.22s, box-shadow 0.22s, background 0.22s;
+            box-sizing: border-box;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
         }
-        .login-input:focus { outline: none; box-shadow: inset 5px 5px 12px rgba(0,0,0,0.8), inset -4px -4px 10px rgba(255,255,255,0.06), 0 0 0 2px rgba(245,158,11,0.5); }
-        .login-input-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: rgba(245,158,11,0.8); font-size: 16px; pointer-events: none; display: flex; align-items: center; }
-        .login-pwd-toggle { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.4); cursor: pointer; transition: color 0.2s; display: flex; align-items: center; }
-        .login-pwd-toggle:hover { color: rgba(245,158,11,0.9); }
+        .login-input::placeholder { color: rgba(226, 232, 240, 0.45); }
+        .login-input:focus {
+            outline: none;
+            background: rgba(168, 85, 247, 0.09);
+            border-color: rgba(192, 132, 252, 0.65);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55), 0 0 0 3px rgba(168, 85, 247, 0.24);
+        }
+        .login-input-icon {
+            position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+            color: rgba(192, 132, 252, 0.85); pointer-events: none; display: flex; align-items: center;
+        }
+        .login-pwd-toggle {
+            position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+            width: 30px; height: 30px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: rgba(233, 213, 255, 0.8);
+            cursor: pointer; transition: background 0.2s, color 0.2s, transform 0.15s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .login-pwd-toggle:hover {
+            background: rgba(168, 85, 247, 0.28);
+            color: #ffffff;
+        }
+        .login-pwd-toggle:active { transform: translateY(-50%) scale(0.92); }
+
+        .login-meta-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 2px 4px;
+            box-sizing: border-box;
+        }
+        .login-remember-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: rgba(226, 232, 240, 0.78);
+            user-select: none;
+        }
+        .login-switch-track {
+            position: relative;
+            width: 34px;
+            height: 19px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            transition: background 0.24s ease;
+            flex-shrink: 0;
+        }
+        .login-switch-thumb {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+            transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .login-remember-input { position: absolute; opacity: 0; pointer-events: none; }
+        .login-remember-input:checked + .login-switch-track {
+            background: linear-gradient(135deg, #9333ea, #6366f1);
+            border-color: rgba(216, 180, 254, 0.5);
+        }
+        .login-remember-input:checked + .login-switch-track .login-switch-thumb {
+            transform: translateX(15px);
+        }
+        .login-forgot-link {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #c084fc;
+            text-decoration: none;
+            transition: color 0.2s;
+            white-space: nowrap;
+        }
+        .login-forgot-link:hover { color: #e9d5ff; text-decoration: underline; }
+
         .login-auth-btn {
-            width: 100%; background: #f59e0b; color: #451a03;
-            border-radius: 20px; font-weight: 900; letter-spacing: 0.05em; padding: 18px; border: none;
-            cursor: pointer; transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1); text-transform: uppercase; margin-top: 15px; display: flex; justify-content: center; align-items: center; gap: 8px;
-            box-shadow: inset 4px 4px 10px rgba(255,255,255,0.4), inset -4px -4px 12px rgba(180,83,9,0.8), 0 10px 25px rgba(245,158,11,0.3);
+            width: 82%;
+            background: linear-gradient(135deg, #9333ea 0%, #6366f1 100%);
+            color: #ffffff;
+            border-radius: 9999px;
+            font-family: 'Space Grotesk', 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            letter-spacing: 0.08em;
+            padding: 13px 20px;
+            border: 1px solid rgba(233, 213, 255, 0.28);
+            cursor: pointer;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s;
+            text-transform: uppercase;
+            margin-top: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 28px rgba(147, 51, 234, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
         }
         .login-auth-btn:hover {
             transform: translateY(-2px) scale(1.02);
-            box-shadow: inset 4px 4px 12px rgba(255,255,255,0.5), inset -4px -4px 12px rgba(180,83,9,0.8), 0 15px 30px rgba(245,158,11,0.4);
+            box-shadow: 0 14px 36px rgba(147, 51, 234, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
         }
-        .login-auth-btn:active { 
-            transform: translateY(2px) scale(0.98); 
-            box-shadow: inset 6px 6px 15px rgba(180,83,9,0.9), inset -4px -4px 10px rgba(255,255,255,0.2), 0 5px 10px rgba(245,158,11,0.2);
-            background: #d97706;
+        .login-auth-btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+        @media (max-width: 440px) {
+            .login-card-enhanced {
+                width: min(368px, 94vw);
+                min-height: min(368px, 94vw);
+                padding: 32px 34px 28px;
+            }
+            #login-form-container, .portal-orb-form { max-width: 268px; }
+            .login-input { padding: 11px 40px 11px 38px; font-size: 0.84rem; }
+            .login-subtext { margin-bottom: 14px; font-size: 0.78rem; }
+            .penguin-actor { width: 118px; height: 94px; margin-bottom: -22px; }
         }
         .login-loading-bar {
-            height: 2px; position: absolute; top: 0; left: 0; width: 100%; background: linear-gradient(90deg, #f59e0b, #ea580c, #f59e0b);
+            height: 2px; position: absolute; top: 0; left: 0; width: 100%; background: linear-gradient(90deg, #a855f7, #6366f1, #a855f7);
             background-size: 200% 100%; animation: loadingBar 1.5s linear infinite; display: none;
         }
         @keyframes loadingBar { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
@@ -6719,8 +7127,7 @@
 
         /* Buttons, Inputs, Back Buttons */
         body.theme-gta6 .btn-primary,
-        body.theme-gta6 .action-btn,
-        body.theme-gta6 .login-auth-btn {
+        body.theme-gta6 .action-btn {
             background: linear-gradient(135deg, #ff2e93 0%, #ff7b54 100%) !important;
             color: #ffffff !important;
             border: 1px solid rgba(255, 209, 102, 0.4) !important;
@@ -6769,29 +7176,11 @@
         /* Login View in GTA 6 Theme */
         body.theme-gta6 .login-grid-bg {
             background-image:
-                linear-gradient(rgba(0, 245, 212, 0.08) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 46, 147, 0.08) 1px, transparent 1px);
-        }
-        body.theme-gta6 .login-card-enhanced {
-            background: linear-gradient(160deg, rgba(20, 6, 44, 0.82), rgba(44, 10, 74, 0.65)) !important;
-            border: 1px solid rgba(255, 46, 147, 0.4) !important;
-            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 46, 147, 0.2) !important;
+                linear-gradient(rgba(168, 85, 247, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(168, 85, 247, 0.06) 1px, transparent 1px);
         }
         body.theme-gta6 .login-card-enhanced::before {
-            background: linear-gradient(90deg, transparent, #00f5d4, #ff2e93, transparent) !important;
-        }
-        body.theme-gta6 .login-logo-ring {
-            background: rgba(255, 46, 147, 0.14);
-            border-color: rgba(0, 245, 212, 0.45);
-            box-shadow: 0 0 32px rgba(255, 46, 147, 0.35);
-        }
-        body.theme-gta6 .login-headline {
-            font-family: 'Anton', 'Montserrat', sans-serif;
-            letter-spacing: 2px;
-            background: linear-gradient(90deg, #ffffff, #ff85c0, #00f5d4);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
+            border-color: rgba(216, 180, 254, 0.14);
         }
 
         /* Music Lounge -> VICE CITY FM Skin */
@@ -9302,112 +9691,23 @@
 
     <div id="edge-loader"></div>
 
-    <!-- ONBOARDING WALKTHROUGH -->
-    <div id="onboarding-overlay" class="onboarding-overlay" style="display:none;">
-        <div class="onboarding-orb onboarding-orb-1"></div>
-        <div class="onboarding-orb onboarding-orb-2"></div>
-        <div class="onboarding-orb onboarding-orb-3"></div>
+    <!-- ANIMATED LANDING SEQUENCE (LOGO SLIDES LEFT + MOTION-PRIMITIVES TEXTROLL) -->
+    <div id="landing-sequence" class="landing-sequence" style="display:none;" onclick="finishLandingSequence()">
+        <div class="cosmic-grid-backdrop"></div>
+        <div class="cosmic-purple-ball ball-tl"></div>
+        <div class="cosmic-purple-ball ball-br"></div>
+        <div class="cosmic-purple-ball ball-glass-core"></div>
 
-        <div class="onboarding-slides" id="onboarding-slides">
-            <!-- Slide 0: Welcome -->
-            <div class="onboarding-slide active" data-slide="0">
-                <div class="onboarding-icon-container" style="background: linear-gradient(135deg, rgba(255,170,0,0.2), rgba(138,43,226,0.2)); border: 1px solid rgba(255,170,0,0.3);">
-                    <svg viewBox="0 0 100 100" fill="none" stroke="url(#onb-grad1)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-                        <defs><linearGradient id="onb-grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffaa00"/><stop offset="100%" stop-color="#8a2be2"/></linearGradient></defs>
-                        <path d="M 30 20 L 10 50 L 30 80 M 70 20 L 90 50 L 70 80 M 35 65 L 45 65 L 45 50 L 55 50 L 55 35 L 65 35"/>
-                    </svg>
-                </div>
-                <h2>Welcome to SRM Student Hub</h2>
-                <p>Your all-in-one campus companion. Track attendance, check marks, view timetables, and vibe with music.</p>
+        <div class="landing-lockup" id="landing-lockup">
+            <div class="landing-logo-badge">
+                <img src="images/app-icon.svg" alt="SRM Student Hub Logo">
             </div>
-
-            <!-- Slide 1: Attendance -->
-            <div class="onboarding-slide" data-slide="1">
-                <div class="onboarding-icon-container" style="background: linear-gradient(135deg, rgba(0,204,102,0.2), rgba(0,150,80,0.2)); border: 1px solid rgba(0,204,102,0.3);">
-                    <svg viewBox="0 0 64 64" fill="none" stroke="#00cc66" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="8" y="4" width="48" height="56" rx="6"/>
-                        <path d="M20 28l8 8 16-16"/>
-                        <line x1="8" y1="16" x2="56" y2="16"/>
-                    </svg>
-                </div>
-                <h2>Live Attendance Tracking</h2>
-                <p>See your real-time attendance percentage for every subject. Know exactly how many classes you can skip.</p>
-            </div>
-
-            <!-- Slide 2: Marks & CGPA -->
-            <div class="onboarding-slide" data-slide="2">
-                <div class="onboarding-icon-container" style="background: linear-gradient(135deg, rgba(255,100,100,0.2), rgba(200,50,50,0.2)); border: 1px solid rgba(255,100,100,0.3);">
-                    <svg viewBox="0 0 64 64" fill="none" stroke="#ff6464" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M8 52 L20 30 L32 40 L44 18 L56 26"/>
-                        <circle cx="20" cy="30" r="3" fill="#ff6464"/>
-                        <circle cx="32" cy="40" r="3" fill="#ff6464"/>
-                        <circle cx="44" cy="18" r="3" fill="#ff6464"/>
-                        <circle cx="56" cy="26" r="3" fill="#ff6464"/>
-                        <path d="M6 58h52"/>
-                    </svg>
-                </div>
-                <h2>Marks & Internal Score Index</h2>
-                <p>All your internal marks synced instantly. Calculate your Internal Score Index with real credits from your timetable.</p>
-            </div>
-
-            <!-- Slide 3: Timetable -->
-            <div class="onboarding-slide" data-slide="3">
-                <div class="onboarding-icon-container" style="background: linear-gradient(135deg, rgba(100,149,237,0.2), rgba(60,100,200,0.2)); border: 1px solid rgba(100,149,237,0.3);">
-                    <svg viewBox="0 0 64 64" fill="none" stroke="#6495ED" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="6" y="10" width="52" height="46" rx="6"/>
-                        <line x1="6" y1="22" x2="58" y2="22"/>
-                        <line x1="6" y1="34" x2="58" y2="34"/>
-                        <line x1="6" y1="46" x2="58" y2="46"/>
-                        <line x1="24" y1="22" x2="24" y2="56"/>
-                        <line x1="42" y1="22" x2="42" y2="56"/>
-                        <circle cx="32" cy="6" r="3" fill="#6495ED"/>
-                    </svg>
-                </div>
-                <h2>Smart Timetable</h2>
-                <p>Auto-mapped class schedule with slots, rooms, and faculty. Highlights your current and next class.</p>
-            </div>
-
-            <!-- Slide 4: Music Lounge -->
-            <div class="onboarding-slide" data-slide="4">
-                <div class="onboarding-icon-container" style="background: linear-gradient(135deg, rgba(0,229,255,0.18), rgba(138,43,226,0.18)); border: 1px solid rgba(0,229,255,0.3);">
-                    <svg viewBox="0 0 64 64" fill="none" stroke="#00E5FF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="20" cy="48" r="8"/>
-                        <circle cx="48" cy="42" r="8"/>
-                        <line x1="28" y1="48" x2="28" y2="14"/>
-                        <line x1="56" y1="42" x2="56" y2="8"/>
-                        <path d="M28 14 L56 8"/>
-                        <path d="M28 22 L56 16"/>
-                    </svg>
-                </div>
-                <h2>Campus Music Lounge</h2>
-                <p>Stream and share music with your campus community. Save songs offline and enjoy with lock screen controls.</p>
-            </div>
-
-            <!-- Slide 5: Get Started -->
-            <div class="onboarding-slide" data-slide="5">
-                <div class="onboarding-icon-container" style="background: linear-gradient(135deg, rgba(255,170,0,0.2), rgba(255,136,0,0.2)); border: 1px solid rgba(255,170,0,0.3);">
-                    <svg viewBox="0 0 64 64" fill="none" stroke="#ffaa00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M32 8 L38 24 L56 24 L42 34 L46 52 L32 42 L18 52 L22 34 L8 24 L26 24 Z"/>
-                    </svg>
-                </div>
-                <h2>Connect in 10 Seconds</h2>
-                <p>Just enter your Academia credentials. We sync everything securely and instantly. Your data stays on your device.</p>
+            <div class="landing-textroll-wrap">
+                <span id="landing-text-roll" class="mp-text-roll" aria-label="SRM STUDENT HUB">SRM STUDENT HUB</span>
+                <span class="landing-sub-tagline">Academia &bull; Portal &bull; Lounge</span>
             </div>
         </div>
-
-        <div class="onboarding-dots" id="onboarding-dots">
-            <div class="onboarding-dot active" onclick="goToOnboardingSlide(0)"></div>
-            <div class="onboarding-dot" onclick="goToOnboardingSlide(1)"></div>
-            <div class="onboarding-dot" onclick="goToOnboardingSlide(2)"></div>
-            <div class="onboarding-dot" onclick="goToOnboardingSlide(3)"></div>
-            <div class="onboarding-dot" onclick="goToOnboardingSlide(4)"></div>
-            <div class="onboarding-dot" onclick="goToOnboardingSlide(5)"></div>
-        </div>
-
-        <div class="onboarding-nav">
-            <button class="onboarding-btn skip" id="onboarding-skip-btn" onclick="finishOnboarding()">Skip</button>
-            <button class="onboarding-btn next" id="onboarding-next-btn" onclick="nextOnboardingSlide()">Next</button>
-        </div>
+        <div class="landing-tap-hint">Tap anywhere to continue</div>
     </div>
 
     <!-- iOS Style Sync Confirmation Modal -->
@@ -9647,54 +9947,55 @@
         </div>
     </div>
 
-    <div id="login-view" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 10000; flex-direction: column; justify-content: center; align-items: center; background: transparent;">
+    <div id="login-view" style="display: none; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 10000; flex-direction: column; justify-content: center; align-items: center; background: #000000; overflow-y: auto;">
         <div class="login-grid-bg"></div>
         <div class="orb-1"></div>
         <div class="orb-2"></div>
-        
-        <div class="login-card-enhanced">
-            <div class="login-logo-ring">
-                <svg viewBox="0 0 100 100" width="36" height="36">
-                    <defs>
-                        <linearGradient id="lockGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#ffaa00" />
-                            <stop offset="100%" stop-color="#8a2be2" />
-                        </linearGradient>
-                    </defs>
-                    <path d="M 30 20 L 10 50 L 30 80 M 70 20 L 90 50 L 70 80 M 35 65 L 45 65 L 45 50 L 55 50 L 55 35 L 65 35" fill="none" stroke="url(#lockGradient)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-            </div>
-            
-            <h2 class="login-headline">LOGIN WITH ACADEMIA</h2>
-            <p class="login-subtext">Enter your SRM NetID or Email and Academia password to access your timetable and dashboard instantly.</p>
-            
-            <div id="login-form-container">
-                <div class="login-input-wrapper">
-                    <span class="login-input-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span>
-                    <input type="text" id="srm-reg" placeholder="SRM Email ID or NetID (e.g. bl9209)" class="login-input" onkeydown="if(event.key==='Enter') startLiveSync();">
-                </div>
-                
-                <div class="login-input-wrapper">
-                    <span class="login-input-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></span>
-                    <input type="password" id="srm-pwd" placeholder="Academia Password" required class="login-input" onkeydown="if(event.key==='Enter') startLiveSync();">
-                    <span class="login-pwd-toggle" onclick="const pwd=document.getElementById('srm-pwd'); if(pwd.type==='password'){pwd.type='text'; this.innerHTML='<svg viewBox=\'0 0 24 24\' width=\'18\' height=\'18\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2.5\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24\'></path><line x1=\'1\' y1=\'1\' x2=\'23\' y2=\'23\'></line></svg>';}else{pwd.type='password'; this.innerHTML='<svg viewBox=\'0 0 24 24\' width=\'18\' height=\'18\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2.5\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z\'></path><circle cx=\'12\' cy=\'12\' r=\'3\'></circle></svg>';}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
-                </div>
-                
-                <button class="login-auth-btn" id="login-auth-btn" onclick="startLiveSync()" style="margin-top: 10px;">LOG IN &amp; VIEW DASHBOARD</button>
-            </div>
+        <div class="orb-3"></div>
 
-            <div id="login-loader-container" style="display: none; flex-direction: column; align-items: center; justify-content: center; margin-top: 20px;">
-                <h3 id="sync-status" style="margin: 0 0 15px 0; font-size: 1.1rem; color: var(--primary); font-family: 'Montserrat', sans-serif;"> Loading your data...</h3>
-                
-                <!-- 3D Pill Loader -->
-                <div style="width: 100%; max-width: 280px; height: 36px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; position: relative; overflow: visible; margin-bottom: 25px; box-shadow: inset 0 3px 10px rgba(0,0,0,0.5);">
-                    <div id="login-progress-bar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #8a2be2, #ffaa00); border-radius: 18px; transition: width 1s linear; box-shadow: inset 0 2px 5px rgba(255,255,255,0.3);">
+        <div class="penguin-stage-wrap">
+            <div class="penguin-actor" id="login-penguin" data-state="idle" aria-hidden="true"></div>
+            <div class="login-card-enhanced" id="login-card-box">
+                <h2 class="login-headline">Login</h2>
+                <p class="login-subtext">Use Academia credentials</p>
+
+                <div id="login-form-container">
+                    <div class="login-input-wrapper">
+                        <span class="login-input-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                        <input type="text" id="srm-reg" placeholder="NetID (e.g. bl9209) or SRM Email" class="login-input" autocomplete="username" onkeydown="if(event.key==='Enter') startLiveSync();">
                     </div>
-                    <div id="login-progress-thumb" style="position: absolute; left: 0%; top: 50%; transform: translate(-50%, -50%); width: 55px; height: 32px; background: linear-gradient(135deg, #ffaa00, #ff8c00); border-radius: 16px; display: flex; justify-content: center; align-items: center; color: #fff; font-weight: 800; font-size: 0.8rem; box-shadow: 0 4px 10px rgba(0,0,0,0.6), inset 0 2px 3px rgba(255,255,255,0.4); transition: left 1s linear;">0%</div>
+
+                    <div class="login-input-wrapper">
+                        <span class="login-input-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+                        <input type="password" id="srm-pwd" placeholder="Academia Password" required class="login-input" autocomplete="current-password" onkeydown="if(event.key==='Enter') startLiveSync();">
+                        <button type="button" id="login-pwd-toggle" class="login-pwd-toggle" aria-label="Show password">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+
+                    <div class="login-meta-row">
+                        <label class="login-remember-label" for="login-remember-toggle">
+                            <input type="checkbox" id="login-remember-toggle" class="login-remember-input" checked>
+                            <span class="login-switch-track"><span class="login-switch-thumb"></span></span>
+                            <span>Remember me</span>
+                        </label>
+                        <a href="https://academia.srmist.edu.in/" target="_blank" rel="noopener noreferrer" class="login-forgot-link">Forgot password?</a>
+                    </div>
+
+                    <button class="login-auth-btn" id="login-auth-btn" onclick="startLiveSync()">SIGN IN</button>
                 </div>
 
-                <div id="login-tip" style="color: var(--text-sub); font-size: 0.9rem; font-style: italic; min-height: 40px; padding: 0 10px; text-align: center; transition: opacity 0.3s;"> Did you know? The library has a massive collection of e-books available for free.</div>
-                <button id="login-back-btn" class="action-btn" style="display: none; margin-top: 20px; background: rgba(255,255,255,0.1); color: #fff;" onclick="document.getElementById('login-loader-container').style.display='none'; document.getElementById('login-form-container').style.display='block'; this.style.display='none'; window.abortLoginSync=true;">&#8592; Try Again</button>
+                <div id="login-loader-container" style="display: none; flex-direction: column; align-items: center; justify-content: center; margin-top: 12px; width: 100%;">
+                    <h3 id="sync-status" style="margin: 0 0 14px 0; font-size: 1rem; color: #c084fc; font-family: 'Space Grotesk', 'Montserrat', sans-serif;"> Loading your data...</h3>
+
+                    <div style="width: 100%; max-width: 268px; height: 34px; background: rgba(255,255,255,0.06); border: 1px solid rgba(192,132,252,0.22); border-radius: 999px; position: relative; overflow: visible; margin-bottom: 18px; box-shadow: inset 0 3px 10px rgba(0,0,0,0.5);">
+                        <div id="login-progress-bar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #7c3aed, #c084fc); border-radius: 999px; transition: width 1s linear; box-shadow: inset 0 2px 5px rgba(255,255,255,0.3);"></div>
+                        <div id="login-progress-thumb" style="position: absolute; left: 0%; top: 50%; transform: translate(-50%, -50%); width: 52px; height: 30px; background: linear-gradient(135deg, #9333ea, #6366f1); border-radius: 999px; display: flex; justify-content: center; align-items: center; color: #fff; font-weight: 800; font-size: 0.78rem; box-shadow: 0 4px 12px rgba(0,0,0,0.6), inset 0 2px 3px rgba(255,255,255,0.4); transition: left 1s linear;">0%</div>
+                    </div>
+
+                    <div id="login-tip" style="color: var(--text-sub); font-size: 0.84rem; font-style: italic; min-height: 36px; padding: 0 8px; text-align: center; transition: opacity 0.3s;"> Did you know? The library has a massive collection of e-books available for free.</div>
+                    <button id="login-back-btn" class="action-btn" style="display: none; margin-top: 14px; background: rgba(255,255,255,0.1); color: #fff; border-radius: 999px; padding: 10px 22px;" onclick="document.getElementById('login-loader-container').style.display='none'; document.getElementById('login-form-container').style.display='flex'; document.getElementById('login-card-box')?.classList.remove('is-loading-state'); this.style.display='none'; window.abortLoginSync=true;">&#8592; Try Again</button>
+                </div>
             </div>
         </div>
     </div>
@@ -9735,57 +10036,53 @@
     </div>
 
     <!-- SRM STUDENT PORTAL SYNC MODAL -->
-    <div id="portal-sync-modal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 10001; align-items: center; justify-content: center; backdrop-filter: blur(24px); background: rgba(5, 5, 8, 0.85);">
-        <div class="modal-content" style="background: rgba(16, 16, 22, 0.96); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 24px; padding: 28px 24px; width: 90%; max-width: 380px; box-shadow: 0 30px 70px rgba(0,0,0,0.85); position: relative; text-align: center; color: #fff; box-sizing: border-box;">
-            
-            <button onclick="closePortalSyncModal()" style="position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #888; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#888'">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </button>
-            
-            <div style="width: 48px; height: 48px; border-radius: 16px; background: rgba(255,170,0,0.12); border: 1px solid rgba(255,170,0,0.25); display: flex; align-items: center; justify-content: center; margin: 0 auto 14px;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffaa00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                </svg>
-            </div>
-            
-            <h2 style="font-family: 'Montserrat', sans-serif; font-size: 1.15rem; font-weight: 800; color: #fff; margin: 0 0 4px 0; letter-spacing: 0.3px;">Sync Attendance &amp; Marks</h2>
-            <p style="font-size: 0.78rem; color: var(--text-sub); margin: 0 0 12px 0;">
-                Enter your SRM Student Portal credentials to sync live attendance &amp; marks
-            </p>
-            <div style="font-size: 0.74rem; color: #ffaa00; margin: 0 0 16px 0; line-height: 1.45; background: rgba(255,170,0,0.08); padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255,170,0,0.22); text-align: left;">
-                <strong>Notice:</strong> Enter your <strong>SRM Student Portal</strong> password (from sp.srmist.edu.in), not your Academia password. If you don't have a Portal password or forgot it, reset it below.
-            </div>
-            
-            <div style="display: flex; flex-direction: column; gap: 12px; text-align: left;">
-                <div class="login-input-wrapper" style="margin: 0; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px;">
-                    <span class="login-input-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-                    <input type="text" id="portal-modal-netid" placeholder="NetID (e.g. bl9209)" class="login-input" style="font-size: 0.92rem;" onkeydown="if(event.key==='Enter') submitPortalSync();">
-                </div>
-                
-                <div class="login-input-wrapper" style="margin: 0; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; position: relative;">
-                    <span class="login-input-icon"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-                    <input type="password" id="portal-modal-pwd" placeholder="SRM Student Portal Password" class="login-input" style="font-size: 0.92rem;" onkeydown="if(event.key==='Enter') submitPortalSync();">
-                    <span class="login-pwd-toggle" onclick="togglePortalModalPwd()" style="cursor: pointer;">
-                        <svg id="portal-modal-eye-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                    </span>
-                </div>
-                
-                <div style="text-align: right;">
-                    <a href="https://ssp.srmist.edu.in/resetpassword/" target="_blank" rel="noopener noreferrer" style="color: #ffaa00; font-size: 0.72rem; text-decoration: underline; font-weight: 600;">
-                        Reset Portal Password on SSP &rarr;
-                    </a>
-                </div>
-                
-                <div id="portal-modal-status" style="display: none; padding: 9px 12px; border-radius: 12px; font-size: 0.8rem; line-height: 1.4; text-align: center;"></div>
-                
-                <button id="portal-modal-submit-btn" onclick="submitPortalSync()" class="login-auth-btn" style="margin-top: 4px; width: 100%; padding: 13px; font-size: 0.88rem; font-weight: 800; letter-spacing: 0.5px; background: linear-gradient(135deg, #ffaa00, #ff8c00); color: #000; border: none; border-radius: 14px; box-shadow: 0 4px 16px rgba(255,170,0,0.3); cursor: pointer;">
-                    SYNC ATTENDANCE &amp; MARKS
+    <div id="portal-sync-modal" class="modal" style="display: none; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 10001; align-items: center; justify-content: center; backdrop-filter: blur(26px); background: rgba(0, 0, 0, 0.92); overflow-y: auto;">
+        <div class="login-grid-bg"></div>
+        <div class="orb-1"></div>
+        <div class="orb-2"></div>
+        <div class="orb-3"></div>
+
+        <div class="penguin-stage-wrap">
+            <div class="penguin-actor" id="portal-penguin" data-state="idle" aria-hidden="true"></div>
+            <div class="login-card-enhanced" id="portal-card-box">
+                <button type="button" onclick="closePortalSyncModal()" aria-label="Close Portal Login" style="position: absolute; top: 18px; right: 50%; transform: translateX(clamp(82px, 22vw, 118px)); background: rgba(255,255,255,0.08); border: 1px solid rgba(216,180,254,0.22); color: rgba(233,213,255,0.8); border-radius: 50%; width: 30px; height: 30px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; z-index: 5;" onmouseover="this.style.background='rgba(168,85,247,0.32)';this.style.color='#fff'" onmouseout="this.style.background='rgba(255,255,255,0.08)';this.style.color='rgba(233,213,255,0.8)'">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
-                
-                <button type="button" onclick="closePortalSyncModal()" style="background: transparent; border: none; color: var(--text-sub); font-size: 0.8rem; cursor: pointer; text-align: center; padding: 2px;">
-                    Skip for now
-                </button>
+
+                <h2 class="login-headline">Student Portal</h2>
+                <p class="login-subtext">Use SRM Student Portal password</p>
+
+                <div class="portal-orb-form">
+                    <div class="login-input-wrapper">
+                        <span class="login-input-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                        <input type="text" id="portal-modal-netid" placeholder="NetID (e.g. bl9209)" class="login-input" autocomplete="username" onkeydown="if(event.key==='Enter') submitPortalSync();">
+                    </div>
+
+                    <div class="login-input-wrapper">
+                        <span class="login-input-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+                        <input type="password" id="portal-modal-pwd" placeholder="Portal Password" class="login-input" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitPortalSync();">
+                        <button type="button" id="portal-pwd-toggle" class="login-pwd-toggle" onclick="togglePortalModalPwd()" aria-label="Show password">
+                            <svg id="portal-modal-eye-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+
+                    <div class="login-meta-row">
+                        <label class="login-remember-label" for="portal-remember-toggle">
+                            <input type="checkbox" id="portal-remember-toggle" class="login-remember-input" checked>
+                            <span class="login-switch-track"><span class="login-switch-thumb"></span></span>
+                            <span>Remember me</span>
+                        </label>
+                        <a href="https://ssp.srmist.edu.in/resetpassword/" target="_blank" rel="noopener noreferrer" class="login-forgot-link">Forgot password?</a>
+                    </div>
+
+                    <div id="portal-modal-status" style="display: none; width: 100%; padding: 8px 12px; border-radius: 14px; font-size: 0.74rem; line-height: 1.35; text-align: center; box-sizing: border-box;"></div>
+
+                    <button id="portal-modal-submit-btn" onclick="submitPortalSync()" class="login-auth-btn">SIGN IN &amp; SYNC</button>
+
+                    <button type="button" onclick="closePortalSyncModal()" style="background: transparent; border: none; color: rgba(216,180,254,0.55); font-size: 0.72rem; cursor: pointer; text-align: center; padding: 2px 8px;">
+                        Skip for now
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -11817,9 +12114,10 @@
         loadSavedData();
 
         if ('serviceWorker' in navigator) {
+            const hadSwController = !!navigator.serviceWorker.controller;
             let refreshing = false;
             navigator.serviceWorker.addEventListener('controllerchange', () => {
-                if (!refreshing) {
+                if (hadSwController && !refreshing) {
                     refreshing = true;
                     window.location.reload();
                 }
@@ -12070,7 +12368,9 @@
             
             if (e.state && e.state.viewId === 'login-view' && !e.state.loader) {
                 document.getElementById('login-loader-container').style.display = 'none';
-                document.getElementById('login-form-container').style.display = 'block';
+                document.getElementById('login-form-container').style.display = 'flex';
+                const cardBox = document.getElementById('login-card-box');
+                if (cardBox) cardBox.classList.remove('is-loading-state');
                 let backBtn = document.getElementById('login-back-btn');
                 if (backBtn) backBtn.style.display = 'none';
                 window.abortLoginSync = true;
@@ -12555,34 +12855,49 @@
             const submitBtn = document.getElementById('portal-modal-submit-btn');
             if (submitBtn) {
                 submitBtn.disabled = false;
-                submitBtn.innerText = 'SYNC ATTENDANCE & MARKS';
+                submitBtn.innerText = 'SIGN IN & SYNC';
             }
-            
+
+            if (pwdInput) pwdInput.type = 'password';
+            const portalToggleBtn = document.getElementById('portal-pwd-toggle');
+            if (portalToggleBtn && typeof setPwdEyeIcon === 'function') {
+                setPwdEyeIcon(portalToggleBtn, false);
+            }
+            if (window.portalPenguinCtrl) window.portalPenguinCtrl.setState('idle');
+
             modal.style.display = 'flex';
             if (pwdInput) {
-                setTimeout(() => pwdInput.focus(), 150);
+                setTimeout(() => pwdInput.focus(), 160);
             }
         }
 
         function closePortalSyncModal() {
             const modal = document.getElementById('portal-sync-modal');
             if (modal) modal.style.display = 'none';
+            if (window.portalPenguinCtrl) window.portalPenguinCtrl.setState('idle');
+        }
+
+        function setPwdEyeIcon(btnEl, isVisible) {
+            if (!btnEl) return;
+            const targetSvg = btnEl.querySelector('svg') || btnEl;
+            const pathMarkup = isVisible
+                ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>'
+                : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+            if (targetSvg.tagName && targetSvg.tagName.toLowerCase() === 'svg') {
+                targetSvg.innerHTML = pathMarkup;
+            }
+            btnEl.setAttribute('aria-label', isVisible ? 'Hide password' : 'Show password');
         }
 
         function togglePortalModalPwd() {
             const pwdInput = document.getElementById('portal-modal-pwd');
-            const eyeIcon = document.getElementById('portal-modal-eye-icon');
+            const toggleBtn = document.getElementById('portal-pwd-toggle');
             if (!pwdInput) return;
-            if (pwdInput.type === 'password') {
-                pwdInput.type = 'text';
-                if (eyeIcon) {
-                    eyeIcon.innerHTML = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>`;
-                }
-            } else {
-                pwdInput.type = 'password';
-                if (eyeIcon) {
-                    eyeIcon.innerHTML = `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>`;
-                }
+            const show = pwdInput.type === 'password';
+            pwdInput.type = show ? 'text' : 'password';
+            setPwdEyeIcon(toggleBtn, show);
+            if (window.portalPenguinCtrl) {
+                window.portalPenguinCtrl.syncState(true);
             }
         }
 
@@ -12898,6 +13213,8 @@
                 return;
             }
 
+            const cardBox = document.getElementById('login-card-box');
+            if (cardBox) cardBox.classList.add('is-loading-state');
             document.getElementById('login-form-container').style.display = 'none';
             document.getElementById('login-loader-container').style.display = 'flex';
             
@@ -13031,7 +13348,10 @@
                     updateHomeState();
                 localStorage.setItem("isLoggedIn", "true");
                 
-                // Store credentials for auto background sync
+                // Store credentials for auto background sync based on Remember Me toggle
+                const rememberAcad = document.getElementById('login-remember-toggle');
+                const shouldRemember = !rememberAcad || rememberAcad.checked;
+                localStorage.setItem("srmRememberMe", shouldRemember ? "1" : "0");
                 localStorage.setItem("syncRegNo", regNo);
                 localStorage.setItem("syncPwd", pwd);
                 localStorage.setItem("syncBatch", currentBatch);
@@ -13154,7 +13474,9 @@
 
             } catch (e) {
                 console.error("Login sync exception:", e);
-                document.getElementById('login-form-container').style.display = 'block';
+                const cardBox = document.getElementById('login-card-box');
+                if (cardBox) cardBox.classList.remove('is-loading-state');
+                document.getElementById('login-form-container').style.display = 'flex';
                 document.getElementById('login-loader-container').style.display = 'none';
                 clearInterval(timerInterval);
                 const errMsg = (e && e.message) ? e.message : "Could not connect to backend server. Please try again.";
@@ -15060,9 +15382,6 @@
 
                 // Non-intrusive bottom install reminder check
                 checkAndShowInstallCard();
-
-                // Show GTA VI Theme release banner on initial phone open
-                setTimeout(function(){ if (typeof checkAndShowAdPopup === 'function') checkAndShowAdPopup(); }, 800);
 
             } catch (err) {
                 console.error("Critical error in initApp:", err);
@@ -18953,122 +19272,246 @@ function checkAndShowHolidayBanner(viewId) {
             });
         }
         
-        // ====== ONBOARDING WALKTHROUGH JS ======
-        let onboardingCurrentSlide = 0;
-        const onboardingTotalSlides = 6;
+        // ====== LANDING TEXTROLL SEQUENCE & INTERACTIVE PURPLE PENGUIN ENGINE ======
+        let _landingTimers = [];
 
-        function showOnboardingIfNeeded() {
+        function buildTextRollSpans(el, text) {
+            if (!el) return;
+            const chars = (text || '').split('');
+            el.innerHTML = chars.map((ch, i) => {
+                const safe = ch === ' ' ? '&nbsp;' : escapeHtml(ch);
+                const dOut = i * 38;
+                const dIn = i * 38 + 90;
+                return `<span class="mp-tr-char" aria-hidden="true"><span class="mp-tr-front" style="--d-out:${dOut}ms">${safe}</span><span class="mp-tr-back" style="--d-in:${dIn}ms">${safe}</span><span class="mp-tr-ghost">${safe}</span></span>`;
+            }).join('') + `<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;">${escapeHtml(text)}</span>`;
+        }
+
+        function finishLandingSequence() {
+            _landingTimers.forEach(t => clearTimeout(t));
+            _landingTimers = [];
+            const overlay = document.getElementById('landing-sequence');
+            if (!overlay || overlay.style.display === 'none') return;
+            overlay.classList.add('closing');
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                overlay.classList.remove('closing', 'stage-logo', 'stage-roll');
+                const lockup = document.getElementById('landing-lockup');
+                if (lockup) lockup.classList.remove('expanded');
+            }, 620);
+        }
+
+        function showLandingIntroIfNeeded() {
             const hasProfile = localStorage.getItem('squadProfile');
-            if (!hasProfile) {
-                const overlay = document.getElementById('onboarding-overlay');
-                if (overlay) {
-                    overlay.style.display = 'flex';
-                    // Reset to first slide
-                    onboardingCurrentSlide = 0;
-                    document.querySelectorAll('.onboarding-slide').forEach((s, i) => {
-                        s.classList.remove('active', 'exiting-left', 'entering-right');
-                        if (i === 0) s.classList.add('active');
-                    });
-                    document.querySelectorAll('.onboarding-dot').forEach((d, i) => {
-                        d.classList.toggle('active', i === 0);
-                    });
-                    const nextBtn = document.getElementById('onboarding-next-btn');
-                    if (nextBtn) nextBtn.innerText = 'Next';
+            if (hasProfile) return;
+            const overlay = document.getElementById('landing-sequence');
+            const lockup = document.getElementById('landing-lockup');
+            const rollEl = document.getElementById('landing-text-roll');
+            if (!overlay || !lockup || !rollEl) return;
+
+            _landingTimers.forEach(t => clearTimeout(t));
+            _landingTimers = [];
+            overlay.classList.remove('closing', 'stage-logo', 'stage-roll');
+            lockup.classList.remove('expanded');
+            buildTextRollSpans(rollEl, 'SRM STUDENT HUB');
+            overlay.style.display = 'flex';
+
+            _landingTimers.push(setTimeout(() => {
+                overlay.classList.add('stage-logo');
+            }, 30));
+
+            _landingTimers.push(setTimeout(() => {
+                lockup.classList.add('expanded');
+                overlay.classList.add('stage-roll');
+            }, 640));
+
+            _landingTimers.push(setTimeout(() => {
+                finishLandingSequence();
+            }, 3200));
+        }
+
+        function buildPenguinSvg(uid) {
+            const p = uid || 'p1';
+            return `
+            <svg viewBox="0 0 160 124" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="pengBodyGrad-${p}" x1="25%" y1="5%" x2="75%" y2="95%">
+                        <stop offset="0%" stop-color="#a855f7"/>
+                        <stop offset="55%" stop-color="#7e22ce"/>
+                        <stop offset="100%" stop-color="#4c1d95"/>
+                    </linearGradient>
+                    <linearGradient id="pengBellyGrad-${p}" x1="50%" y1="0%" x2="50%" y2="100%">
+                        <stop offset="0%" stop-color="#faf5ff"/>
+                        <stop offset="100%" stop-color="#ddd6fe"/>
+                    </linearGradient>
+                    <linearGradient id="pengBeakGrad-${p}" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#fdba74"/>
+                        <stop offset="100%" stop-color="#ea580c"/>
+                    </linearGradient>
+                    <linearGradient id="pengWingGrad-${p}" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#9333ea"/>
+                        <stop offset="100%" stop-color="#581c87"/>
+                    </linearGradient>
+                </defs>
+                <!-- Soft Ground Shadow on Card Top -->
+                <ellipse cx="80" cy="112" rx="44" ry="8" fill="rgba(88, 28, 135, 0.45)"/>
+
+                <!-- Head & Torso -->
+                <g class="peng-head-group">
+                    <!-- Crown Tuft -->
+                    <path class="peng-tuft" d="M77 20 C73 8, 82 5, 84 16 C87 8, 93 11, 86 21 Z" fill="#c084fc"/>
+                    <!-- Main Purple Plumage -->
+                    <path d="M34 94 C30 58, 42 18, 80 18 C118 18, 130 58, 126 94 C124 108, 108 114, 80 114 C52 114, 36 108, 34 94 Z" fill="url(#pengBodyGrad-${p})" stroke="rgba(233,213,255,0.28)" stroke-width="1.5"/>
+                    <!-- Lavender Face & Belly Mask -->
+                    <path d="M44 88 C42 62, 50 38, 66 38 C73 38, 77 43, 80 47 C83 43, 87 38, 94 38 C110 38, 118 62, 116 88 C113 102, 99 109, 80 109 C61 109, 47 102, 44 88 Z" fill="url(#pengBellyGrad-${p})"/>
+
+                    <!-- Rosy Cheeks -->
+                    <ellipse class="peng-cheek" cx="53" cy="69" rx="6.5" ry="3.8" fill="#f472b6"/>
+                    <ellipse class="peng-cheek" cx="107" cy="69" rx="6.5" ry="3.8" fill="#f472b6"/>
+
+                    <!-- Eyes -->
+                    <g class="peng-eye-blink">
+                        <ellipse cx="64" cy="56" rx="10" ry="10.5" fill="#ffffff" stroke="#e9d5ff" stroke-width="1"/>
+                        <ellipse cx="96" cy="56" rx="10" ry="10.5" fill="#ffffff" stroke="#e9d5ff" stroke-width="1"/>
+                        <g class="peng-pupils">
+                            <circle cx="64" cy="56" r="4.3" fill="#2e1065"/>
+                            <circle cx="96" cy="56" r="4.3" fill="#2e1065"/>
+                            <circle cx="64" cy="56" r="2.7" fill="#0f0720"/>
+                            <circle cx="96" cy="56" r="2.7" fill="#0f0720"/>
+                            <circle cx="62.4" cy="54.2" r="1.65" fill="#ffffff"/>
+                            <circle cx="94.4" cy="54.2" r="1.65" fill="#ffffff"/>
+                        </g>
+                        <!-- Subtle lower-lid curve for sly peek expression -->
+                        <path class="peng-eye-lid-peek" d="M54 59 Q64 55 74 59" fill="none" stroke="#6b21a8" stroke-width="1.6" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Expressive Eyebrows (appear on peek) -->
+                    <path class="peng-brow-l" d="M54 42 Q64 37 73 43" fill="none" stroke="#4c1d95" stroke-width="2.6" stroke-linecap="round"/>
+                    <path class="peng-brow-r" d="M87 43 Q96 37 106 42" fill="none" stroke="#4c1d95" stroke-width="2.6" stroke-linecap="round"/>
+
+                    <!-- Cute Orange Beak -->
+                    <path d="M72 64 C72 60, 88 60, 88 64 C88 69, 82 75, 80 75 C78 75, 72 69, 72 64 Z" fill="url(#pengBeakGrad-${p})" stroke="#c2410c" stroke-width="0.9"/>
+                    <path d="M76 64 Q80 62 84 64" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M76 78 Q80 82 84 78" fill="none" stroke="#9a3412" stroke-width="1.6" stroke-linecap="round"/>
+                </g>
+
+                <!-- Left & Right Interactive Flipper Hands (animate over eyes on password) -->
+                <g class="peng-hand-l">
+                    <path d="M40 94 C28 96, 22 108, 34 114 C44 118, 56 112, 54 102 C52 95, 46 93, 40 94 Z" fill="url(#pengWingGrad-${p})" stroke="rgba(233,213,255,0.38)" stroke-width="1.4"/>
+                    <ellipse cx="40" cy="105" rx="6.5" ry="4.5" fill="#d8b4fe" opacity="0.55"/>
+                </g>
+                <g class="peng-hand-r">
+                    <path d="M120 94 C132 96, 138 108, 126 114 C116 118, 104 112, 106 102 C108 95, 114 93, 120 94 Z" fill="url(#pengWingGrad-${p})" stroke="rgba(233,213,255,0.38)" stroke-width="1.4"/>
+                    <ellipse cx="120" cy="105" rx="6.5" ry="4.5" fill="#d8b4fe" opacity="0.55"/>
+                </g>
+            </svg>
+        `;
+        }
+
+        function mountInteractivePenguin({ actorEl, netIdInput, pwdInput, toggleBtn }) {
+            if (!actorEl || !netIdInput || !pwdInput) return null;
+            actorEl.innerHTML = buildPenguinSvg(actorEl.id || Math.random().toString(36).slice(2, 7));
+
+            const pupilsEl = actorEl.querySelector('.peng-pupils');
+            const headEl = actorEl.querySelector('.peng-head-group');
+            const measureCanvas = document.createElement('canvas');
+            const measureCtx = measureCanvas.getContext('2d');
+
+            function setState(state) {
+                actorEl.dataset.state = state;
+                if (state !== 'track') {
+                    if (pupilsEl) pupilsEl.style.transform = '';
+                    if (headEl) headEl.style.transform = '';
                 }
             }
+
+            function updateNetIdEyeTracking() {
+                setState('track');
+                const val = netIdInput.value || '';
+                const caretPos = typeof netIdInput.selectionStart === 'number' ? netIdInput.selectionStart : val.length;
+                const sliced = val.slice(0, caretPos);
+                let ratio = 0.2;
+                if (measureCtx) {
+                    const cs = getComputedStyle(netIdInput);
+                    measureCtx.font = `${cs.fontWeight || '400'} ${cs.fontSize || '14px'} ${cs.fontFamily || 'sans-serif'}`;
+                    const pxWidth = measureCtx.measureText(sliced).width;
+                    const usableW = Math.max(120, netIdInput.clientWidth - 88);
+                    ratio = Math.max(0, Math.min(1, pxWidth / usableW));
+                } else {
+                    ratio = Math.max(0, Math.min(1, sliced.length / 18));
+                }
+                const tx = (-5.0 + ratio * 10.0).toFixed(2);
+                const ty = (3.8 - Math.abs(ratio - 0.5) * 0.5).toFixed(2);
+                const rot = ((ratio - 0.5) * 13).toFixed(2);
+                if (pupilsEl) pupilsEl.style.transform = `translate(${tx}px, ${ty}px)`;
+                if (headEl) headEl.style.transform = `rotate(${rot}deg) translateY(1px)`;
+            }
+
+            function syncState(fromPwdAction = false) {
+                const active = document.activeElement;
+                const pwdVisible = pwdInput.type === 'text';
+                if (pwdVisible) {
+                    setState('peek');
+                    return;
+                }
+                if (active === pwdInput || (fromPwdAction && !pwdVisible)) {
+                    setState('hide');
+                    return;
+                }
+                if (active === netIdInput) {
+                    updateNetIdEyeTracking();
+                    return;
+                }
+                setState('idle');
+            }
+
+            netIdInput.addEventListener('focus', updateNetIdEyeTracking);
+            netIdInput.addEventListener('input', updateNetIdEyeTracking);
+            netIdInput.addEventListener('keyup', updateNetIdEyeTracking);
+            netIdInput.addEventListener('click', updateNetIdEyeTracking);
+            netIdInput.addEventListener('blur', () => setTimeout(() => syncState(false), 90));
+
+            pwdInput.addEventListener('focus', () => setState(pwdInput.type === 'text' ? 'peek' : 'hide'));
+            pwdInput.addEventListener('input', () => setState(pwdInput.type === 'text' ? 'peek' : 'hide'));
+            pwdInput.addEventListener('blur', () => setTimeout(() => syncState(false), 90));
+
+            if (toggleBtn && toggleBtn.id === 'login-pwd-toggle') {
+                toggleBtn.addEventListener('click', () => {
+                    const show = pwdInput.type === 'password';
+                    pwdInput.type = show ? 'text' : 'password';
+                    if (typeof setPwdEyeIcon === 'function') setPwdEyeIcon(toggleBtn, show);
+                    syncState(true);
+                });
+            }
+
+            return { setState, syncState, updateNetIdEyeTracking };
         }
 
-        function goToOnboardingSlide(idx) {
-            if (idx < 0 || idx >= onboardingTotalSlides || idx === onboardingCurrentSlide) return;
-            const slides = document.querySelectorAll('.onboarding-slide');
-            const dots = document.querySelectorAll('.onboarding-dot');
-
-            // Exit current slide
-            slides[onboardingCurrentSlide].classList.remove('active');
-            slides[onboardingCurrentSlide].classList.add(idx > onboardingCurrentSlide ? 'exiting-left' : 'entering-right');
-
-            // Enter new slide
-            slides[idx].classList.remove('exiting-left', 'entering-right');
-            // Force reflow for proper animation
-            void slides[idx].offsetWidth;
-            slides[idx].classList.add('active');
-
-            // Clean up old slide after transition
-            const oldSlide = onboardingCurrentSlide;
-            setTimeout(() => {
-                slides[oldSlide].classList.remove('exiting-left', 'entering-right');
-            }, 500);
-
-            // Update dots
-            dots.forEach((d, i) => {
-                d.classList.toggle('active', i === idx);
+        document.addEventListener('DOMContentLoaded', () => {
+            window.loginPenguinCtrl = mountInteractivePenguin({
+                actorEl: document.getElementById('login-penguin'),
+                netIdInput: document.getElementById('srm-reg'),
+                pwdInput: document.getElementById('srm-pwd'),
+                toggleBtn: document.getElementById('login-pwd-toggle')
+            });
+            window.portalPenguinCtrl = mountInteractivePenguin({
+                actorEl: document.getElementById('portal-penguin'),
+                netIdInput: document.getElementById('portal-modal-netid'),
+                pwdInput: document.getElementById('portal-modal-pwd'),
+                toggleBtn: document.getElementById('portal-pwd-toggle')
             });
 
-            onboardingCurrentSlide = idx;
+            // Pre-fill remembered NetID if enabled
+            try {
+                const rem = localStorage.getItem('srmRememberMe');
+                const savedNet = localStorage.getItem('syncRegNo');
+                const regInput = document.getElementById('srm-reg');
+                const remChk = document.getElementById('login-remember-toggle');
+                if (rem === '0' && remChk) remChk.checked = false;
+                if (rem !== '0' && savedNet && regInput && !regInput.value) regInput.value = savedNet;
+            } catch (e) {}
 
-            // Update button text
-            const nextBtn = document.getElementById('onboarding-next-btn');
-            if (idx === onboardingTotalSlides - 1) {
-                nextBtn.innerText = 'Get Started';
-            } else {
-                nextBtn.innerText = 'Next';
-            }
-        }
-
-        function nextOnboardingSlide() {
-            if (onboardingCurrentSlide >= onboardingTotalSlides - 1) {
-                finishOnboarding();
-            } else {
-                goToOnboardingSlide(onboardingCurrentSlide + 1);
-            }
-        }
-
-        function finishOnboarding() {
-
-            const overlay = document.getElementById('onboarding-overlay');
-            if (overlay) {
-                overlay.classList.add('closing');
-                setTimeout(() => {
-                    overlay.style.display = 'none';
-                    overlay.classList.remove('closing');
-                }, 600);
-            }
-        }
-
-        // Swipe support for onboarding
-        (function() {
-            let touchStartX = 0;
-            let touchEndX = 0;
-            document.addEventListener('DOMContentLoaded', () => {
-                const slidesContainer = document.getElementById('onboarding-slides');
-                if (!slidesContainer) return;
-
-                slidesContainer.addEventListener('touchstart', e => {
-                    touchStartX = e.changedTouches[0].screenX;
-                }, {passive: true});
-
-                slidesContainer.addEventListener('touchend', e => {
-                    touchEndX = e.changedTouches[0].screenX;
-                    const diff = touchStartX - touchEndX;
-                    if (Math.abs(diff) > 50) {
-                        if (diff > 0) {
-                            // Swiped left = next
-                            if (onboardingCurrentSlide < onboardingTotalSlides - 1) {
-                                goToOnboardingSlide(onboardingCurrentSlide + 1);
-                            }
-                        } else {
-                            // Swiped right = previous
-                            if (onboardingCurrentSlide > 0) {
-                                goToOnboardingSlide(onboardingCurrentSlide - 1);
-                            }
-                        }
-                    }
-                }, {passive: true});
-
-                // Show onboarding
-                showOnboardingIfNeeded();
-            });
-        })();
+            showLandingIntroIfNeeded();
+        });
 
         // ====== SKELETON LOADING HELPERS ======
         function generateSkeletonCards(count) {
@@ -24060,6 +24503,9 @@ function predictDateRangeUI() {
         }
         
         function checkAndShowAdPopup() {
+            const seq = document.getElementById('landing-sequence');
+            const lv = document.getElementById('login-view');
+            if (!localStorage.getItem('squadProfile') || (seq && seq.style.display !== 'none') || (lv && lv.style.display !== 'none')) return;
             if (!sessionStorage.getItem('gta6ThemeBannerShown_v116')) {
                 const popup = document.getElementById('ad-popup');
                 if (popup) {
