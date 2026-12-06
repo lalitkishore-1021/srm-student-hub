@@ -349,7 +349,9 @@
             padding-bottom: 0;
             box-shadow: 0 10px 30px var(--shadow);
             box-sizing: border-box;
-            overflow: hidden;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
         }
         .nav-indicator {
             display: none !important;
@@ -381,7 +383,11 @@
 
         .nav-item.active {
             color: var(--primary);
-            transform: translateY(-3px);
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.28);
+            border-radius: 14px;
+            padding: 5px 8px;
+            transform: translateY(-2px);
         }
 
         .nav-item.active svg {
@@ -392,19 +398,27 @@
         @media (min-width: 768px) {
             .app-nav {
                 top: 50%;
-                left: 20px;
+                left: 18px;
                 transform: translateY(-50%);
-                width: 90px;
+                width: 82px;
                 height: auto;
-                max-height: 90vh;
-                padding: 20px 0;
-                border-radius: 45px;
+                max-height: calc(100vh - 32px);
+                padding: 14px 6px;
+                border-radius: 36px;
                 flex-direction: column;
                 justify-content: center;
                 border-top: 1px solid var(--glass-border);
                 border: 1px solid var(--glass-border);
                 box-shadow: 0 15px 35px var(--shadow);
-                gap: 20px;
+                gap: 8px;
+                overflow-y: auto;
+                overflow-x: hidden;
+                scrollbar-width: none;
+            }
+            .app-nav .nav-item {
+                padding: 7px 4px;
+                width: 100%;
+                font-size: 0.7rem;
             }
 
             #main-content {
@@ -734,15 +748,18 @@
         /* ------------------------------------------- */
 /* Dynamic Theme Cutout Image & One-Time Entry Animations */
         .id-theme-art {
-            position: absolute;
-            right: 15px;
+            position: absolute !important;
+            right: 16px;
             top: 50%;
             transform: translateY(-50%);
-            z-index: 2;
+            width: 96px;
+            height: 112px;
+            z-index: 1;
             pointer-events: none;
             display: flex;
             align-items: center;
             justify-content: center;
+            opacity: 0.92;
         }
 
         .id-theme-img-f1 {
@@ -803,8 +820,8 @@
 
 
 
-        .id-card > * {
-            z-index: 1;
+        .id-card > *:not(.id-theme-art) {
+            z-index: 2;
             position: relative;
         }
 
@@ -846,6 +863,8 @@
             font-weight: 600;
             font-size: 0.95rem;
             margin-top: 10px;
+            padding-right: 98px;
+            box-sizing: border-box;
         }
 
         .id-details span {
@@ -854,53 +873,262 @@
             gap: 8px;
         }
 
+        /* Default Brand Header & Live Ratio-D Telemetry Strip */
+        body:not(.theme-gta6):not(.theme-nothing):not(.theme-motorsport) #main-hub-brand-header {
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            padding: 7px 15px 7px 9px;
+            border-radius: 17px;
+            width: fit-content;
+            max-width: calc(100% - 76px);
+            margin-bottom: 12px !important;
+        }
+
+        body.light-mode:not(.theme-gta6):not(.theme-nothing):not(.theme-motorsport) #main-hub-brand-header {
+            background: rgba(255, 255, 255, 0.85);
+            border-color: rgba(15, 23, 42, 0.1);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        #default-ratio-hud {
+            display: none;
+        }
+
+        body:not(.theme-gta6):not(.theme-nothing):not(.theme-motorsport) #default-ratio-hud {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            border-radius: 16px;
+            padding: 9px 14px;
+            margin: 0 auto 20px auto;
+        }
+
+        body.in-music-lounge #default-ratio-hud,
+        body.in-movies-hub #default-ratio-hud {
+            display: none !important;
+        }
+
+        .ratio-hud-group {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .ratio-hud-pill {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            font-variant-numeric: tabular-nums;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ratio-hud-pill.status-ok {
+            color: #00ff88;
+            background: rgba(0, 255, 136, 0.09);
+            border-color: rgba(0, 255, 136, 0.3);
+        }
+
+        .ratio-hud-pill.status-ok::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #00ff88;
+            box-shadow: 0 0 8px #00ff88;
+        }
+
+        .ratio-hud-pill.status-warn {
+            color: #ff4772;
+            background: rgba(255, 51, 102, 0.14);
+            border-color: rgba(255, 51, 102, 0.42);
+        }
+
+        .ratio-hud-pill.status-warn::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ff3366;
+            box-shadow: 0 0 8px #ff3366;
+        }
+
+        .ratio-hud-pill.themes-btn {
+            cursor: pointer;
+            color: #fbbf24;
+            background: rgba(245, 158, 11, 0.11);
+            border-color: rgba(245, 158, 11, 0.34);
+            transition: transform 0.2s, background 0.2s, border-color 0.2s;
+        }
+
+        .ratio-hud-pill.themes-btn:hover {
+            transform: translateY(-1px);
+            background: rgba(245, 158, 11, 0.2);
+            border-color: rgba(245, 158, 11, 0.55);
+        }
+
+        body.light-mode:not(.theme-gta6):not(.theme-nothing):not(.theme-motorsport) #default-ratio-hud {
+            background: rgba(255, 255, 255, 0.85);
+            border-color: rgba(15, 23, 42, 0.08);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        }
+
+        body.light-mode:not(.theme-gta6):not(.theme-nothing):not(.theme-motorsport) .ratio-hud-pill {
+            background: rgba(15, 23, 42, 0.05);
+            border-color: rgba(15, 23, 42, 0.1);
+            color: #0f172a;
+        }
+
+        /* Ratio-D+ Glass Stats Telemetry Strip */
         .stats-bar {
             display: flex;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 22px;
+            padding: 18px 4px 20px 4px;
+            margin-bottom: 28px;
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.light-mode .stats-bar {
             background: var(--card-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 15px 0;
-            margin-bottom: 30px;
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            border-color: var(--glass-border);
             box-shadow: 0 8px 32px var(--shadow);
         }
 
         .stat-box {
             flex: 1;
             text-align: center;
-            border-right: 1px solid var(--glass-border);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            padding-bottom: 10px;
         }
 
         .stat-box:last-child {
             border: none;
         }
 
+        .stat-box::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 28%;
+            right: 28%;
+            height: 3.5px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, rgba(0, 255, 136, 0.35), #00ff88, rgba(0, 255, 136, 0.35));
+            opacity: 0.78;
+        }
+        .stat-box:nth-child(2)::after {
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.35), #38bdf8, rgba(56, 189, 248, 0.35));
+        }
+        .stat-box:nth-child(3)::after {
+            background: linear-gradient(90deg, rgba(251, 191, 36, 0.35), #fbbf24, rgba(251, 191, 36, 0.35));
+        }
+
         .stat-val {
             font-family: 'Montserrat', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
+            font-size: 1.82rem;
+            font-weight: 900;
+            letter-spacing: -0.6px;
             color: var(--text-main);
+            line-height: 1.1;
         }
 
         .stat-val.green {
-            color: var(--success);
+            color: #00ff88;
+            text-shadow: 0 0 18px rgba(0, 255, 136, 0.38);
         }
 
         .stat-val.blue {
-            color: #4fc3f7;
+            color: #38bdf8;
+            text-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
         }
 
         .stat-val.orange {
-            color: var(--primary);
+            color: #fbbf24;
+            text-shadow: 0 0 18px rgba(251, 191, 36, 0.35);
         }
 
         .stat-label {
-            font-size: 0.75rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 1.5px;
             color: var(--text-sub);
             text-transform: uppercase;
-            margin-top: 4px;
-            font-weight: 600;
+            margin-top: 5px;
+            font-weight: 800;
+        }
+
+        .ratio-section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 12px 0 16px 0;
+        }
+
+        .ratio-section-header .section-title {
+            margin: 0;
+            padding-left: 2px;
+        }
+
+        body:not(.theme-gta6):not(.theme-nothing):not(.theme-motorsport) .ratio-section-header .section-title {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 2.8px;
+            text-transform: uppercase;
+            color: var(--text-sub);
+        }
+
+        .ratio-section-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.14), transparent);
+        }
+
+        .ratio-section-pill {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.28);
+            color: #fbbf24;
+        }
+
+        body.theme-gta6 .ratio-section-pill,
+        body.theme-nothing .ratio-section-pill,
+        body.theme-motorsport .ratio-section-pill,
+        body.theme-gta6 .ratio-section-line,
+        body.theme-nothing .ratio-section-line,
+        body.theme-motorsport .ratio-section-line {
+            display: none;
         }
 
         .section-title {
@@ -915,71 +1143,170 @@
         .quick-actions-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
+            gap: 14px;
             margin-bottom: 30px;
             text-align: left;
         }
 
         .action-card {
-            background: var(--card-bg);
-            border: 1px solid var(--glass-border);
-            padding: 20px;
-            border-radius: 20px;
+            --qa-rgb: 245, 158, 11;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 18px 18px 19px 18px;
+            border-radius: 22px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.28s, box-shadow 0.28s, background 0.28s;
             text-decoration: none;
             color: inherit;
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 4px 16px var(--shadow);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+
+        body:not(.theme-gta6):not(.theme-nothing):not(.theme-motorsport) .action-card::before {
+            content: '';
+            position: absolute;
+            top: -36px;
+            left: -24px;
+            width: 118px;
+            height: 118px;
+            background: radial-gradient(circle, rgba(var(--qa-rgb), 0.16), transparent 72%);
+            pointer-events: none;
+            transition: opacity 0.28s;
+        }
+
+        .action-card[data-qa="gold"] { --qa-rgb: 245, 158, 11; --qa-fg: #fbbf24; }
+        .action-card[data-qa="cyan"] { --qa-rgb: 0, 229, 255; --qa-fg: #22d3ee; }
+        .action-card[data-qa="amber"] { --qa-rgb: 251, 146, 60; --qa-fg: #fb923c; }
+        .action-card[data-qa="purple"] { --qa-rgb: 168, 85, 247; --qa-fg: #c084fc; }
+        .action-card[data-qa="blue"] { --qa-rgb: 56, 189, 248; --qa-fg: #38bdf8; }
+        .action-card[data-qa="emerald"] { --qa-rgb: 16, 185, 129; --qa-fg: #34d399; }
+        .action-card[data-qa="rose"] { --qa-rgb: 244, 63, 94; --qa-fg: #fb7185; }
+        .action-card[data-qa="sky"] { --qa-rgb: 96, 165, 250; --qa-fg: #60a5fa; }
+        .action-card[data-qa="teal"] { --qa-rgb: 45, 212, 191; --qa-fg: #2dd4bf; }
+        .action-card[data-qa="orange"] { --qa-rgb: 249, 115, 22; --qa-fg: #fb923c; }
+        .action-card[data-qa="indigo"] { --qa-rgb: 129, 140, 248; --qa-fg: #818cf8; }
+        .action-card[data-qa="crimson"] { --qa-rgb: 255, 71, 87; --qa-fg: #ff6b81; }
+
+        body.light-mode .action-card {
+            background: var(--card-bg);
+            border-color: var(--glass-border);
+            box-shadow: 0 8px 24px var(--shadow);
         }
 
         @media (hover: hover) {
-            .action-card:hover {
-                border-color: rgba(245, 158, 11, 0.3);
-                background: rgba(255, 255, 255, 0.05);
+            body:not(.theme-gta6):not(.theme-nothing):not(.theme-motorsport) .action-card:hover {
+                border-color: rgba(var(--qa-rgb), 0.45);
+                background: rgba(255, 255, 255, 0.065);
                 transform: translateY(-4px);
-                box-shadow: 0 12px 24px rgba(0,0,0,0.5), 0 0 15px var(--primary-glow);
+                box-shadow: 0 16px 34px rgba(0, 0, 0, 0.48), 0 0 22px rgba(var(--qa-rgb), 0.16);
             }
         }
         
         .action-card:active {
-            transform: scale(0.96);
+            transform: scale(0.97);
+        }
+
+        .qa-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .qa-badge {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 7px;
+            background: rgba(var(--qa-rgb), 0.12);
+            border: 1px solid rgba(var(--qa-rgb), 0.28);
+            color: var(--qa-fg, #fbbf24);
+            white-space: nowrap;
+        }
+
+        body.theme-gta6 .qa-badge,
+        body.theme-nothing .qa-badge,
+        body.theme-motorsport .qa-badge {
+            display: none;
         }
 
         .action-icon {
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 12px;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(145deg, rgba(var(--qa-rgb), 0.2), rgba(var(--qa-rgb), 0.07));
+            border: 1px solid rgba(var(--qa-rgb), 0.36);
+            border-radius: 15px;
             display: flex;
             justify-content: center;
             align-items: center;
-            color: var(--primary);
+            color: var(--qa-fg, var(--primary));
+            box-shadow: 0 6px 16px rgba(var(--qa-rgb), 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.26s ease, box-shadow 0.26s ease;
+        }
+
+        .action-card:hover .action-icon {
+            transform: scale(1.06);
+            box-shadow: 0 8px 22px rgba(var(--qa-rgb), 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.28);
         }
 
         .action-icon svg {
-            width: 20px;
-            height: 20px;
+            width: 24px;
+            height: 24px;
             stroke: currentColor;
-            stroke-width: 2;
+            stroke-width: 1.9;
             fill: none;
+        }
+
+        .action-icon svg .ico-soft {
+            fill: currentColor;
+            stroke: none;
+            opacity: 0.24;
+        }
+
+        .action-icon svg .ico-solid {
+            fill: currentColor;
+            stroke: none;
+        }
+
+        .action-icon svg .ico-line {
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
         .action-title {
             font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            font-size: 0.95rem;
-            margin: 0;
+            font-weight: 800;
+            font-size: 0.96rem;
+            letter-spacing: 0.1px;
+            margin: 0 0 3px 0;
+            position: relative;
+            z-index: 1;
         }
 
         .action-sub {
-            font-size: 0.75rem;
+            font-size: 0.74rem;
+            font-weight: 600;
             color: var(--text-sub);
             margin: 0;
+            position: relative;
+            z-index: 1;
         }
 
         .glass-card {
@@ -2162,6 +2489,58 @@
         @keyframes depthBlurIn {
             0% { backdrop-filter: blur(0px); background: rgba(0,0,0,0); }
             100% { backdrop-filter: blur(20px) saturate(180%); background: rgba(0,0,0,0.35); }
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        #themes-modal {
+            z-index: 1000000 !important;
+        }
+        .holiday-banner {
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(255, 170, 0, 0.14), rgba(255, 85, 0, 0.08));
+            border: 1px solid rgba(255, 170, 0, 0.28);
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin: 0 auto 20px;
+            max-width: 600px;
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            gap: 14px;
+            box-shadow: 0 10px 28px rgba(255, 170, 0, 0.08);
+            box-sizing: border-box;
+        }
+        .btn-recovery-cta {
+            margin-top: 14px;
+            padding: 10px 22px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ffaa00, #ff8800);
+            color: #000000;
+            border: none;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.88rem;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(255, 170, 0, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-recovery-cta:hover { transform: translateY(-1px); }
+        body.theme-nothing .btn-recovery-cta {
+            background: #ffffff;
+            color: #000000;
+            box-shadow: 0 6px 18px rgba(255, 255, 255, 0.16);
+        }
+        body.theme-gta6 .btn-recovery-cta {
+            background: linear-gradient(135deg, #ff2e93, #00f5d4);
+            color: #070510;
+            box-shadow: 0 8px 22px rgba(255, 46, 147, 0.35);
+        }
+        body.theme-motorsport .btn-recovery-cta {
+            background: linear-gradient(135deg, #ef233c, #38bdf8);
+            color: #ffffff;
+            box-shadow: 0 8px 22px rgba(239, 35, 60, 0.35);
         }
         .sync-confirm-card {
             background: var(--card-bg);
@@ -7709,7 +8088,7 @@
             border-radius: 99px;
             background: linear-gradient(90deg, transparent, #ffffff 35%, #d71921 50%, #ffffff 65%, transparent);
             box-shadow: 0 0 18px rgba(255, 255, 255, 0.85), 0 0 10px rgba(215, 25, 33, 0.55);
-            animation: nothingGlyphSweep 0.28s ease-out forwards;
+            animation: nothingGlyphSweep 0.38s ease-out forwards;
         }
 
         @keyframes nothingGlyphSweep {
@@ -8628,7 +9007,7 @@
             border-radius: 99px;
             background: linear-gradient(90deg, transparent, #38bdf8 28%, #ffffff 50%, #ef233c 72%, transparent);
             box-shadow: 0 0 18px rgba(56, 189, 248, 0.8), 0 0 12px rgba(239, 35, 60, 0.5);
-            animation: motoSwitchStreak 0.28s ease-out forwards;
+            animation: motoSwitchStreak 0.38s ease-out forwards;
         }
 
         @keyframes motoSwitchStreak {
@@ -9364,6 +9743,343 @@
                 font-size: 9.5px;
                 padding: 3px 8px;
             }
+        }
+        body.theme-gta6 #attendance-list > .glass-card:not(:first-child),
+        body.theme-gta6 #marks-list > .glass-card:not(:first-child) {
+            border-width: 1px !important;
+            border-color: rgba(255, 46, 147, 0.34) !important;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(0, 245, 212, 0.25) !important;
+        }
+        body.theme-gta6 #attendance-list > .glass-card:not(:first-child):hover,
+        body.theme-gta6 #marks-list > .glass-card:not(:first-child):hover {
+            border-color: rgba(0, 245, 212, 0.56) !important;
+        }
+        body.theme-nothing #attendance-list > .glass-card:not(:first-child),
+        body.theme-nothing #marks-list > .glass-card:not(:first-child) {
+            border-width: 1px !important;
+            border-color: rgba(255, 255, 255, 0.20) !important;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+        }
+        body.theme-motorsport #attendance-list > .glass-card:not(:first-child),
+        body.theme-motorsport #marks-list > .glass-card:not(:first-child) {
+            border-width: 1px !important;
+            border-color: rgba(56, 189, 248, 0.26) !important;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(56, 189, 248, 0.24) !important;
+        }
+        body.theme-motorsport .holiday-banner {
+            border-width: 1px !important;
+            border-color: rgba(56, 189, 248, 0.35) !important;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(239, 35, 60, 0.32) !important;
+        }
+
+        /* Desktop Sidebar & Themes Modal Geometry Fixes */
+        @media (min-width: 768px) {
+            .app-nav {
+                bottom: auto !important;
+                padding: 12px 6px !important;
+                gap: 6px !important;
+                justify-content: flex-start !important;
+                max-height: calc(100vh - 28px) !important;
+            }
+            .app-nav .nav-item {
+                height: auto !important;
+                flex: 0 0 auto !important;
+                box-sizing: border-box !important;
+                padding: 7px 4px !important;
+                font-size: 0.68rem !important;
+            }
+            #themes-modal .themes-modal-card {
+                padding: 18px 22px !important;
+                max-width: 780px !important;
+                max-height: 92vh !important;
+            }
+            #themes-modal .themes-modal-grid {
+                gap: 12px !important;
+                margin-bottom: 12px !important;
+            }
+            #themes-modal .theme-preview-banner {
+                height: 86px !important;
+            }
+            #themes-modal .theme-card-body {
+                padding: 10px 12px 12px !important;
+                gap: 5px !important;
+            }
+            #themes-modal .theme-card-desc {
+                font-size: 0.74rem !important;
+                line-height: 1.3 !important;
+            }
+        }
+
+        /* Default Theme Polish: Elevated ID Card, Numeric Stats & Compact HUD */
+        body:not(.theme-gta6):not(.theme-nothing):not(.theme-motorsport):not(.light-mode) .id-card {
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+        }
+        .stats-bar .stat-box { position: relative; }
+        .stats-bar .stat-val { font-variant-numeric: tabular-nums; letter-spacing: -0.4px; }
+        body:not(.theme-gta6):not(.theme-nothing):not(.theme-motorsport) .quick-actions-grid:has(> #installQuickActionBtn[style*="none"]) > .action-card:nth-last-child(2) {
+            grid-column: 1 / -1;
+            flex-direction: row;
+            align-items: center;
+            text-align: left;
+            padding: 15px 18px;
+            gap: 14px;
+            min-height: 0;
+        }
+        body:not(.theme-gta6):not(.theme-nothing):not(.theme-motorsport) .quick-actions-grid:has(> #installQuickActionBtn[style*="none"]) > .action-card:nth-last-child(2) .action-icon {
+            margin: 0;
+            flex-shrink: 0;
+        }
+        body:not(.theme-gta6):not(.theme-nothing):not(.theme-motorsport) .quick-actions-grid:has(> #installQuickActionBtn[style*="none"]) > .action-card:nth-last-child(2) .qa-badge {
+            position: static;
+            order: 4;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+        @media (max-width: 768px) {
+            body:not(.theme-gta6):not(.theme-nothing):not(.theme-motorsport) #default-ratio-hud {
+                padding: 7px 10px;
+                gap: 6px;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+            body:not(.theme-gta6):not(.theme-nothing):not(.theme-motorsport) #default-ratio-hud::-webkit-scrollbar {
+                display: none;
+            }
+            body:not(.theme-gta6):not(.theme-nothing):not(.theme-motorsport) #default-ratio-hud .ratio-hud-pill,
+            body:not(.theme-gta6):not(.theme-nothing):not(.theme-motorsport) #default-ratio-hud .ratio-hud-theme-btn {
+                padding: 4px 8px;
+                font-size: 10px;
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
+        }
+
+        /* Single-Row Compact HUD Telemetry Bars */
+        body.theme-gta6 #gta6-hud-bar {
+            border-width: 1px !important;
+            border-color: rgba(0, 245, 212, 0.35) !important;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 46, 147, 0.35) !important;
+        }
+        body.theme-gta6 #gta6-hud-bar,
+        body.theme-nothing #nothing-hud-bar,
+        body.theme-motorsport #motorsport-hud-bar {
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            scrollbar-width: none !important;
+            gap: 6px !important;
+            padding: 7px 10px !important;
+            margin-bottom: 16px !important;
+        }
+        body.theme-gta6 #gta6-hud-bar::-webkit-scrollbar,
+        body.theme-nothing #nothing-hud-bar::-webkit-scrollbar,
+        body.theme-motorsport #motorsport-hud-bar::-webkit-scrollbar { display: none; }
+        .gta6-hud-group, .nothing-hud-group, .motorsport-hud-group {
+            flex-wrap: nowrap !important;
+            flex-shrink: 0 !important;
+            gap: 5px !important;
+        }
+        .gta6-hud-chip, .nothing-hud-chip, .motorsport-hud-chip {
+            white-space: nowrap !important;
+            flex-shrink: 0 !important;
+        }
+        @media (max-width: 520px) {
+            body.theme-gta6 #gta6-hud-bar,
+            body.theme-nothing #nothing-hud-bar,
+            body.theme-motorsport #motorsport-hud-bar {
+                padding: 6px 8px !important;
+                gap: 4px !important;
+            }
+            .gta6-hud-group, .nothing-hud-group, .motorsport-hud-group {
+                gap: 4px !important;
+            }
+            .gta6-hud-chip, .nothing-hud-chip, .motorsport-hud-chip {
+                font-size: 8.4px !important;
+                padding: 2.5px 5.5px !important;
+            }
+            .gta6-wanted-stars {
+                font-size: 10.5px !important;
+                gap: 1px !important;
+            }
+        }
+        #themes-modal .themes-modal-card {
+            max-height: 90vh !important;
+            overflow-y: auto !important;
+            scrollbar-width: none !important;
+        }
+
+        /* Music Lounge Bottom Clearance, Contrast & Editorial Upgrades */
+        .levyra-page {
+            padding-bottom: 175px !important;
+            box-sizing: border-box;
+        }
+        .music-quick-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03)) !important;
+            border: 1px solid rgba(255,255,255,0.11) !important;
+        }
+        .music-quick-icon.fav {
+            background: linear-gradient(135deg, #a855f7, #ec4899) !important;
+            box-shadow: 0 6px 16px rgba(236, 72, 153, 0.35) !important;
+        }
+        .music-quick-icon.offline {
+            background: linear-gradient(135deg, #2563eb, #06b6d4) !important;
+            box-shadow: 0 6px 16px rgba(6, 182, 212, 0.3) !important;
+        }
+        .music-quick-sub {
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.58);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        #home-top-songs-list.music-vlist {
+            background: rgba(255,255,255,0.025);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 18px;
+            padding: 6px;
+            margin: 0 14px 20px;
+            gap: 2px;
+        }
+        .music-song-thumb {
+            background: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.03)) !important;
+        }
+        .music-rank-num {
+            width: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            color: rgba(255,255,255,0.42);
+            text-align: center;
+            flex-shrink: 0;
+            font-variant-numeric: tabular-nums;
+        }
+        .music-picked-card {
+            width: 138px;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+            user-select: none;
+        }
+        .music-picked-card:hover { transform: translateY(-4px); }
+        .music-picked-card:active { transform: scale(0.96); }
+        .music-picked-cover {
+            position: relative;
+            width: 138px;
+            height: 138px;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 8px;
+            background: linear-gradient(145deg, #1b1d2b, #11121a);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.48);
+        }
+        .music-picked-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .music-picked-play {
+            position: absolute;
+            right: 8px;
+            bottom: 8px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(15, 16, 22, 0.72);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.28);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+        }
+        .music-playlist-dive-play {
+            width: 30px !important;
+            height: 30px !important;
+            background: rgba(255,255,255,0.92) !important;
+            backdrop-filter: blur(8px);
+        }
+        .charts-card {
+            width: 148px !important;
+        }
+        .charts-card-cover {
+            width: 148px !important;
+            height: 148px !important;
+        }
+        .levyra-trending-chip {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #fff;
+            padding: 7px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.18s, border-color 0.18s, transform 0.18s;
+            white-space: nowrap;
+        }
+        .levyra-trending-chip:hover {
+            background: rgba(255,255,255,0.14);
+            border-color: rgba(255,255,255,0.28);
+            transform: translateY(-1px);
+        }
+        .levyra-browse-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            padding: 4px 16px 10px;
+        }
+        @media (min-width: 768px) {
+            .levyra-browse-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 12px;
+            }
+        }
+        .levyra-browse-tile {
+            position: relative;
+            height: 84px;
+            border-radius: 16px;
+            padding: 13px 14px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.14);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.42);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .levyra-browse-tile:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(0,0,0,0.55);
+        }
+        .levyra-browse-tile-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.2;
+            max-width: 80%;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+        }
+        .levyra-browse-tile-sub {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: rgba(255,255,255,0.78);
+        }
+        .levyra-browse-tile::after {
+            content: '';
+            position: absolute;
+            right: -12px;
+            bottom: -14px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.16);
+            border: 6px solid rgba(255,255,255,0.12);
         }
     </style>
 </head>
@@ -10111,7 +10827,7 @@
             </div>
             <div style="flex: 1; position: relative; width: 100%; height: 100%;">
                 <iframe id="movies-iframe" 
-                        src="https://freekz.to/" 
+                        src="about:blank" 
                         style="width: 100%; height: 100%; border: none; display: block;" 
                         allow="fullscreen; autoplay; picture-in-picture; encrypted-media" 
                         allowfullscreen>
@@ -10336,6 +11052,19 @@
             <h1 style="font-family: 'Montserrat', sans-serif; font-size: 1.35rem; font-weight: 900; margin: 0; background: linear-gradient(90deg, #ffffff, #aaaaaa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 0.5px;">SRM <span style="color: #ffaa00; -webkit-text-fill-color: initial;">HUB</span></h1>
         </div>
 
+        <!-- Default UI Ratio-D+ Telemetry Strip (visible ONLY in Default mode) -->
+        <div id="default-ratio-hud" aria-label="Live Campus Status">
+            <div class="ratio-hud-group">
+                <span class="ratio-hud-pill status-ok" id="default-ratio-status">ON TRACK • --%</span>
+                <span class="ratio-hud-pill" id="default-ratio-dayorder">CAMPUS LIVE</span>
+            </div>
+            <div class="ratio-hud-group">
+                <span class="ratio-hud-pill" id="default-ratio-credits">-- CR</span>
+                <span class="ratio-hud-pill" id="default-ratio-clock">00:00</span>
+                <button type="button" class="ratio-hud-pill themes-btn" onclick="openThemesModal()" title="Switch UI Theme">THEMES</button>
+            </div>
+        </div>
+
         <!-- GTA 6 Leonida Tactical HUD Strip (visible ONLY in theme-gta6) -->
         <div id="gta6-hud-bar" aria-label="Vice City HUD Status">
             <div class="gta6-hud-group">
@@ -10358,7 +11087,7 @@
         <!-- Nothing OS Minimalist Glyph Status Strip (visible ONLY in theme-nothing) -->
         <div id="nothing-hud-bar" aria-label="Nothing OS Glyph Status">
             <div class="nothing-hud-group">
-                <span class="nothing-hud-chip glyph-brand">NOTHING OS</span>
+                <span class="nothing-hud-chip glyph-brand">GLYPH</span>
                 <span class="nothing-hud-chip status-safe" id="nothing-status-chip">SYS • OK</span>
                 <span class="nothing-hud-chip" id="nothing-dayorder-hud">FREE ROAM</span>
             </div>
@@ -10481,7 +11210,7 @@
             </div>
 
             <!-- HOLIDAY BANNER (HOME) -->
-            <div id="home-holiday-banner" class="holiday-banner fade-in-up" style="display: none; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(255, 170, 0, 0.15), rgba(255, 85, 0, 0.1)); border: 1px solid rgba(255, 170, 0, 0.3); border-radius: 15px; padding: 15px 20px; margin: 0 auto 20px; max-width: 600px; color: var(--text-main); font-family: 'Montserrat', sans-serif; gap: 15px; box-shadow: 0 10px 30px rgba(255,170,0,0.1);">
+            <div id="home-holiday-banner" class="holiday-banner fade-in-up" style="display: none;">
                 <div style="font-size: 2.2rem; filter: drop-shadow(0 0 10px rgba(255,170,0,0.5));"></div>
                 <div style="text-align: left;">
                     <h3 style="margin: 0 0 5px; color: var(--primary); font-size: 1.1rem; text-transform: uppercase;">It's a Holiday!</h3>
@@ -10489,165 +11218,282 @@
                 </div>
             </div>
 
-            <h3 class="section-title">Quick Actions</h3>
+            <div class="ratio-section-header">
+                <h3 class="section-title">Quick Actions</h3>
+                <div class="ratio-section-line"></div>
+                <span class="ratio-section-pill">CORE SUITE</span>
+            </div>
             <div class="quick-actions-grid">
-                <div class="action-card" onclick="openProject('oopsBanner')">
-                    <div class="action-icon"><svg viewBox="0 0 24 24">
-                            <rect x="2" y="3" width="20" height="14" rx="2" />
-                            <line x1="8" y1="21" x2="16" y2="21" />
-                            <line x1="12" y1="17" x2="12" y2="21" />
-                        </svg></div>
+                <div class="action-card" data-qa="gold" onclick="openProject('oopsBanner')">
+                    <div class="qa-card-top">
+                        <div class="action-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect class="ico-soft" x="2.5" y="4" width="19" height="16" rx="4"/>
+                                <rect class="ico-line" x="2.5" y="4" width="19" height="16" rx="4"/>
+                                <path class="ico-line" d="M8 10L6 12L8 14M16 10L18 12L16 14M13.2 9L10.8 15"/>
+                            </svg>
+                        </div>
+                        <span class="qa-badge">CODE</span>
+                    </div>
                     <div>
                         <h4 class="action-title">Step Class</h4>
-                        <p class="action-sub">View OOPs banners & projects</p>
+                        <p class="action-sub">View OOPs banners &amp; projects</p>
                     </div>
                 </div>
-                <div class="action-card" onclick="switchView('music-view'); loadMusicList();">
-                    <div class="action-icon" style="color: #00E5FF;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M9 18V5l12-2v13"></path>
-                        <circle cx="6" cy="18" r="3"></circle>
-                        <circle cx="18" cy="16" r="3"></circle>
-                    </svg></div>
+                <div class="action-card" data-qa="cyan" onclick="switchView('music-view'); loadMusicList();">
+                    <div class="qa-card-top">
+                        <div class="action-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle class="ico-soft" cx="10.5" cy="12" r="8"/>
+                                <circle class="ico-line" cx="10.5" cy="12" r="8"/>
+                                <circle class="ico-solid" cx="10.5" cy="12" r="2.2"/>
+                                <path class="ico-line" d="M21 8V16M18 6V18"/>
+                            </svg>
+                        </div>
+                        <span class="qa-badge">AUDIO</span>
+                    </div>
                     <div>
                         <h4 class="action-title">Music Lounge</h4>
-                        <p class="action-sub">Stream & share vibes</p>
+                        <p class="action-sub">Stream &amp; share vibes</p>
                     </div>
                 </div>
-                <div class="action-card" onclick="openTodayMessMenu()">
-                    <div class="action-icon"><svg viewBox="0 0 24 24">
-                            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
-                            <path d="M7 2v20" />
-                            <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
-                        </svg></div>
+                <div class="action-card" data-qa="amber" onclick="openTodayMessMenu()">
+                    <div class="qa-card-top">
+                        <div class="action-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path class="ico-soft" d="M4 16A8 8 0 0 1 20 16Z"/>
+                                <path class="ico-line" d="M4 16A8 8 0 0 1 20 16M2.5 18.5H21.5M12 6V8"/>
+                                <circle class="ico-solid" cx="12" cy="5.2" r="1.4"/>
+                                <path class="ico-line" d="M8.5 5C8.5 3.8 9.4 3.4 9.4 2.4M15 5C15 3.8 15.9 3.4 15.9 2.4"/>
+                            </svg>
+                        </div>
+                        <span class="qa-badge">DINING</span>
+                    </div>
                     <div>
                         <h4 class="action-title">Mess Menu</h4>
                         <p class="action-sub">Today's hostel food schedule</p>
                     </div>
                 </div>
-                <div class="action-card" onclick="switchView('helper-view')">
-                    <div class="action-icon"><svg viewBox="0 0 24 24">
-                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
-                        </svg></div>
+                <div class="action-card" data-qa="purple" onclick="switchView('helper-view')">
+                    <div class="qa-card-top">
+                        <div class="action-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path class="ico-soft" d="M5 3.5H17A2 2 0 0 1 19 5.5V20.5H6.5A2.5 2.5 0 0 1 4 18V4.5A1 1 0 0 1 5 3.5Z"/>
+                                <path class="ico-line" d="M5 3.5H17A2 2 0 0 1 19 5.5V16.5H6.5A2.5 2.5 0 0 0 4 19V5A1.5 1.5 0 0 1 5.5 3.5Z"/>
+                                <path class="ico-line" d="M4 19A2.5 2.5 0 0 0 6.5 21.5H19"/>
+                                <polygon class="ico-solid" points="13,3.5 16.5,3.5 16.5,10 14.75,8.5 13,10"/>
+                            </svg>
+                        </div>
+                        <span class="qa-badge">NOTES</span>
+                    </div>
                     <div>
                         <h4 class="action-title">Study Helper</h4>
-                        <p class="action-sub">Notes, PYQs & Materials</p>
+                        <p class="action-sub">Notes, PYQs &amp; Materials</p>
                     </div>
                 </div>
-                <div class="action-card" onclick="switchView('projecthub-view'); loadProjects();">
-                    <div class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                    </svg></div>
+                <div class="action-card" data-qa="blue" onclick="switchView('projecthub-view'); loadProjects();">
+                    <div class="qa-card-top">
+                        <div class="action-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path class="ico-soft" d="M12 2.5C15.8 5.2 18 9.2 17.5 14L14 17.5H10L6.5 14C6 9.2 8.2 5.2 12 2.5Z"/>
+                                <path class="ico-line" d="M12 2.5C15.8 5.2 18 9.2 17.5 14L14 17.5H10L6.5 14C6 9.2 8.2 5.2 12 2.5Z"/>
+                                <circle class="ico-solid" cx="12" cy="9.5" r="2"/>
+                                <path class="ico-line" d="M6.5 14L4 16.5V19L7.5 17.5M17.5 14L20 16.5V19L16.5 17.5M10.5 20.5L12 22L13.5 20.5"/>
+                            </svg>
+                        </div>
+                        <span class="qa-badge">BUILDS</span>
+                    </div>
                     <div>
                         <h4 class="action-title">Project Hub</h4>
                         <p class="action-sub">Top Final Year Projects</p>
                     </div>
                 </div>
-                <div class="action-card" onclick="switchView('marketplace-view'); loadMarketplace();">
-                    <div class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                        <line x1="3" y1="6" x2="21" y2="6"></line>
-                        <path d="M16 10a4 4 0 0 1-8 0"></path>
-                    </svg></div>
+                <div class="action-card" data-qa="emerald" onclick="switchView('marketplace-view'); loadMarketplace();">
+                    <div class="qa-card-top">
+                        <div class="action-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path class="ico-soft" d="M5 8H19L20.5 20A1.5 1.5 0 0 1 19 21.5H5A1.5 1.5 0 0 1 3.5 20Z"/>
+                                <path class="ico-line" d="M5 8H19L20.5 20A1.5 1.5 0 0 1 19 21.5H5A1.5 1.5 0 0 1 3.5 20Z"/>
+                                <path class="ico-line" d="M8.5 8V6.2A3.5 3.5 0 0 1 15.5 6.2V8"/>
+                                <circle class="ico-solid" cx="12" cy="14" r="2.2"/>
+                            </svg>
+                        </div>
+                        <span class="qa-badge">STORE</span>
+                    </div>
                     <div>
                         <h4 class="action-title">Campus Market</h4>
-                        <p class="action-sub">Buy, Sell & Trade</p>
+                        <p class="action-sub">Buy, Sell &amp; Trade</p>
                     </div>
                 </div>
-                <div class="action-card" onclick="switchView('wall-view'); loadWall();">
-                    <div class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                    </svg></div>
+                <div class="action-card" data-qa="rose" onclick="switchView('wall-view'); loadWall();">
+                    <div class="qa-card-top">
+                        <div class="action-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect class="ico-soft" x="3" y="4" width="18" height="14" rx="4"/>
+                                <rect class="ico-line" x="3" y="4" width="18" height="14" rx="4"/>
+                                <path class="ico-line" d="M7.5 9.5H16.5M7.5 13H13.5M8 18V21L12 18"/>
+                                <circle class="ico-solid" cx="17.5" cy="6.5" r="2"/>
+                            </svg>
+                        </div>
+                        <span class="qa-badge">WALL</span>
+                    </div>
                     <div>
                         <h4 class="action-title">Campus Wall</h4>
                         <p class="action-sub">Anonymous Feed</p>
                     </div>
                 </div>
-                <div class="action-card" onclick="switchView('cabs-view'); loadCabs();">
-                    <div class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                        <path d="M5 11l1.5-4.5a2 2 0 0 1 1.9-1.5h7.2a2 2 0 0 1 1.9 1.5L19 11"></path>
-                    </svg></div>
+                <div class="action-card" data-qa="sky" onclick="switchView('cabs-view'); loadCabs();">
+                    <div class="qa-card-top">
+                        <div class="action-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path class="ico-soft" d="M5 11L7 6.5A2 2 0 0 1 8.8 5.3H15.2A2 2 0 0 1 17 6.5L19 11H20A1.5 1.5 0 0 1 21.5 12.5V17A1.5 1.5 0 0 1 20 18.5H4A1.5 1.5 0 0 1 2.5 17V12.5A1.5 1.5 0 0 1 4 11Z"/>
+                                <path class="ico-line" d="M5 11L7 6.5A2 2 0 0 1 8.8 5.3H15.2A2 2 0 0 1 17 6.5L19 11M3 11.5H21V17.5H3Z"/>
+                                <circle class="ico-solid" cx="6.8" cy="14.5" r="1.4"/>
+                                <circle class="ico-solid" cx="17.2" cy="14.5" r="1.4"/>
+                                <path class="ico-line" d="M5.5 17.5V20M18.5 17.5V20"/>
+                            </svg>
+                        </div>
+                        <span class="qa-badge">RIDES</span>
+                    </div>
                     <div>
                         <h4 class="action-title">Cab Sharing</h4>
                         <p class="action-sub">Find travel partners</p>
                     </div>
                 </div>
-                <div class="action-card" onclick="switchView('lostfound-view'); loadLostFound();">
-                    <div class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg></div>
+                <div class="action-card" data-qa="teal" onclick="switchView('lostfound-view'); loadLostFound();">
+                    <div class="qa-card-top">
+                        <div class="action-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle class="ico-soft" cx="11" cy="11" r="7.5"/>
+                                <circle class="ico-line" cx="11" cy="11" r="7.5"/>
+                                <circle class="ico-solid" cx="11" cy="11" r="2.6"/>
+                                <path class="ico-line" d="M16.6 16.6L21 21"/>
+                            </svg>
+                        </div>
+                        <span class="qa-badge">FIND</span>
+                    </div>
                     <div>
-                        <h4 class="action-title">Lost & Found</h4>
+                        <h4 class="action-title">Lost &amp; Found</h4>
                         <p class="action-sub">Report or find items</p>
                     </div>
                 </div>
-                <div class="action-card" onclick="switchView('events-view'); loadEvents();">
-                    <div class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                        <circle cx="12" cy="10" r="3"></circle>
-                    </svg></div>
+                <div class="action-card" data-qa="orange" onclick="switchView('events-view'); loadEvents();">
+                    <div class="qa-card-top">
+                        <div class="action-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle class="ico-soft" cx="12" cy="12" r="9"/>
+                                <circle class="ico-line" cx="12" cy="12" r="9"/>
+                                <circle class="ico-line" cx="12" cy="12" r="4.8"/>
+                                <circle class="ico-solid" cx="12" cy="12" r="2"/>
+                                <path class="ico-line" d="M12 12L17.5 6.5"/>
+                            </svg>
+                        </div>
+                        <span class="qa-badge">RADAR</span>
+                    </div>
                     <div>
                         <h4 class="action-title">Club Radar</h4>
                         <p class="action-sub">Upcoming SRM Events</p>
                     </div>
                 </div>
-                <div class="action-card" onclick="openCgpaCalculator()">
-                    <div class="action-icon"><svg viewBox="0 0 24 24">
-                            <rect x="4" y="2" width="16" height="20" rx="2" />
-                            <line x1="8" y1="6" x2="16" y2="6" />
-                            <line x1="16" y1="14" x2="16" y2="14.01" />
-                            <line x1="12" y1="14" x2="12" y2="14.01" />
-                            <line x1="8" y1="14" x2="8" y2="14.01" />
-                        </svg></div>
+                <div class="action-card" data-qa="indigo" onclick="openCgpaCalculator()">
+                    <div class="qa-card-top">
+                        <div class="action-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect class="ico-soft" x="4" y="2.5" width="16" height="19" rx="3.5"/>
+                                <rect class="ico-line" x="4" y="2.5" width="16" height="19" rx="3.5"/>
+                                <rect class="ico-solid" x="7.5" y="6" width="9" height="3.2" rx="1"/>
+                                <circle class="ico-solid" cx="8.5" cy="13" r="1.2"/>
+                                <circle class="ico-solid" cx="12" cy="13" r="1.2"/>
+                                <circle class="ico-solid" cx="15.5" cy="13" r="1.2"/>
+                                <rect class="ico-solid" x="7.5" y="16.2" width="9" height="2.2" rx="1"/>
+                            </svg>
+                        </div>
+                        <span class="qa-badge">CGPA</span>
+                    </div>
                     <div>
-                        <h4 class="action-title">CGPA & Grade Predictor</h4>
-                        <p class="action-sub">GPA & end-sem targets</p>
+                        <h4 class="action-title">CGPA &amp; Grade Predictor</h4>
+                        <p class="action-sub">GPA &amp; end-sem targets</p>
                     </div>
                 </div>
-                <div class="action-card" onclick="switchView('spotted-view'); loadSpottedFeed();">
-                    <div class="action-icon" style="color: #ff4757;"><svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                    </svg></div>
+                <div class="action-card" data-qa="crimson" onclick="switchView('spotted-view'); loadSpottedFeed();">
+                    <div class="qa-card-top">
+                        <div class="action-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path class="ico-soft" d="M12 20.8C12 20.8 4 15.2 4 9.2A4.5 4.5 0 0 1 12 6.5A4.5 4.5 0 0 1 20 9.2C20 15.2 12 20.8 12 20.8Z"/>
+                                <path class="ico-line" d="M12 20.8C12 20.8 4 15.2 4 9.2A4.5 4.5 0 0 1 12 6.5A4.5 4.5 0 0 1 20 9.2C20 15.2 12 20.8 12 20.8Z"/>
+                                <circle class="ico-solid" cx="9" cy="9.5" r="1.4"/>
+                            </svg>
+                        </div>
+                        <span class="qa-badge">ANON</span>
+                    </div>
                     <div>
                         <h4 class="action-title">Spotted at SRM</h4>
                         <p class="action-sub">Anonymous campus feed</p>
                     </div>
                 </div>
 
-                <div class="action-card" onclick="openClassChat()">
-                    <div class="action-icon" style="color: #00cc66;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                    </svg></div>
+                <div class="action-card" data-qa="emerald" onclick="openClassChat()">
+                    <div class="qa-card-top">
+                        <div class="action-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path class="ico-soft" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H17.5A2.5 2.5 0 0 1 20 5.5V13.5A2.5 2.5 0 0 1 17.5 16H9L4 20Z"/>
+                                <path class="ico-line" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H17.5A2.5 2.5 0 0 1 20 5.5V13.5A2.5 2.5 0 0 1 17.5 16H9L4 20Z"/>
+                                <circle class="ico-solid" cx="8.5" cy="9.5" r="1.2"/>
+                                <circle class="ico-solid" cx="12" cy="9.5" r="1.2"/>
+                                <circle class="ico-solid" cx="15.5" cy="9.5" r="1.2"/>
+                            </svg>
+                        </div>
+                        <span class="qa-badge">LIVE</span>
+                    </div>
                     <div>
                         <h4 class="action-title">Class Chat</h4>
                         <p class="action-sub">Join your section room</p>
                     </div>
                 </div>
-                <div class="action-card" onclick="document.getElementById('predictModal').style.display='flex'">
-                    <div class="action-icon" style="color: #00cec9;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                        <line x1="12" y1="22.08" x2="12" y2="12"/>
-                    </svg></div>
+                <div class="action-card" data-qa="cyan" onclick="document.getElementById('predictModal').style.display='flex'">
+                    <div class="qa-card-top">
+                        <div class="action-icon">
+                            <svg viewBox="0 0 24 24">
+                                <polygon class="ico-soft" points="12,2.5 20.5,7.3 20.5,16.7 12,21.5 3.5,16.7 3.5,7.3"/>
+                                <polygon class="ico-line" points="12,2.5 20.5,7.3 20.5,16.7 12,21.5 3.5,16.7 3.5,7.3"/>
+                                <path class="ico-line" d="M12 12V21.5M12 12L20.5 7.3M12 12L3.5 7.3"/>
+                                <circle class="ico-solid" cx="12" cy="12" r="2.2"/>
+                            </svg>
+                        </div>
+                        <span class="qa-badge">AI • PRO</span>
+                    </div>
                     <div>
                         <h4 class="action-title">AI Placement</h4>
-                        <p class="action-sub">Predict salary & roadmap</p>
+                        <p class="action-sub">Predict salary &amp; roadmap</p>
                     </div>
                 </div>
-                <div class="action-card" onclick="switchView('movies-view')">
-                    <div class="action-icon" style="color: #f59e0b;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg></div>
+                <div class="action-card" data-qa="gold" onclick="switchView('movies-view')">
+                    <div class="qa-card-top">
+                        <div class="action-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect class="ico-soft" x="2.5" y="4" width="19" height="16" rx="3.5"/>
+                                <rect class="ico-line" x="2.5" y="4" width="19" height="16" rx="3.5"/>
+                                <polygon class="ico-solid" points="10,8.8 16.5,12 10,15.2"/>
+                            </svg>
+                        </div>
+                        <span class="qa-badge">CINE</span>
+                    </div>
                     <div>
                         <h4 class="action-title">bCine Movies</h4>
-                        <p class="action-sub">Stream & watch online</p>
+                        <p class="action-sub">Stream &amp; watch online</p>
                     </div>
                 </div>
-                <div class="action-card" id="installQuickActionBtn" style="display: none;" onclick="openInstallModal()">
-                    <div class="action-icon"><svg fill="none" stroke="currentColor" stroke-width="2"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                        </svg></div>
+                <div class="action-card" data-qa="gold" id="installQuickActionBtn" style="display: none;" onclick="openInstallModal()">
+                    <div class="qa-card-top">
+                        <div class="action-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect class="ico-soft" x="6" y="2.5" width="12" height="19" rx="3"/>
+                                <rect class="ico-line" x="6" y="2.5" width="12" height="19" rx="3"/>
+                                <path class="ico-line" d="M12 7.5V14.5M9 11.8L12 14.8L15 11.8"/>
+                            </svg>
+                        </div>
+                        <span class="qa-badge">APP</span>
+                    </div>
                     <div>
                         <h4 class="action-title">Install App</h4>
                         <p class="action-sub">Add to Home Screen</p>
@@ -10889,13 +11735,19 @@
                         <div class="music-quick-icon fav">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                         </div>
-                        <div class="music-quick-title">Favorite</div>
+                        <div>
+                            <div class="music-quick-title">Favorite</div>
+                            <div class="music-quick-sub" id="music-fav-count">0 songs</div>
+                        </div>
                     </div>
                     <div class="music-quick-card" onclick="openOfflineSection()">
                         <div class="music-quick-icon offline">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="3"></rect><circle cx="12" cy="17" r="1.5" fill="#FFFFFF"></circle><line x1="10" y1="5" x2="14" y2="5" stroke="#FFFFFF"></line></svg>
                         </div>
-                        <div class="music-quick-title">Offline</div>
+                        <div>
+                            <div class="music-quick-title">Offline</div>
+                            <div class="music-quick-sub" id="music-offline-count">On device</div>
+                        </div>
                     </div>
                 </div>
 
@@ -10913,7 +11765,7 @@
                     <h3 class="music-section-title">Picked For You</h3>
                     <button type="button" class="music-section-see-all" onclick="loadPickedForYou(true)">See all &gt;</button>
                 </div>
-                <div id="home-picked-list" class="music-vlist">
+                <div id="home-picked-list" class="music-hcarousel">
                     <!-- Populated dynamically -->
                 </div>
 
@@ -10939,8 +11791,8 @@
                 <!-- Country Selector Dropdown Pill (Image 3) -->
                 <div>
                     <button type="button" class="charts-country-picker-btn" onclick="openCountryModal()">
-                        <span id="charts-flag-icon">🇺🇸</span>
-                        <span id="charts-country-label">United States</span>
+                        <span id="charts-flag-icon">🇮🇳</span>
+                        <span id="charts-country-label">India</span>
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </button>
                 </div>
@@ -11007,7 +11859,7 @@
                                 <div style="font-size:11px; color:rgba(255,255,255,0.6); margin-top:2px;">Import from Spotify, YouTube Music, or CSV</div>
                             </div>
                         </div>
-                        <div style="font-size:12px; font-weight:800; color:#fff; background:rgba(255,255,255,0.12); padding:6px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.15);">+ Import</div>
+                        <div style="font-size:12px; font-weight:800; color:#fff; background:rgba(255,255,255,0.14); padding:7px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.2); white-space:nowrap; flex-shrink:0;">+ Import</div>
                     </div>
 
                     <!-- Section: Your Playlists (Image 2, 4, 5) -->
@@ -11024,7 +11876,7 @@
                     <!-- Section: Listening History (Image 2, 4, 5) -->
                     <div class="music-section-bar">
                         <h3 class="music-section-title">Listening History</h3>
-                        <button type="button" class="music-song-dots" onclick="clearRecentlyPlayed()" title="Clear History">
+                        <button type="button" id="library-history-clear-btn" class="music-song-dots" onclick="clearRecentlyPlayed()" title="Clear History" style="display:none;">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                         </button>
                     </div>
@@ -11113,10 +11965,62 @@
                 <!-- Artists You Listen To -->
                 <div id="levyra-search-artists-shelf">
                     <div class="music-section-bar">
-                        <h3 class="music-section-title">Artists You Listen To</h3>
+                        <h3 class="music-section-title">Artists For You</h3>
                     </div>
                     <div class="levyra-orbit-row" id="levyra-search-artists-row">
                         <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Discover: Trending Searches + Browse Moods & Genres -->
+                <div id="levyra-search-browse-section">
+                    <div class="music-section-bar" style="padding-top:6px;">
+                        <h3 class="music-section-title">Trending Searches</h3>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:8px; padding:0 16px 14px;">
+                        <button type="button" class="levyra-trending-chip" onclick="selectSearchHistoryQuery('Arijit Singh')">Arijit Singh</button>
+                        <button type="button" class="levyra-trending-chip" onclick="selectSearchHistoryQuery('Anuv Jain')">Anuv Jain</button>
+                        <button type="button" class="levyra-trending-chip" onclick="selectSearchHistoryQuery('Karan Aujla')">Karan Aujla</button>
+                        <button type="button" class="levyra-trending-chip" onclick="selectSearchHistoryQuery('Anirudh Hits')">Anirudh Hits</button>
+                        <button type="button" class="levyra-trending-chip" onclick="selectSearchHistoryQuery('Lo-Fi Chill India')">Lo-Fi Chill</button>
+                        <button type="button" class="levyra-trending-chip" onclick="selectSearchHistoryQuery('90s Bollywood Romantic')">90s Romantic</button>
+                    </div>
+                    <div class="music-section-bar" style="padding-top:4px;">
+                        <h3 class="music-section-title">Browse Moods &amp; Genres</h3>
+                    </div>
+                    <div class="levyra-browse-grid">
+                        <div class="levyra-browse-tile" style="background:linear-gradient(135deg,#db2777,#7e22ce);" onclick="selectSearchHistoryQuery('bollywood romantic hits')">
+                            <span class="levyra-browse-tile-title">Romantic Hindi</span>
+                            <span class="levyra-browse-tile-sub">Love &amp; Soul</span>
+                        </div>
+                        <div class="levyra-browse-tile" style="background:linear-gradient(135deg,#059669,#0d9488);" onclick="selectSearchHistoryQuery('desi hip hop rap india')">
+                            <span class="levyra-browse-tile-title">Desi Hip-Hop</span>
+                            <span class="levyra-browse-tile-sub">Rap &amp; Beats</span>
+                        </div>
+                        <div class="levyra-browse-tile" style="background:linear-gradient(135deg,#ea580c,#e11d48);" onclick="selectSearchHistoryQuery('punjabi party hits karan aujla diljit')">
+                            <span class="levyra-browse-tile-title">Punjabi Bangers</span>
+                            <span class="levyra-browse-tile-sub">High Energy</span>
+                        </div>
+                        <div class="levyra-browse-tile" style="background:linear-gradient(135deg,#2563eb,#4f46e5);" onclick="selectSearchHistoryQuery('late night lofi hindi chill')">
+                            <span class="levyra-browse-tile-title">Late Night Lo-Fi</span>
+                            <span class="levyra-browse-tile-sub">Study &amp; Chill</span>
+                        </div>
+                        <div class="levyra-browse-tile" style="background:linear-gradient(135deg,#9333ea,#2563eb);" onclick="selectSearchHistoryQuery('tamil telugu hits anirudh thaman')">
+                            <span class="levyra-browse-tile-title">South Hits</span>
+                            <span class="levyra-browse-tile-sub">Tamil &amp; Telugu</span>
+                        </div>
+                        <div class="levyra-browse-tile" style="background:linear-gradient(135deg,#d97706,#b45309);" onclick="selectSearchHistoryQuery('gym workout phonk hype music')">
+                            <span class="levyra-browse-tile-title">Gym &amp; Hustle</span>
+                            <span class="levyra-browse-tile-sub">Peak Focus</span>
+                        </div>
+                        <div class="levyra-browse-tile" style="background:linear-gradient(135deg,#0284c7,#0891b2);" onclick="selectSearchHistoryQuery('indie india prateek kuhad anuv jain')">
+                            <span class="levyra-browse-tile-title">Indie India</span>
+                            <span class="levyra-browse-tile-sub">Acoustic Vibes</span>
+                        </div>
+                        <div class="levyra-browse-tile" style="background:linear-gradient(135deg,#be185d,#9f1239);" onclick="selectSearchHistoryQuery('90s evergreen bollywood hits')">
+                            <span class="levyra-browse-tile-title">90s Evergreen</span>
+                            <span class="levyra-browse-tile-sub">Golden Era</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -11240,11 +12144,11 @@
         </div>
 
         <div id="attendance-view" class="app-view">
-            <div class="view-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <h2 class="gallery-title" style="margin: 0;">Attendance</h2>
-                <button onclick="openPortalSyncModal()" class="icon-btn" style="position: static; font-size: 0.85rem; padding: 8px 14px; border-radius: 12px; background: rgba(255,170,0,0.12); border: 1px solid rgba(255,170,0,0.3); color: #ffaa00; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px;">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
-                    Update Attendance
+            <div class="view-header" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px;">
+                <h2 class="gallery-title" style="margin: 0; font-size: clamp(1.2rem, 5.2vw, 1.85rem); white-space: nowrap;">Attendance</h2>
+                <button onclick="openPortalSyncModal()" class="icon-btn" style="position: static; font-size: 0.78rem; padding: 8px 13px; border-radius: 12px; background: rgba(255,170,0,0.12); border: 1px solid rgba(255,170,0,0.3); color: #ffaa00; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex-shrink: 0;">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+                    Sync Now
                 </button>
             </div>
 
@@ -11261,11 +12165,11 @@
         </div>
 
         <div id="marks-view" class="app-view">
-            <div class="view-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <h2 class="gallery-title" style="margin: 0;">Marks Tracker</h2>
-                <button onclick="openPortalSyncModal()" class="icon-btn" style="position: static; font-size: 0.85rem; padding: 8px 14px; border-radius: 12px; background: rgba(255,170,0,0.12); border: 1px solid rgba(255,170,0,0.3); color: #ffaa00; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px;">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
-                    Update Marks
+            <div class="view-header" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px;">
+                <h2 class="gallery-title" style="margin: 0; font-size: clamp(1.2rem, 5.2vw, 1.85rem); white-space: nowrap;">Marks Tracker</h2>
+                <button onclick="openPortalSyncModal()" class="icon-btn" style="position: static; font-size: 0.78rem; padding: 8px 13px; border-radius: 12px; background: rgba(255,170,0,0.12); border: 1px solid rgba(255,170,0,0.3); color: #ffaa00; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex-shrink: 0;">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+                    Sync Now
                 </button>
             </div>
 
@@ -11308,7 +12212,7 @@
             </div>
 
             <!-- HOLIDAY BANNER (PLAN) -->
-            <div id="plan-holiday-banner" class="holiday-banner fade-in-up" style="display: none; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(255, 170, 0, 0.15), rgba(255, 85, 0, 0.1)); border: 1px solid rgba(255, 170, 0, 0.3); border-radius: 15px; padding: 15px 20px; margin: 0 auto 20px; max-width: 600px; color: var(--text-main); font-family: 'Montserrat', sans-serif; gap: 15px; box-shadow: 0 10px 30px rgba(255,170,0,0.1);">
+            <div id="plan-holiday-banner" class="holiday-banner fade-in-up" style="display: none;">
                 <div style="font-size: 2.2rem; filter: drop-shadow(0 0 10px rgba(255,170,0,0.5));"></div>
                 <div style="text-align: left;">
                     <h3 style="margin: 0 0 5px; color: var(--primary); font-size: 1.1rem; text-transform: uppercase;">It's a Holiday!</h3>
@@ -11377,7 +12281,7 @@
 
             
             <!-- HOLIDAY BANNER (TIMETABLE) -->
-            <div id="timetable-holiday-banner" class="holiday-banner fade-in-up" style="display: none; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(255, 170, 0, 0.15), rgba(255, 85, 0, 0.1)); border: 1px solid rgba(255, 170, 0, 0.3); border-radius: 15px; padding: 12px 15px; margin: 0 15px 20px; width: calc(100% - 30px); max-width: 600px; color: var(--text-main); font-family: 'Montserrat', sans-serif; gap: 12px; box-shadow: 0 10px 30px rgba(255,170,0,0.1); box-sizing: border-box;">
+            <div id="timetable-holiday-banner" class="holiday-banner fade-in-up" style="display: none; margin: 0 auto 20px; width: calc(100% - 30px);">
                 <div style="font-size: 2rem; filter: drop-shadow(0 0 10px rgba(255,170,0,0.5)); flex-shrink: 0;"></div>
                 <div style="text-align: left; min-width: 0;">
                     <h3 style="margin: 0 0 5px; color: var(--primary); font-size: 1rem; text-transform: uppercase;">It's a Holiday!</h3>
@@ -11469,11 +12373,13 @@
 
         <footer class="footer">
             <div class="view-counter-box">
-                <span class="view-counter-text">SQUAD PAGE VIEWS:</span>
-                <img src="https://api.visitorbadge.io/api/visitors?path=step-code-squad.lalit.gallery&labelColor=%23000000&countColor=%23ffaa00&style=plastic"
-                    alt="View Counter">
+                <span style="display:inline-flex; align-items:center; gap:8px;">
+                    <span style="width:8px; height:8px; border-radius:50%; background:var(--success); box-shadow:0 0 8px var(--success); display:inline-block;"></span>
+                    <span class="view-counter-text">SRM PORTAL</span>
+                </span>
+                <span style="font-family:'Montserrat', sans-serif; font-size:0.75rem; font-weight:800; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,0.08); border:1px solid var(--glass-border); color:var(--primary); letter-spacing:0.6px;">LIVE v2.0</span>
             </div>
-            <div class="developer-credit">DESIGNED & CODED BY &bull; <strong>LALIT KISHORE</strong></div>
+            <div class="developer-credit">DESIGNED &amp; CODED BY &bull; <strong>LALIT KISHORE</strong></div>
         </footer>
     </div>
     <nav class="app-nav">
@@ -12342,6 +13248,9 @@
             }
 
             const appNav = document.querySelector('.app-nav');
+            if (viewId === 'calendar-view' && typeof renderCalendar === 'function') {
+                renderCalendar();
+            }
             if (viewId === 'movies-view') {
                 document.body.classList.add('in-movies-hub');
                 document.body.classList.remove('in-music-lounge');
@@ -12797,6 +13706,7 @@
                 try { renderAttendance(savedAtt); } catch (e) { console.error("Attendance render failed:", e); }
                 try { renderMarks(savedMarks); } catch (e) { console.error("Marks render failed:", e); }
                 try { renderTimetable(savedTT); } catch (e) { console.error("Timetable render failed:", e); }
+                try { if (typeof renderCalendar === 'function') renderCalendar(); } catch (e) { console.error("Calendar render failed:", e); }
 
                 setTimeout(checkAndAutoRecoverTimetable, 2000);
             } catch (e) {
@@ -14333,7 +15243,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; position:relative; z-index:1;">
                         <div style="font-family:'Montserrat', sans-serif; color: rgba(255,255,255,0.7); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;">Total Progress</div>
                         <div style="background: rgba(255,255,255,0.2); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                            <i class="fas fa-user-check" style="color: #fff; font-size: 12px;"></i>
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                         </div>
                     </div>
                     
@@ -14360,7 +15270,7 @@
                     </div>
                     
                     <button onclick="openAttendancePredictor()" style="font-family:'Montserrat', sans-serif; width: 100%; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 14px; color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: all 0.2s; position:relative; z-index:1; letter-spacing:0.5px;">
-                        <i class="fas fa-chart-line"></i> Predict Attendance
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg> Predict Attendance
                     </button>
                 </div>
             `;
@@ -14587,7 +15497,7 @@
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; position:relative; z-index:1;">
                 <div style="font-family:'Montserrat', sans-serif; color: rgba(255,255,255,0.7); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;">Academic Performance</div>
                 <div style="background: rgba(255,255,255,0.2); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                    <i class="fas fa-trophy" style="color: #fff; font-size: 12px;"></i>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
                 </div>
             </div>
             
@@ -14615,10 +15525,10 @@
             
             <div style="display: flex; gap: 10px; width: 100%; position:relative; z-index:1;">
                 <button onclick="openCgpaCalculator()" style="flex: 1; font-family:'Montserrat', sans-serif; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 13px 8px; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; transition: all 0.2s;">
-                    <i class="fas fa-calculator"></i> CGPA Calculator
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/><line x1="8" y1="18" x2="16" y2="18"/></svg> CGPA Calculator
                 </button>
                 <button onclick="openGradeCalculator()" style="flex: 1; font-family:'Montserrat', sans-serif; background: rgba(124, 58, 237, 0.45); border: 1px solid rgba(167, 139, 250, 0.5); border-radius: 14px; padding: 13px 8px; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 15px rgba(124, 58, 237, 0.25);">
-                    <i class="fas fa-chart-line"></i> Grade Predictor
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg> Grade Predictor
                 </button>
             </div>
         </div>
@@ -14772,7 +15682,7 @@
                 noData.style.display = 'block';
                 grid.style.display = 'none';
                 noData.querySelector('h3').innerText = "Timetable Not Available";
-                noData.querySelector('p').innerHTML = "Timetable details are not loaded yet.<br><button onclick='triggerTimetableRecovery()' style='margin-top:14px;padding:9px 20px;border-radius:12px;background:var(--primary);color:#fff;border:none;font-weight:700;font-size:0.9rem;cursor:pointer;box-shadow:0 4px 12px rgba(255,107,107,0.3);'>Sync Timetable Now</button>";
+                noData.querySelector('p').innerHTML = "Timetable details are not loaded yet.<br><button onclick='triggerTimetableRecovery()' class='btn-recovery-cta'>Sync Timetable Now</button>";
                 
                 // Automatically attempt recovery if student credentials are saved
                 setTimeout(checkAndAutoRecoverTimetable, 1000);
@@ -16540,7 +17450,7 @@ function checkAndShowHolidayBanner(viewId) {
                 const catIcon = p.category === 'Lost' ? '' : '';
 
                 return `
-                <div class="image-card fade-in-up" style="transform: none; text-align: left; position: relative; padding: 20px; border-left: 4px solid ${catColor};">
+                <div class="image-card fade-in-up" style="transform: none; text-align: left; position: relative; padding: 20px; box-shadow: inset 4px 0 0 ${catColor}, 0 8px 24px rgba(0,0,0,0.35);">
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
                         <span style="background: ${catColor}22; color: ${catColor}; padding: 4px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase;">${catIcon} ${p.category || 'Item'}</span>
                         ${isOwner ? `<button onclick="deleteLostFound(${p.id})" style="background: rgba(255,68,68,0.15); border: 1px solid rgba(255,68,68,0.4); color: #ff4444; padding: 5px 12px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.8rem;"> Delete</button>` : ''}
@@ -17060,6 +17970,12 @@ function checkAndShowHolidayBanner(viewId) {
                 loadChartsData();
             } else if (page === 'search') {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
+                if (typeof ensureSearchArtistsPopulated === 'function') ensureSearchArtistsPopulated();
+                const browseSec = document.getElementById('levyra-search-browse-section');
+                const resultsPanel = document.getElementById('music-search-results-panel');
+                if (browseSec && (!resultsPanel || resultsPanel.style.display === 'none')) {
+                    browseSec.style.display = 'block';
+                }
                 const inp = document.getElementById('music-search-input');
                 if (inp) setTimeout(() => inp.focus(), 150);
             } else if (page === 'library') {
@@ -17143,6 +18059,16 @@ function checkAndShowHolidayBanner(viewId) {
             const pickedList = document.getElementById('home-picked-list');
             const carousel = document.getElementById('home-playlists-carousel');
 
+            // Update Favorite & Offline counts on quick tiles
+            try {
+                const favEl = document.getElementById('music-fav-count');
+                const offEl = document.getElementById('music-offline-count');
+                const favCount = (window.userMusicLibrary && Array.isArray(window.userMusicLibrary.favorite)) ? window.userMusicLibrary.favorite.length : 0;
+                const offCount = (window.userMusicLibrary && Array.isArray(window.userMusicLibrary.downloads)) ? window.userMusicLibrary.downloads.length : 0;
+                if (favEl) favEl.innerText = `${favCount} ${favCount === 1 ? 'song' : 'songs'}`;
+                if (offEl) offEl.innerText = offCount > 0 ? `${offCount} saved` : 'On device';
+            } catch(e) {}
+
             if (topList && (!homeTopTracks.length || force)) {
                 topList.innerHTML = Array(4).fill(`
                     <div class="music-song-row" style="opacity:0.5;">
@@ -17157,12 +18083,10 @@ function checkAndShowHolidayBanner(viewId) {
 
             if (pickedList && (!homePickedTracks.length || force)) {
                 pickedList.innerHTML = Array(4).fill(`
-                    <div class="music-song-row" style="opacity:0.5;">
-                        <div style="width:48px; height:48px; border-radius:10px; background:rgba(255,255,255,0.08); margin-right:12px; flex-shrink:0;"></div>
-                        <div style="flex:1;">
-                            <div style="height:14px; width:55%; background:rgba(255,255,255,0.08); border-radius:4px; margin-bottom:6px;"></div>
-                            <div style="height:11px; width:35%; background:rgba(255,255,255,0.05); border-radius:4px;"></div>
-                        </div>
+                    <div class="music-picked-card" style="opacity:0.45;">
+                        <div class="music-picked-cover"></div>
+                        <div style="height:12px; width:78%; background:rgba(255,255,255,0.09); border-radius:4px; margin-bottom:5px;"></div>
+                        <div style="height:10px; width:52%; background:rgba(255,255,255,0.05); border-radius:4px;"></div>
                     </div>
                 `).join('');
             }
@@ -17253,21 +18177,46 @@ function checkAndShowHolidayBanner(viewId) {
                 return;
             }
 
+            const cacheRef = type === 'homeTop' ? 'homeTopTracks' : (type === 'homePicked' ? 'homePickedTracks' : 'chartsTracksCache');
             let html = '';
+            if (type === 'homePicked') {
+                tracks.forEach((t, i) => {
+                    const cover = t.cover_url || (t.has_cover ? `${BACKEND_URL}/api/music/cover/${t.id}.jpg` : 'images/app-icon.svg');
+                    const songTitle = escapeHtml(t.title || 'Untitled');
+                    const songArtist = escapeHtml(t.artist || 'SRM Hub');
+                    html += `
+                        <div class="music-picked-card" onclick="playTrackFromList('homePicked', ${i})">
+                            <div class="music-picked-cover">
+                                <img src="${cover}" onerror="this.src='images/app-icon.svg'" alt="${songTitle}">
+                                <div class="music-picked-play">
+                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="margin-left:1px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                                </div>
+                            </div>
+                            <div class="music-playlist-dive-title">${songTitle}</div>
+                            <div class="music-playlist-dive-sub">${songArtist}</div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+                return;
+            }
+
             tracks.forEach((t, i) => {
                 const cover = t.cover_url || (t.has_cover ? `${BACKEND_URL}/api/music/cover/${t.id}.jpg` : 'images/app-icon.svg');
                 const songTitle = escapeHtml(t.title || 'Untitled');
                 const songArtist = escapeHtml(t.artist || 'SRM Hub');
                 const isCurrentPlaying = (currentPlaylist && currentPlaylist[currentTrackIndex]?.id === t.id && isPlaying);
+                const rankBadge = (type === 'homeTop' || type === 'charts') ? `<span class="music-rank-num">${i + 1}</span>` : '';
 
                 html += `
                     <div class="music-song-row ${isCurrentPlaying ? 'playing' : ''}" onclick="playTrackFromList('${type}', ${i})">
+                        ${rankBadge}
                         <img src="${cover}" class="music-song-thumb" onerror="this.src='images/app-icon.svg'" alt="">
                         <div class="music-song-info">
                             <div class="music-song-title">${songTitle}</div>
                             <div class="music-song-artist">${songArtist}</div>
                         </div>
-                        <button type="button" class="music-song-dots" onclick="event.stopPropagation(); openAppleMusicActionSheet(${type === 'homeTop' ? 'homeTopTracks' : (type === 'homePicked' ? 'homePickedTracks' : 'chartsTracksCache')}[${i}])" title="Options">
+                        <button type="button" class="music-song-dots" onclick="event.stopPropagation(); openAppleMusicActionSheet(${cacheRef}[${i}])" title="Options">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                                 <circle cx="12" cy="5" r="2"></circle>
                                 <circle cx="12" cy="12" r="2"></circle>
@@ -17346,16 +18295,24 @@ function checkAndShowHolidayBanner(viewId) {
 
         function renderPlaylistsToDiveInto(container) {
             if (!container) return;
+            const DIVE_GRADS = [
+                'linear-gradient(135deg, #4338ca 0%, #db2777 100%)',
+                'linear-gradient(135deg, #b45309 0%, #dc2626 100%)',
+                'linear-gradient(135deg, #0f766e 0%, #2563eb 100%)',
+                'linear-gradient(135deg, #7e22ce 0%, #be185d 100%)',
+                'linear-gradient(135deg, #047857 0%, #0284c7 100%)',
+                'linear-gradient(135deg, #be123c 0%, #4f46e5 100%)'
+            ];
             let html = '';
-            DIVE_PLAYLISTS.forEach((d) => {
+            DIVE_PLAYLISTS.forEach((d, idx) => {
                 html += `
                     <div class="music-playlist-dive-card" onclick="playDivePlaylist('${(d.curated_id || d.query).replace(/'/g, "\\'")}', '${d.title.replace(/'/g, "\\'")}', '${d.curated_id || ''}')">
-                        <div class="music-playlist-dive-cover">
-                            <img class="music-playlist-dive-img" src="${d.image}" alt="${escapeHtml(d.title)}" loading="lazy" onerror="this.src='images/app-icon.svg'">
-                            <div class="music-playlist-dive-overlay">
+                        <div class="music-playlist-dive-cover" style="background:${DIVE_GRADS[idx % DIVE_GRADS.length]};">
+                            <img class="music-playlist-dive-img" src="${d.image}" alt="${escapeHtml(d.title)}" onerror="this.style.opacity='0'">
+                            <div class="music-playlist-dive-overlay" style="background:linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.12) 48%, rgba(0,0,0,0.78) 100%);">
                                 <span class="music-playlist-dive-tag">${d.tag}</span>
                                 <div class="music-playlist-dive-play">
-                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#000"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="#000" style="margin-left:1px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                                 </div>
                             </div>
                         </div>
@@ -17549,14 +18506,37 @@ function checkAndShowHolidayBanner(viewId) {
             const artistsCarousel = document.getElementById('top-artists-carousel');
             const justReleasedList = document.getElementById('charts-just-released-list');
 
+            const cName = currentMusicCountryName || 'India';
+            const isIndia = currentMusicCountry === 'IN';
+            const CHART_GRADS = [
+                'linear-gradient(135deg, #991b1b 0%, #4338ca 100%)',
+                'linear-gradient(135deg, #be185d 0%, #7c3aed 100%)',
+                'linear-gradient(135deg, #0f766e 0%, #1d4ed8 100%)',
+                'linear-gradient(135deg, #b45309 0%, #9f1239 100%)'
+            ];
+            const dynamicCharts = currentChartsSubTab === 'podcasts'
+                ? [
+                    { title: `Top Podcasts - ${cName}`, sub: 'Shows & Talk', query: 'hindi stories podcast talk audio', header: 'TOP SHOWS', curated_id: '' },
+                    { title: 'Late Night Unplugged', sub: 'Sessions', query: 'acoustic unplugged hindi arijit atif', header: 'UNPLUGGED', curated_id: '' },
+                    { title: 'Lo-Fi Study Beats', sub: 'Focus Mix', query: 'lofi hindi focus study chill beats', header: 'FOCUS MIX', curated_id: '' },
+                    { title: 'Desi Comedy & Riffs', sub: 'Audio Mix', query: 'indi pop chill acoustic sessions', header: 'CHILL AUDIO', curated_id: '' }
+                ]
+                : CHARTS_COLLECTIONS.map(c => ({
+                    ...c,
+                    title: c.title.replace('United States', cName),
+                    query: c.title.includes('Global') ? c.query : `${cName} ${c.header.toLowerCase()} songs`
+                }));
+
             if (chartsCarousel) {
-                chartsCarousel.innerHTML = CHARTS_COLLECTIONS.map(c => `
+                chartsCarousel.innerHTML = dynamicCharts.map((c, idx) => `
                     <div class="charts-card" onclick="playDivePlaylist('${c.query.replace(/'/g, "\\'")}', '${c.title.replace(/'/g, "\\'")}', '${c.curated_id || ''}')">
-                        <div class="charts-card-cover">
-                            <img src="${c.image}" style="width:100%; height:100%; object-fit:cover; position:absolute; inset:0;" alt="${escapeHtml(c.title)}" onerror="this.src='images/app-icon.svg'">
-                            <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(185,28,28,0.25) 60%, rgba(0,0,0,0.5) 100%); padding:12px; display:flex; flex-direction:column; justify-content:space-between;">
-                                <div style="font-size:11px; font-weight:900; letter-spacing:0.5px; line-height:1.2; text-transform:uppercase; color:#fff;">${c.header}</div>
-                                <div style="margin-top:auto; font-size:9px; color:rgba(255,255,255,0.7); text-transform:uppercase; font-weight:700;">${currentMusicCountryName}</div>
+                        <div class="charts-card-cover" style="background:${CHART_GRADS[idx % CHART_GRADS.length]};">
+                            ${c.image ? `<img src="${c.image}" style="width:100%; height:100%; object-fit:cover; position:absolute; inset:0; opacity:0.62;" alt="${escapeHtml(c.title)}" onerror="this.style.display='none'">` : ''}
+                            <div style="position:absolute; inset:0; background:linear-gradient(160deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.78) 100%); padding:12px; display:flex; flex-direction:column; justify-content:space-between;">
+                                <div style="font-size:11.5px; font-weight:900; letter-spacing:0.5px; line-height:1.25; text-transform:uppercase; color:#fff;">${c.header}</div>
+                                <div style="margin-top:auto; display:inline-flex; align-items:center; gap:5px; font-size:9px; color:rgba(255,255,255,0.88); text-transform:uppercase; font-weight:800; letter-spacing:0.6px;">
+                                    <span style="width:6px;height:6px;border-radius:50%;background:#10b981;"></span>${escapeHtml(cName)}
+                                </div>
                             </div>
                         </div>
                         <div class="charts-card-title">${escapeHtml(c.title)}</div>
@@ -17565,14 +18545,28 @@ function checkAndShowHolidayBanner(viewId) {
                 `).join('');
             }
 
+            const genreItems = isIndia
+                ? [
+                    { title: 'Bollywood & Desi', sub: 'Chart', query: 'top 50 bollywood desi hits', grad: 'linear-gradient(135deg, #ec4899 0%, #7c3aed 100%)', text: 'BOLLYWOOD' },
+                    { title: 'Desi Hip-Hop', sub: 'Chart', query: 'top desi hip hop rap india', grad: 'linear-gradient(135deg, #059669 0%, #0d9488 100%)', text: 'DESI HIP-HOP' },
+                    { title: 'Punjabi 101', sub: 'Chart', query: 'top punjabi songs karan aujla diljit', grad: 'linear-gradient(135deg, #f97316 0%, #db2777 100%)', text: 'PUNJABI 101' },
+                    { title: 'South & Tollywood', sub: 'Chart', query: 'top tamil telugu songs anirudh thaman', grad: 'linear-gradient(135deg, #2563eb 0%, #7c3aed 100%)', text: 'SOUTH HITS' },
+                    { title: 'Indie India', sub: 'Chart', query: 'indie india anuv jain prateek kuhad', grad: 'linear-gradient(135deg, #0891b2 0%, #4f46e5 100%)', text: 'INDIE INDIA' }
+                ]
+                : GENRES_COLLECTIONS.map(g => ({
+                    ...g,
+                    grad: g.tint && g.tint.includes('124, 58, 237') ? 'linear-gradient(135deg,#7c3aed,#ec4899)' : (g.tint && g.tint.includes('30, 41, 59') ? 'linear-gradient(135deg,#334155,#0f172a)' : (g.tint && g.tint.includes('236, 72, 153') ? 'linear-gradient(135deg,#ec4899,#f43f5e)' : 'linear-gradient(135deg,#059669,#2563eb)'))
+                }));
+
             if (genresCarousel) {
-                genresCarousel.innerHTML = GENRES_COLLECTIONS.map(g => `
+                genresCarousel.innerHTML = genreItems.map(g => `
                     <div class="charts-card" onclick="playDivePlaylist('${g.query.replace(/'/g, "\\'")}', '${g.title.replace(/'/g, "\\'")}')">
-                        <div class="charts-card-cover">
-                            <img src="${g.image}" style="width:100%; height:100%; object-fit:cover; position:absolute; inset:0;" alt="${escapeHtml(g.title)}" onerror="this.src='images/app-icon.svg'">
-                            <div style="position:absolute; inset:0; background:${g.tint}; padding:10px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
-                                <div style="font-size:14px; font-weight:900; letter-spacing:0.5px; color:#fff;">${g.text}</div>
-                                <div style="font-size:9px; color:rgba(255,255,255,0.85); margin-top:6px; font-weight:700;">${currentMusicCountryName.toUpperCase()}</div>
+                        <div class="charts-card-cover" style="background:${g.grad};">
+                            <div style="position:absolute; right:-18px; bottom:-18px; width:82px; height:82px; border-radius:50%; background:rgba(255,255,255,0.14); border:10px solid rgba(255,255,255,0.08);"></div>
+                            <div style="position:relative; z-index:2; height:100%; padding:12px; display:flex; flex-direction:column; justify-content:space-between; box-sizing:border-box;">
+                                <span style="align-self:flex-start; font-size:9px; font-weight:800; letter-spacing:0.8px; color:rgba(255,255,255,0.9); background:rgba(0,0,0,0.28); padding:3px 7px; border-radius:6px;">TOP 50</span>
+                                <div style="font-size:15px; font-weight:900; letter-spacing:0.3px; color:#fff; line-height:1.15; text-shadow:0 2px 10px rgba(0,0,0,0.35);">${g.text}</div>
+                                <div style="font-size:9px; color:rgba(255,255,255,0.82); font-weight:700; letter-spacing:0.6px;">${cName.toUpperCase()}</div>
                             </div>
                         </div>
                         <div class="charts-card-title">${escapeHtml(g.title)}</div>
@@ -17584,7 +18578,7 @@ function checkAndShowHolidayBanner(viewId) {
             if (artistsCarousel) {
                 artistsCarousel.innerHTML = TOP_ARTISTS.map(a => `
                     <div class="charts-artist-item" onclick="playDivePlaylist('${a.query.replace(/'/g, "\\'")}', '${a.name.replace(/'/g, "\\'")}')">
-                        <img src="${a.img}" class="charts-artist-avatar" onerror="this.src='images/app-icon.svg'" alt="${escapeHtml(a.name)}" loading="lazy">
+                        <img src="${a.img}" class="charts-artist-avatar" onerror="this.src='images/app-icon.svg'" alt="${escapeHtml(a.name)}">
                         <div class="charts-artist-name">${escapeHtml(a.name)}</div>
                         <div class="charts-artist-sub">${escapeHtml(a.sub)}</div>
                     </div>
@@ -17596,6 +18590,8 @@ function checkAndShowHolidayBanner(viewId) {
                     let fetchUrl = `${BACKEND_URL}/api/music/trending?country=${currentMusicCountry}&category=top&n=15&t=${Date.now()}`;
                     if (currentChartsSubTab === 'spotify') {
                         fetchUrl = `${BACKEND_URL}/api/music/curated?id=37i9dQZF1DXcBWIGoYBM5M`;
+                    } else if (currentChartsSubTab === 'podcasts') {
+                        fetchUrl = `${BACKEND_URL}/api/music/trending?country=${currentMusicCountry}&category=picked&seed_artists=${encodeURIComponent('Anuv Jain,Prateek Kuhad,AR Rahman')}&n=10&t=${Date.now()}`;
                     }
                     const res = await fetch(fetchUrl);
                     const data = await res.json();
@@ -17888,7 +18884,6 @@ function checkAndShowHolidayBanner(viewId) {
             if (!input || !panel) return;
             if (!input.value || input.value.trim().length === 0) {
                 renderSearchHistory();
-                panel.style.display = 'block';
                 if (resultsPanel) resultsPanel.style.display = 'none';
             }
         }
@@ -17897,14 +18892,16 @@ function checkAndShowHolidayBanner(viewId) {
             const clearBtn = document.getElementById('music-search-clear-btn');
             const historyPanel = document.getElementById('music-search-history-panel');
             const resultsPanel = document.getElementById('music-search-results-panel');
+            const browseSec = document.getElementById('levyra-search-browse-section');
             if (clearBtn) clearBtn.style.display = val.length > 0 ? 'flex' : 'none';
 
             if (!val || val.trim().length === 0) {
                 if (resultsPanel) resultsPanel.style.display = 'none';
+                if (browseSec) browseSec.style.display = 'block';
                 renderSearchHistory();
-                if (historyPanel) historyPanel.style.display = 'block';
                 return;
             }
+            if (browseSec) browseSec.style.display = 'none';
 
             if (historyPanel) historyPanel.style.display = 'none';
             if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
@@ -17925,7 +18922,46 @@ function checkAndShowHolidayBanner(viewId) {
 
         function closeSearchResults() {
             const resultsPanel = document.getElementById('music-search-results-panel');
+            const browseSec = document.getElementById('levyra-search-browse-section');
             if (resultsPanel) resultsPanel.style.display = 'none';
+            if (browseSec) browseSec.style.display = 'block';
+        }
+
+        function ensureSearchArtistsPopulated() {
+            const row = document.getElementById('levyra-search-artists-row');
+            if (!row) return;
+            const artists = [];
+            const seen = new Set();
+            const recent = (window.userMusicLibrary && window.userMusicLibrary.recently_played) || [];
+            recent.forEach(t => {
+                if (!t || !t.artist) return;
+                const name = t.artist.split(/[,/&]/)[0].trim();
+                if (name.length > 2 && !seen.has(name.toLowerCase())) {
+                    seen.add(name.toLowerCase());
+                    const matched = (typeof TOP_ARTISTS !== 'undefined') ? TOP_ARTISTS.find(a => a.name.toLowerCase() === name.toLowerCase()) : null;
+                    artists.push({
+                        name,
+                        query: matched ? matched.query : name,
+                        img: (matched && matched.img) || t.cover_url || 'images/app-icon.svg'
+                    });
+                }
+            });
+            if (typeof TOP_ARTISTS !== 'undefined') {
+                TOP_ARTISTS.forEach(a => {
+                    if (artists.length < 8 && !seen.has(a.name.toLowerCase())) {
+                        seen.add(a.name.toLowerCase());
+                        artists.push(a);
+                    }
+                });
+            }
+            row.innerHTML = artists.slice(0, 8).map(a => `
+                <div class="levyra-orbit-card" onclick="selectSearchHistoryQuery('${(a.query || a.name).replace(/'/g, "\\'")}')">
+                    <div class="levyra-orbit-avatar-wrap">
+                        <img src="${a.img}" class="levyra-orbit-avatar" onerror="this.src='images/app-icon.svg'" alt="${escapeHtml(a.name)}">
+                    </div>
+                    <div class="levyra-orbit-name">${escapeHtml(a.name)}</div>
+                </div>
+            `).join('');
         }
 
         function renderSearchHistory() {
@@ -17991,7 +19027,9 @@ function checkAndShowHolidayBanner(viewId) {
             const resultsPanel = document.getElementById('music-search-results-panel');
             const resultsList = document.getElementById('music-search-results-list');
             const historyPanel = document.getElementById('music-search-history-panel');
+            const browseSec = document.getElementById('levyra-search-browse-section');
             if (historyPanel) historyPanel.style.display = 'none';
+            if (browseSec) browseSec.style.display = 'none';
 
             if (!resultsPanel || !resultsList) return;
             resultsPanel.style.display = 'block';
@@ -18403,6 +19441,8 @@ function checkAndShowHolidayBanner(viewId) {
             if (!list) return;
 
             const tracks = userMusicLibrary.recently_played || [];
+            const clearHistBtn = document.getElementById('library-history-clear-btn');
+            if (clearHistBtn) clearHistBtn.style.display = tracks.length > 0 ? 'flex' : 'none';
             if (tracks.length === 0) {
                 list.innerHTML = `<div style="text-align:center; color:rgba(255,255,255,0.4); padding:30px 10px; font-size:12px;">No listening history yet. Start listening to build your history!</div>`;
                 return;
@@ -19176,6 +20216,7 @@ function checkAndShowHolidayBanner(viewId) {
         async function loadMusicList(forceRefresh = false) {
             updateLevyraGreeting();
             syncUserMusicLibraryWithPortal();
+            if (typeof ensureSearchArtistsPopulated === 'function') ensureSearchArtistsPopulated();
             loadHomeData(forceRefresh);
             switchLevyraDock('home');
         }
@@ -19671,38 +20712,28 @@ function checkAndShowHolidayBanner(viewId) {
                 return;
             }
             
-            // Cycle theme on each app load (0 = Iron Man, 1 = F1, 2 = Spider-Man, 3 = Batman)
+            // Cycle theme on each app load across all 7 hero presets
             if (window.currentSessionThemeIdx === undefined) {
                 let themeIdx = parseInt(localStorage.getItem('themeIdx') || '0');
                 themeIdx = (themeIdx + 1) % 7;
                 localStorage.setItem('themeIdx', themeIdx.toString());
                 window.currentSessionThemeIdx = themeIdx;
             }
-            
-            if (window.currentSessionThemeIdx === 0) {
-                idCard.dataset.theme = 'ironman';
-                if (themeArt) {
-                    themeArt.className = 'id-theme-art anim-ironman-entry';
-                    themeArt.innerHTML = '<img class="id-theme-img-ironman" src="images/themes/ironman.webp" alt="Iron Man">';
-                }
-            } else if (window.currentSessionThemeIdx === 1) {
-                idCard.dataset.theme = 'f1';
-                if (themeArt) {
-                    themeArt.className = 'id-theme-art anim-f1-entry';
-                    themeArt.innerHTML = '<img class="id-theme-img-f1" src="images/themes/f1_ferrari.png" alt="Ferrari F1">';
-                }
-            } else if (window.currentSessionThemeIdx === 2) {
-                idCard.dataset.theme = 'spiderman';
-                if (themeArt) {
-                    themeArt.className = 'id-theme-art anim-spidey-entry';
-                    themeArt.innerHTML = '<img class="id-theme-img-spidey" src="images/themes/spiderman.png" alt="Spider-Man">';
-                }
-            } else {
-                idCard.dataset.theme = 'batman';
-                if (themeArt) {
-                    themeArt.className = 'id-theme-art anim-batman-entry';
-                    themeArt.innerHTML = '<img class="id-theme-img-batman" src="images/themes/batman.webp" alt="Batman">';
-                }
+
+            const HERO_THEMES = [
+                { key: 'ironman', anim: 'anim-ironman-entry', html: '<img class="id-theme-img-ironman" src="images/themes/ironman.webp" alt="Iron Man">' },
+                { key: 'f1', anim: 'anim-f1-entry', html: '<img class="id-theme-img-f1" src="images/themes/f1_ferrari.png" alt="Ferrari F1">' },
+                { key: 'spiderman', anim: 'anim-spidey-entry', html: '<img class="id-theme-img-spidey" src="images/themes/spiderman.png" alt="Spider-Man">' },
+                { key: 'batman', anim: 'anim-batman-entry', html: '<img class="id-theme-img-batman" src="images/themes/batman.webp" alt="Batman">' },
+                { key: 'naruto', anim: '', html: '<img class="id-theme-img-naruto" src="images/themes/naruto.webp" alt="Naruto">' },
+                { key: 'groot', anim: '', html: '<img class="id-theme-img-groot" src="images/themes/groot.webp" alt="Groot">' },
+                { key: 'optimus', anim: 'anim-optimus-entry', html: '<img class="id-theme-img-optimus-truck" src="images/themes/optimus_truck.webp" alt="Optimus Truck"><img class="id-theme-img-optimus-robot" src="images/themes/optimus_robot.webp" alt="Optimus Prime">' }
+            ];
+            const hero = HERO_THEMES[window.currentSessionThemeIdx % HERO_THEMES.length];
+            idCard.dataset.theme = hero.key;
+            if (themeArt) {
+                themeArt.className = hero.anim ? ('id-theme-art ' + hero.anim) : 'id-theme-art';
+                themeArt.innerHTML = hero.html;
             }
         }
 
@@ -24541,13 +25572,8 @@ function predictDateRangeUI() {
         }
         
         function checkAndShowAdPopup() {
-            if (!sessionStorage.getItem('gta6ThemeBannerShown_v116')) {
-                const popup = document.getElementById('ad-popup');
-                if (popup) {
-                    popup.style.display = 'flex';
-                    sessionStorage.setItem('gta6ThemeBannerShown_v116', 'true');
-                }
-            }
+            // Disabled obsolete v116 banner hijack on startup; themes live in Theme Studio
+            return;
         }
         // ================= SOUND & HAPTICS ENGINE =================
         // Strict Rule: UI sound effects are STRICTLY MUTED inside Music Lounge or when music is playing!
@@ -25022,6 +26048,7 @@ function predictDateRangeUI() {
         function openThemesModal() {
             const modal = document.getElementById('themes-modal');
             if (!modal) return;
+            if (typeof closeAdPopup === 'function') closeAdPopup();
             preloadGta5IntroAudio();
             if (typeof ensureGta6PreloadVideo === 'function') ensureGta6PreloadVideo(true);
             updateThemesModalUI();
@@ -25892,8 +26919,32 @@ function predictDateRangeUI() {
             }
         }
 
+        function updateDefaultRatioHud(t = null) {
+            const statusPill = document.getElementById('default-ratio-status');
+            const dayOrderPill = document.getElementById('default-ratio-dayorder');
+            const creditsPill = document.getElementById('default-ratio-credits');
+            const clockPill = document.getElementById('default-ratio-clock');
+            if (!statusPill && !dayOrderPill && !creditsPill && !clockPill) return;
+
+            const data = t || getLiveThemeTelemetry();
+            if (clockPill) clockPill.innerText = `${data.hh}:${data.mm}`;
+            if (creditsPill) creditsPill.innerText = data.credits ? `${data.credits} CR` : '-- CR';
+            if (dayOrderPill) dayOrderPill.innerText = data.dayOrderLabel || 'CAMPUS LIVE';
+            if (statusPill) {
+                if (!isNaN(data.pctVal)) {
+                    const isLow = data.pctVal < 75;
+                    statusPill.innerText = isLow ? `LOW • ${data.pctVal.toFixed(1)}%` : `ON TRACK • ${data.pctVal.toFixed(1)}%`;
+                    statusPill.className = `ratio-hud-pill ${isLow ? 'status-warn' : 'status-ok'}`;
+                } else {
+                    statusPill.innerText = 'SYNC READY';
+                    statusPill.className = 'ratio-hud-pill status-ok';
+                }
+            }
+        }
+
         function updateGta6HudBar() {
             const t = getLiveThemeTelemetry();
+            updateDefaultRatioHud(t);
             updateNothingHudBar(t);
             updateMotorsportHudBar(t);
 
@@ -26146,7 +27197,7 @@ function predictDateRangeUI() {
             bar.classList.add('active');
             _quickSwitchTimer = setTimeout(() => {
                 bar.classList.remove('active');
-            }, 300);
+            }, 420);
         }
 
         function initUiThemeSystem() {
@@ -26176,6 +27227,7 @@ function predictDateRangeUI() {
             if (active === 'gta6') updateGta6HudBar();
             else if (active === 'nothing') updateNothingHudBar();
             else if (active === 'motorsport') updateMotorsportHudBar();
+            else updateDefaultRatioHud();
         }, 30000);
     </script>
 </body>
