@@ -136,7 +136,7 @@
     <link rel="icon" id="dynamic-favicon" type="image/svg+xml" href="images/app-icon.svg">
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Chakra+Petch:wght@500;600;700&family=Doto:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;600&family=Space+Mono:wght@400;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Chakra+Petch:wght@500;600;700&family=Doto:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;600&family=Orbitron:wght@600;700;800;900&family=Space+Mono:wght@400;700&display=swap"
         rel="stylesheet">
     <script>
         (function() {
@@ -146,6 +146,8 @@
                     document.documentElement.classList.add('theme-gta6');
                 } else if (t === 'nothing') {
                     document.documentElement.classList.add('theme-nothing');
+                } else if (t === 'motorsport') {
+                    document.documentElement.classList.add('theme-motorsport');
                 }
             } catch (e) {}
         })();
@@ -5629,9 +5631,113 @@
             box-shadow: 0 0 16px rgba(255, 255, 255, 0.35);
         }
 
+        /* Motorsport Card Preview Scene */
+        .theme-choice-card[data-theme-id="motorsport"]:hover {
+            border-color: rgba(56, 189, 248, 0.72);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85), 0 0 22px rgba(239, 35, 60, 0.24);
+        }
+
+        .theme-choice-card[data-theme-id="motorsport"].is-active {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 1px rgba(239, 35, 60, 0.65), 0 14px 40px rgba(0, 0, 0, 0.9), 0 0 24px rgba(56, 189, 248, 0.3);
+        }
+
+        .theme-preview-motorsport {
+            background:
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 4px, transparent 4px 8px),
+                repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 0 4px, transparent 4px 8px),
+                linear-gradient(145deg, #0b0c10 0%, #161922 55%, #0c0d12 100%);
+        }
+
+        .theme-preview-motorsport-stripes {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg,
+                transparent 0 58%,
+                rgba(56, 189, 248, 0.32) 58% 61.5%,
+                rgba(29, 78, 216, 0.36) 61.5% 64.5%,
+                rgba(239, 35, 60, 0.42) 64.5% 68%,
+                transparent 68% 100%);
+            pointer-events: none;
+        }
+
+        .theme-preview-motorsport-dial {
+            position: absolute;
+            right: 18px;
+            top: 56%;
+            transform: translateY(-50%);
+            width: 78px;
+            height: 78px;
+            pointer-events: none;
+            opacity: 0.92;
+        }
+
+        .theme-preview-motorsport-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-family: 'Orbitron', 'Chakra Petch', sans-serif;
+            font-size: 8.5px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(11, 12, 16, 0.9);
+            color: #f8fafc;
+            border: 1px solid rgba(56, 189, 248, 0.48);
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            z-index: 2;
+        }
+
+        .theme-preview-motorsport-tag::before {
+            content: '';
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #ef233c;
+            box-shadow: 0 0 8px #ef233c;
+        }
+
+        .theme-choice-card[data-theme-id="motorsport"] .theme-card-name {
+            font-family: 'Orbitron', 'Chakra Petch', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 800;
+            letter-spacing: 1.1px;
+            background: linear-gradient(90deg, #ffffff 0%, #bae6fd 65%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .theme-choice-card[data-theme-id="motorsport"] .theme-feature-chip {
+            font-family: 'Chakra Petch', monospace;
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #e2e8f0;
+        }
+
+        .theme-choice-card[data-theme-id="motorsport"] .theme-action-status {
+            font-family: 'Orbitron', 'Chakra Petch', sans-serif;
+            font-size: 9.5px;
+            background: rgba(56, 189, 248, 0.12);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.38);
+        }
+
+        .theme-choice-card[data-theme-id="motorsport"].is-active .theme-action-status {
+            background: linear-gradient(135deg, #0284c7, #ef233c);
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+        }
+
         /* Enhanced Themes Modal Shell & Hover Holographic Sheen */
         .themes-modal-card {
-            max-width: 920px;
+            max-width: 740px;
             max-height: calc(100vh - 28px);
             max-height: calc(100dvh - 28px);
             overflow-y: auto;
@@ -5640,10 +5746,30 @@
             box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.14);
         }
 
-        @media (min-width: 820px) {
+        @media (min-width: 720px) {
             .themes-modal-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
+        }
+
+        body.theme-motorsport .themes-modal-card {
+            background:
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0 4px, transparent 4px 8px),
+                linear-gradient(160deg, rgba(12, 14, 18, 0.97), rgba(20, 24, 32, 0.96)) !important;
+            border: 1.5px solid rgba(56, 189, 248, 0.36) !important;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.94), 0 0 36px rgba(56, 189, 248, 0.16) !important;
+        }
+
+        body.theme-motorsport .themes-modal-card::before {
+            background: linear-gradient(90deg, transparent, #38bdf8 30%, #ffffff 50%, #ef233c 70%, transparent);
+        }
+
+        body.theme-motorsport .themes-modal-close-main {
+            font-family: 'Orbitron', 'Chakra Petch', sans-serif !important;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: rgba(56, 189, 248, 0.08) !important;
+            border: 1px solid rgba(56, 189, 248, 0.28) !important;
         }
 
         .themes-modal-card::before {
@@ -8242,6 +8368,16 @@
             border: 1px solid rgba(255, 255, 255, 0.2) !important;
         }
 
+        body.theme-nothing .holiday-banner {
+            background: #0c0c0f !important;
+            border: 1px dashed rgba(255, 255, 255, 0.28) !important;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72) !important;
+        }
+        body.theme-nothing .holiday-banner h3 {
+            font-family: 'Doto', 'Space Mono', monospace !important;
+            color: #ffffff !important;
+        }
+
         body.theme-nothing .footer {
             border-top: 1px dashed rgba(255, 255, 255, 0.16);
         }
@@ -8286,6 +8422,949 @@
                 padding: 3px 8px;
             }
         }
+
+        /* =====================================================================
+           MOTORSPORT CARBON COCKPIT (CHRONOGRAPH EDITION) — body.theme-motorsport
+           ===================================================================== */
+        html.theme-motorsport,
+        body.theme-motorsport,
+        body.theme-motorsport.light-mode {
+            --primary: #38bdf8;
+            --primary-glow: rgba(56, 189, 248, 0.35);
+            --moto-red: #ef233c;
+            --moto-blue: #38bdf8;
+            --moto-green: #10b981;
+            --moto-amber: #fbbf24;
+            --bg-start: #090a0d;
+            --bg-end: #101218;
+            --card-bg: rgba(16, 18, 24, 0.9);
+            --nav-bg: rgba(10, 12, 16, 0.94);
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --glass: rgba(18, 21, 28, 0.86);
+            --glass-border: rgba(255, 255, 255, 0.13);
+            --shadow: rgba(0, 0, 0, 0.85);
+            --splash-bg: #090a0d;
+            --danger: #ef233c;
+            --success: #10b981;
+            --accent: #0f172a;
+            --accent-hover: #1e293b;
+            background-color: #090a0d !important;
+            background:
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.018) 0 5px, transparent 5px 10px),
+                repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.018) 0 5px, transparent 5px 10px),
+                radial-gradient(circle at 86% 10%, rgba(56, 189, 248, 0.11), transparent 44%),
+                radial-gradient(circle at 12% 90%, rgba(239, 35, 60, 0.12), transparent 46%),
+                linear-gradient(170deg, #07080b 0%, #0e1016 55%, #090b0f 100%) !important;
+            background-attachment: fixed !important;
+            color: #f8fafc !important;
+        }
+
+        body.theme-motorsport #global-ambient-orbs {
+            display: none !important;
+        }
+
+        body.theme-motorsport #main-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Background Chronograph Dial Watermark */
+        #motorsport-atmosphere-layer {
+            display: none;
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        body.theme-motorsport #motorsport-atmosphere-layer {
+            display: block;
+        }
+
+        .motorsport-bg-dial {
+            position: fixed;
+            right: -85px;
+            top: 26px;
+            width: min(58vw, 520px);
+            height: auto;
+            opacity: 0.095;
+        }
+
+        .motorsport-bg-stripes {
+            position: fixed;
+            left: -40px;
+            bottom: -30px;
+            width: 340px;
+            height: 220px;
+            background: linear-gradient(135deg,
+                transparent 0 42%,
+                rgba(56, 189, 248, 0.24) 42% 45%,
+                rgba(29, 78, 216, 0.22) 45% 47%,
+                rgba(239, 35, 60, 0.28) 47% 50%,
+                transparent 50% 100%);
+            opacity: 0.5;
+        }
+
+        /* Motorsport 0.95s Cockpit Ignition Overlay */
+        #motorsport-transition-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            background:
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.022) 0 5px, transparent 5px 10px),
+                repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.022) 0 5px, transparent 5px 10px),
+                #08090c;
+            opacity: 0;
+            transition: opacity 0.14s ease-out;
+        }
+
+        #motorsport-transition-overlay.active {
+            opacity: 1;
+        }
+
+        .motorsport-boot-shift-leds {
+            display: flex;
+            gap: 10px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: #101218;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .motorsport-boot-shift-leds span {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: motoLedIgnite 0.72s ease forwards;
+        }
+
+        .motorsport-boot-shift-leds span:nth-child(1) { background: #10b981; animation-delay: 0.04s; }
+        .motorsport-boot-shift-leds span:nth-child(2) { background: #10b981; animation-delay: 0.12s; }
+        .motorsport-boot-shift-leds span:nth-child(3) { background: #38bdf8; animation-delay: 0.2s; }
+        .motorsport-boot-shift-leds span:nth-child(4) { background: #ef233c; animation-delay: 0.28s; }
+        .motorsport-boot-shift-leds span:nth-child(5) { background: #ef233c; animation-delay: 0.36s; }
+
+        @keyframes motoLedIgnite {
+            0% { opacity: 0.2; transform: scale(0.9); box-shadow: none; }
+            100% { opacity: 1; transform: scale(1.1); box-shadow: 0 0 12px currentColor; }
+        }
+
+        .motorsport-boot-dial {
+            width: 118px;
+            height: 118px;
+        }
+
+        .motorsport-boot-dial .needle {
+            transform-origin: 80px 80px;
+            animation: motoNeedleSweep 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes motoNeedleSweep {
+            0% { transform: rotate(-125deg); }
+            55% { transform: rotate(125deg); }
+            100% { transform: rotate(-35deg); }
+        }
+
+        .motorsport-boot-title {
+            font-family: 'Orbitron', 'Chakra Petch', sans-serif;
+            font-size: 1.38rem;
+            font-weight: 800;
+            letter-spacing: 3.5px;
+            color: #ffffff;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .motorsport-boot-sub {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .motorsport-boot-sub::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #38bdf8;
+            box-shadow: 0 0 10px #38bdf8;
+        }
+
+        /* Fast 0.28s Aero Racing-Stripe Switch Streak */
+        #motorsport-switch-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            z-index: 999990;
+            pointer-events: none;
+            display: none;
+            background: transparent;
+        }
+
+        #motorsport-switch-overlay.active {
+            display: block;
+        }
+
+        #motorsport-switch-overlay::after {
+            content: '';
+            display: block;
+            width: 42%;
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, transparent, #38bdf8 28%, #ffffff 50%, #ef233c 72%, transparent);
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.8), 0 0 12px rgba(239, 35, 60, 0.5);
+            animation: motoSwitchStreak 0.28s ease-out forwards;
+        }
+
+        @keyframes motoSwitchStreak {
+            0% { transform: translateX(-45%); opacity: 0.35; }
+            50% { transform: translateX(65%); opacity: 1; }
+            100% { transform: translateX(240%); opacity: 0; }
+        }
+
+        /* Brand Header -> Forged Carbon Chronograph Emblem */
+        body.theme-motorsport #main-hub-brand-header {
+            background:
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 4px, transparent 4px 8px),
+                linear-gradient(135deg, #101218, #191d26);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-left: 3px solid #38bdf8;
+            border-right: 3px solid #ef233c;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            padding: 8px 16px 8px 10px;
+            border-radius: 16px;
+            width: fit-content;
+            max-width: calc(100% - 76px);
+            margin-bottom: 12px !important;
+        }
+
+        body.theme-motorsport #main-hub-brand-header img {
+            border-radius: 10px !important;
+            border: 1px solid rgba(56, 189, 248, 0.48);
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.26) !important;
+        }
+
+        body.theme-motorsport #main-hub-brand-header h1 {
+            font-family: 'Orbitron', 'Chakra Petch', sans-serif !important;
+            font-size: 1.24rem !important;
+            font-weight: 800 !important;
+            letter-spacing: 1.8px !important;
+            background: linear-gradient(90deg, #ffffff 0%, #e2e8f0 60%, #7dd3fc 100%) !important;
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        body.theme-motorsport #main-hub-brand-header h1 span {
+            color: #ef233c !important;
+            -webkit-text-fill-color: #ef233c !important;
+        }
+
+        body.theme-motorsport #main-hub-brand-header h1::after {
+            content: 'GT';
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #0284c7, #ef233c);
+            color: #ffffff;
+            -webkit-text-fill-color: #ffffff;
+            margin-left: 2px;
+        }
+
+        /* Steering Wheel Multi-Function Telemetry HUD Strip */
+        #motorsport-hud-bar {
+            display: none;
+        }
+
+        body.theme-motorsport #motorsport-hud-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background:
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0 4px, transparent 4px 8px),
+                linear-gradient(90deg, #0d0f14, #151922, #0d0f14);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-top: 2px solid #38bdf8;
+            border-bottom: 2px solid rgba(239, 35, 60, 0.72);
+            border-radius: 16px;
+            padding: 9px 14px;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+        }
+
+        body.theme-motorsport.in-music-lounge #motorsport-hud-bar,
+        body.theme-motorsport.in-movies-hub #motorsport-hud-bar {
+            display: none !important;
+        }
+
+        .motorsport-hud-group {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .motorsport-shift-leds {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .motorsport-shift-leds .led {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+            transition: all 0.25s;
+        }
+
+        .motorsport-shift-leds .led.lit-g { background: #10b981; box-shadow: 0 0 8px #10b981; }
+        .motorsport-shift-leds .led.lit-b { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
+        .motorsport-shift-leds .led.lit-r { background: #ef233c; box-shadow: 0 0 8px #ef233c; }
+
+        .motorsport-hud-chip {
+            font-family: 'Chakra Petch', 'Space Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.85px;
+            text-transform: uppercase;
+            font-variant-numeric: tabular-nums;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            color: #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .motorsport-hud-chip.flag-green {
+            color: #34d399;
+            background: rgba(16, 185, 129, 0.12);
+            border-color: rgba(16, 185, 129, 0.48);
+        }
+
+        .motorsport-hud-chip.flag-green::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 8px #10b981;
+        }
+
+        .motorsport-hud-chip.flag-pit {
+            color: #fda4af;
+            background: rgba(239, 35, 60, 0.18);
+            border-color: rgba(239, 35, 60, 0.65);
+        }
+
+        .motorsport-hud-chip.flag-pit::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ef233c;
+            animation: motoPitBlink 0.75s ease-in-out infinite;
+        }
+
+        .motorsport-hud-chip.pts {
+            color: #fbbf24;
+            border-color: rgba(251, 191, 36, 0.42);
+            background: rgba(251, 191, 36, 0.09);
+        }
+
+        .motorsport-hud-chip.lapclock {
+            font-family: 'Orbitron', monospace;
+            font-size: 10.5px;
+            color: #7dd3fc;
+            border-color: rgba(56, 189, 248, 0.35);
+            background: rgba(56, 189, 248, 0.08);
+        }
+
+        @keyframes motoPitBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Top-Right 3-Dots & Menu */
+        body.theme-motorsport .main-fab {
+            background: linear-gradient(145deg, #13161e, #0c0e13);
+            border: 1.5px solid rgba(56, 189, 248, 0.45);
+            color: #ffffff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+        }
+
+        body.theme-motorsport .main-fab.active {
+            background: linear-gradient(135deg, #0284c7, #ef233c);
+            border-color: #ffffff;
+            box-shadow: 0 0 22px rgba(56, 189, 248, 0.55);
+        }
+
+        body.theme-motorsport .fab-menu {
+            background: #0d0f14;
+            border: 1px solid rgba(56, 189, 248, 0.32);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+        }
+
+        body.theme-motorsport .fab-item {
+            font-family: 'Chakra Petch', sans-serif;
+            border-left: 2px solid transparent;
+        }
+
+        body.theme-motorsport .fab-item:hover {
+            background: rgba(56, 189, 248, 0.12);
+            border-left-color: #ef233c;
+        }
+
+        body.theme-motorsport .fab-theme-pill {
+            background: linear-gradient(135deg, #0284c7, #ef233c) !important;
+            color: #ffffff !important;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Navigation Dock -> GT Steering Pod */
+        body.theme-motorsport .app-nav {
+            background: rgba(11, 13, 18, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(56, 189, 248, 0.25);
+        }
+
+        body.theme-motorsport .nav-item {
+            color: #94a3b8;
+            font-family: 'Chakra Petch', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            border-radius: 14px;
+            border: 1px solid transparent;
+        }
+
+        body.theme-motorsport .nav-item.active {
+            color: #ffffff !important;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(239, 35, 60, 0.18)) !important;
+            border-color: rgba(56, 189, 248, 0.5) !important;
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.24) !important;
+        }
+
+        body.theme-motorsport .nav-item.active svg {
+            stroke: #38bdf8 !important;
+            filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.85)) !important;
+        }
+
+        /* Student ID Card -> Forged Carbon Racing License */
+        body.theme-motorsport .id-card {
+            background: #0d0f14;
+            border: 1.5px solid rgba(56, 189, 248, 0.42);
+            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.88), 0 8px 26px rgba(56, 189, 248, 0.16);
+        }
+
+        body.theme-motorsport .id-card[data-theme="motorsport"]::after,
+        body.theme-motorsport .id-card::after {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(29, 78, 216, 0.24), rgba(239, 35, 60, 0.32)) !important;
+            opacity: 0.72 !important;
+            filter: blur(22px) !important;
+        }
+
+        body.theme-motorsport .id-card::before {
+            background:
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 4px, transparent 4px 8px),
+                repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 0 4px, transparent 4px 8px),
+                linear-gradient(128deg, rgba(16, 19, 26, 0.92) 0%, rgba(24, 30, 42, 0.88) 58%, rgba(239, 35, 60, 0.16) 100%) !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.18) !important;
+            border-bottom-color: rgba(239, 35, 60, 0.55) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+        }
+
+        body.theme-motorsport .id-avatar.story-ring {
+            background: linear-gradient(#0d0f14, #0d0f14) padding-box, linear-gradient(135deg, #38bdf8, #ffffff, #ef233c) border-box;
+        }
+
+        body.theme-motorsport .id-name {
+            font-family: 'Orbitron', 'Chakra Petch', sans-serif;
+            letter-spacing: 1.4px;
+            font-size: 1.32rem;
+            color: #ffffff;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+        }
+
+        body.theme-motorsport .id-reg {
+            font-family: 'Space Mono', monospace;
+            color: #7dd3fc;
+            opacity: 1;
+            letter-spacing: 1.1px;
+        }
+
+        body.theme-motorsport .id-reg::after {
+            content: '  // FIA GT LICENSE';
+            font-size: 0.7em;
+            color: #ef233c;
+            font-weight: 700;
+        }
+
+        body.theme-motorsport .id-details {
+            max-width: calc(100% - 120px);
+            font-family: 'Chakra Petch', sans-serif;
+        }
+
+        body.theme-motorsport .id-details span svg {
+            stroke: #38bdf8;
+        }
+
+        body.theme-motorsport .id-theme-art {
+            position: absolute !important;
+            right: 20px !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            z-index: 2 !important;
+            pointer-events: none;
+        }
+
+        .id-theme-motorsport-badge {
+            width: 116px;
+            height: 116px;
+            filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.85));
+        }
+
+        @media (max-width: 480px) {
+            body.theme-motorsport .id-details {
+                max-width: calc(100% - 92px);
+            }
+            body.theme-motorsport .id-reg::after {
+                content: '';
+            }
+            body.theme-motorsport .id-theme-art {
+                right: 12px !important;
+                top: 56% !important;
+            }
+            .id-theme-motorsport-badge {
+                width: 84px;
+                height: 84px;
+            }
+        }
+
+        /* Stats Bar -> 3-Gauge Instrument Cluster */
+        body.theme-motorsport .stats-bar {
+            background:
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0 4px, transparent 4px 8px),
+                linear-gradient(145deg, #10131a, #0b0d12);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.theme-motorsport .stats-bar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #10b981 0%, #38bdf8 50%, #ef233c 100%);
+        }
+
+        body.theme-motorsport .stat-box {
+            position: relative;
+            padding-bottom: 11px;
+            border-right: 1px solid rgba(255, 255, 255, 0.09);
+        }
+        body.theme-motorsport .stat-box:last-child { border-right: none; }
+
+        body.theme-motorsport .stat-box::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 24%;
+            right: 24%;
+            height: 4px;
+            border-radius: 99px;
+            background: repeating-linear-gradient(90deg, #10b981 0 12px, transparent 12px 15px);
+        }
+        body.theme-motorsport .stat-box:nth-child(2)::after {
+            background: repeating-linear-gradient(90deg, #38bdf8 0 12px, transparent 12px 15px);
+        }
+        body.theme-motorsport .stat-box:nth-child(3)::after {
+            background: repeating-linear-gradient(90deg, #ef233c 0 12px, transparent 12px 15px);
+        }
+
+        body.theme-motorsport .stat-val {
+            font-family: 'Orbitron', 'Chakra Petch', sans-serif !important;
+            font-weight: 800 !important;
+            font-size: 1.56rem;
+        }
+        body.theme-motorsport .stat-val.green { color: #34d399; }
+        body.theme-motorsport .stat-val.blue { color: #38bdf8; }
+        body.theme-motorsport .stat-val.orange { color: #ef233c; }
+
+        body.theme-motorsport .stat-label {
+            font-family: 'Chakra Petch', sans-serif;
+            letter-spacing: 1.2px;
+            color: #94a3b8;
+        }
+
+        /* Section Titles & Gallery Headers */
+        body.theme-motorsport .section-title,
+        body.theme-motorsport .gallery-title {
+            font-family: 'Orbitron', 'Chakra Petch', sans-serif !important;
+            letter-spacing: 1.6px !important;
+            background: linear-gradient(90deg, #ffffff 0%, #bae6fd 62%, #38bdf8 100%) !important;
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            text-transform: uppercase;
+        }
+
+        body.theme-motorsport .section-title::before {
+            content: '// ';
+            color: #ef233c;
+            -webkit-text-fill-color: #ef233c;
+        }
+
+        /* Quick Actions -> Carbon Cockpit Toggle Switches */
+        body.theme-motorsport .action-card {
+            background:
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.018) 0 4px, transparent 4px 8px),
+                linear-gradient(145deg, #10131a, #0b0d12) !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+            position: relative;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease !important;
+        }
+
+        body.theme-motorsport .action-card::after {
+            content: '';
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #38bdf8;
+            opacity: 0.45;
+            transition: all 0.22s;
+        }
+
+        body.theme-motorsport .action-card:nth-child(even)::after {
+            background: #ef233c;
+        }
+
+        body.theme-motorsport .action-card:hover {
+            transform: translateY(-3px) !important;
+            border-color: rgba(56, 189, 248, 0.65) !important;
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.85), 0 0 18px rgba(56, 189, 248, 0.18) !important;
+        }
+
+        body.theme-motorsport .action-card:hover::after {
+            opacity: 1;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        body.theme-motorsport .action-card .action-icon {
+            background: rgba(56, 189, 248, 0.1) !important;
+            border: 1px solid rgba(56, 189, 248, 0.35) !important;
+            color: #38bdf8 !important;
+        }
+
+        body.theme-motorsport .action-card:nth-child(even) .action-icon {
+            background: rgba(239, 35, 60, 0.12) !important;
+            border-color: rgba(239, 35, 60, 0.42) !important;
+            color: #fb7185 !important;
+        }
+
+        body.theme-motorsport .action-card .action-icon svg {
+            stroke: currentColor !important;
+        }
+
+        body.theme-motorsport .action-card .action-title {
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        body.theme-motorsport .action-card .action-sub {
+            color: #94a3b8;
+        }
+
+        /* Attendance, Marks, Calendar, Timetable & Icon Fallbacks */
+        body.theme-motorsport i.fas {
+            font-style: normal !important;
+            font-family: 'Segoe UI Symbol', 'Apple Symbols', sans-serif !important;
+            line-height: 1;
+        }
+        body.theme-motorsport i.fas.fa-user-check::before { content: '\2713'; font-weight: 900; font-size: 13px; color: #38bdf8; }
+        body.theme-motorsport i.fas.fa-trophy::before { content: '\2605'; font-size: 13px; color: #fbbf24; }
+        body.theme-motorsport i.fas.fa-chart-line::before { content: '\25C8'; font-size: 13px; color: #38bdf8; }
+        body.theme-motorsport i.fas.fa-calculator::before { content: '\229E'; font-size: 14px; color: #ef233c; }
+
+        body.theme-motorsport #attendance-view .icon-btn,
+        body.theme-motorsport #marks-view .icon-btn,
+        body.theme-motorsport #calendar-view .view-header .icon-btn {
+            background: #11141c !important;
+            border: 1px solid rgba(56, 189, 248, 0.4) !important;
+            color: #7dd3fc !important;
+            font-family: 'Chakra Petch', sans-serif;
+        }
+
+        body.theme-motorsport #attendance-view .icon-btn:hover,
+        body.theme-motorsport #marks-view .icon-btn:hover,
+        body.theme-motorsport #calendar-view .view-header .icon-btn:hover {
+            border-color: #ef233c !important;
+            color: #ffffff !important;
+        }
+
+        body.theme-motorsport #attendance-list > .glass-card:first-child,
+        body.theme-motorsport #marks-list > .glass-card:first-child {
+            background:
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.022) 0 5px, transparent 5px 10px),
+                linear-gradient(135deg, #0d1321 0%, #152238 56%, #450a1e 100%) !important;
+            border: 1.5px solid rgba(56, 189, 248, 0.42) !important;
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.85) !important;
+        }
+
+        body.theme-motorsport #attendance-list > .glass-card:first-child button,
+        body.theme-motorsport #marks-list > .glass-card:first-child button {
+            background: rgba(9, 12, 18, 0.65) !important;
+            border: 1px solid rgba(56, 189, 248, 0.42) !important;
+            color: #ffffff !important;
+            font-family: 'Chakra Petch', sans-serif !important;
+        }
+
+        body.theme-motorsport #attendance-list > div:nth-child(2) > span,
+        body.theme-motorsport #marks-list > div:nth-child(2) > span {
+            font-family: 'Orbitron', sans-serif !important;
+            color: #38bdf8 !important;
+            letter-spacing: 3px !important;
+        }
+
+        body.theme-motorsport #attendance-list > div:nth-child(2) > div,
+        body.theme-motorsport #marks-list > div:nth-child(2) > div {
+            background: linear-gradient(90deg, #38bdf8, #ef233c, transparent) !important;
+        }
+
+        body.theme-motorsport #attendance-list > .glass-card:not(:first-child),
+        body.theme-motorsport #marks-list > .glass-card:not(:first-child) {
+            background: linear-gradient(145deg, #10131a, #0b0d12) !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            border-left: 3.5px solid #38bdf8 !important;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72) !important;
+        }
+
+        /* Calendar & Timetable */
+        body.theme-motorsport .calendar-glass-container {
+            background:
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.018) 0 5px, transparent 5px 10px),
+                #0d1016 !important;
+            border: 1.5px solid rgba(56, 189, 248, 0.3) !important;
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.85) !important;
+        }
+
+        body.theme-motorsport .calendar-glass-container > div[style*="filter: blur"] {
+            display: none !important;
+        }
+
+        body.theme-motorsport .cal-header {
+            font-family: 'Orbitron', sans-serif !important;
+            font-size: 0.7rem;
+            color: #38bdf8 !important;
+        }
+
+        body.theme-motorsport .cal-day {
+            background: rgba(255, 255, 255, 0.03) !important;
+            border: 1px solid rgba(255, 255, 255, 0.09) !important;
+            box-shadow: none !important;
+        }
+
+        body.theme-motorsport .cal-day.planner-day-order {
+            border-color: rgba(56, 189, 248, 0.42) !important;
+            box-shadow: none !important;
+        }
+
+        body.theme-motorsport .cal-day.today {
+            background: linear-gradient(135deg, #0284c7, #ef233c) !important;
+            color: #ffffff !important;
+            border-color: #ffffff !important;
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.45) !important;
+        }
+
+        body.theme-motorsport .cal-day.planner-holiday {
+            border-color: #ef233c !important;
+            background: rgba(239, 35, 60, 0.16) !important;
+        }
+
+        body.theme-motorsport .day-btn,
+        body.theme-motorsport .tab-btn {
+            background: #10131a !important;
+            border: 1px solid rgba(255, 255, 255, 0.16) !important;
+            color: #94a3b8 !important;
+            font-family: 'Chakra Petch', sans-serif !important;
+        }
+
+        body.theme-motorsport .day-btn.active,
+        body.theme-motorsport .tab-btn.active {
+            background: linear-gradient(135deg, #0284c7, #ef233c) !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.35) !important;
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.32) !important;
+        }
+
+        body.theme-motorsport .tt-card {
+            background: linear-gradient(145deg, #10131a, #0b0d12) !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72) !important;
+        }
+
+        body.theme-motorsport .tt-card::before {
+            background: linear-gradient(180deg, #38bdf8, #0284c7);
+            width: 4.5px;
+        }
+
+        body.theme-motorsport .tt-lab-card::before {
+            background: linear-gradient(180deg, #ef233c, #fb7185);
+        }
+
+        body.theme-motorsport .tt-time {
+            color: #7dd3fc !important;
+            font-family: 'Space Mono', monospace;
+        }
+
+        body.theme-motorsport .active-badge {
+            background: #10b981 !important;
+            color: #04130d !important;
+            font-family: 'Chakra Petch', monospace;
+        }
+
+        body.theme-motorsport .image-card,
+        body.theme-motorsport .sync-confirm-card,
+        body.theme-motorsport .sync-modal-content,
+        body.theme-motorsport .modal-content,
+        body.theme-motorsport .music-upload-modal,
+        body.theme-motorsport #cal-event-details,
+        body.theme-motorsport #class-chat-history,
+        body.theme-motorsport .liquid-glass,
+        body.theme-motorsport #pwa-install-bottom-bar {
+            background: #0e1016 !important;
+            border: 1px solid rgba(56, 189, 248, 0.28) !important;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.85) !important;
+        }
+
+        body.theme-motorsport .btn-primary {
+            background: linear-gradient(135deg, #0284c7, #ef233c) !important;
+            color: #ffffff !important;
+            font-family: 'Orbitron', sans-serif !important;
+        }
+
+        body.theme-motorsport .back-btn {
+            background: #10131a !important;
+            border: 1px solid rgba(56, 189, 248, 0.35) !important;
+            color: #7dd3fc !important;
+            font-family: 'Chakra Petch', sans-serif !important;
+        }
+
+        /* Music Lounge -> GT Cockpit Audio Skin */
+        body.theme-motorsport #music-view {
+            --levyra-canvas-dark: #090a0d;
+            --levyra-border: rgba(56, 189, 248, 0.24);
+            --levyra-border-hover: rgba(239, 35, 60, 0.5);
+            background: linear-gradient(180deg, #08090c 0%, #10131b 100%) !important;
+        }
+
+        body.theme-motorsport #music-screen-title::before {
+            content: 'GT AUDIO • ';
+            color: #38bdf8;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.84rem;
+            letter-spacing: 1.5px;
+        }
+
+        body.theme-motorsport .levyra-bottom-dock,
+        body.theme-motorsport .music-player-bar {
+            background: rgba(12, 14, 19, 0.94) !important;
+            border: 1px solid rgba(56, 189, 248, 0.3) !important;
+        }
+
+        body.theme-motorsport .holiday-banner {
+            background:
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0 5px, transparent 5px 10px),
+                linear-gradient(135deg, #10141e, #1a1019) !important;
+            border: 1px solid rgba(56, 189, 248, 0.4) !important;
+            border-left: 3.5px solid #ef233c !important;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7) !important;
+        }
+        body.theme-motorsport .holiday-banner h3 {
+            font-family: 'Orbitron', 'Chakra Petch', sans-serif !important;
+            color: #7dd3fc !important;
+        }
+
+        body.theme-motorsport .footer {
+            border-top: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        body.theme-motorsport .view-counter-box {
+            background: #0e1016;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            width: fit-content;
+            margin: 0 auto 14px auto;
+        }
+
+        body.theme-motorsport .developer-credit strong {
+            color: #38bdf8;
+        }
+
+        body.theme-motorsport ::selection {
+            background: rgba(239, 35, 60, 0.45);
+            color: #ffffff;
+        }
+
+        body.theme-motorsport::-webkit-scrollbar {
+            width: 8px;
+        }
+        body.theme-motorsport::-webkit-scrollbar-track {
+            background: #090a0d;
+        }
+        body.theme-motorsport::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #38bdf8, #ef233c);
+            border-radius: 99px;
+        }
+
+        @media (max-width: 520px) {
+            body.theme-motorsport #motorsport-hud-bar {
+                padding: 8px 10px;
+                gap: 6px;
+                margin-bottom: 16px;
+            }
+            body.theme-motorsport .motorsport-hud-chip {
+                font-size: 9.5px;
+                padding: 3px 8px;
+            }
+        }
     </style>
 </head>
 
@@ -8295,6 +9374,8 @@
             document.body.classList.add('theme-gta6');
         } else if (document.documentElement.classList.contains('theme-nothing')) {
             document.body.classList.add('theme-nothing');
+        } else if (document.documentElement.classList.contains('theme-motorsport')) {
+            document.body.classList.add('theme-motorsport');
         }
     </script>
 
@@ -8308,6 +9389,18 @@
             <circle cx="200" cy="360" r="6" fill="#d71921"/>
         </svg>
         <div class="nothing-bg-corner-dot"></div>
+    </div>
+
+    <!-- Motorsport Carbon Cockpit Global Atmosphere Layer (visible ONLY in theme-motorsport) -->
+    <div id="motorsport-atmosphere-layer" aria-hidden="true">
+        <svg class="motorsport-bg-dial" viewBox="0 0 400 400" fill="none">
+            <circle cx="200" cy="200" r="156" stroke="#ffffff" stroke-width="2" stroke-dasharray="4 10"/>
+            <path d="M 88 292 A 144 144 0 1 1 312 292" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+            <path d="M 294 94 A 144 144 0 0 1 338 232" stroke="#ef233c" stroke-width="9" stroke-linecap="round"/>
+            <line x1="200" y1="200" x2="294" y2="114" stroke="#ef233c" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="200" cy="200" r="14" stroke="#ffffff" stroke-width="3"/>
+        </svg>
+        <div class="motorsport-bg-stripes"></div>
     </div>
 
     <!-- GTA 6 (Vice City / Leonida) Global Atmosphere Layer (visible ONLY in theme-gta6) -->
@@ -8449,6 +9542,25 @@
 
     <!-- Nothing OS 0.28s Minimalist Switch Light-Bar -->
     <div id="nothing-switch-overlay" aria-hidden="true"></div>
+
+    <!-- Motorsport 0.95s Cockpit Ignition Overlay -->
+    <div id="motorsport-transition-overlay" aria-hidden="true">
+        <div class="motorsport-boot-shift-leds" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <svg class="motorsport-boot-dial" viewBox="0 0 160 160" fill="none">
+            <path d="M 30 116 A 62 62 0 1 1 130 116" stroke="rgba(255,255,255,0.22)" stroke-width="6" stroke-linecap="round"/>
+            <path d="M 30 116 A 62 62 0 0 1 80 18" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+            <path d="M 114 28 A 62 62 0 0 1 138 98" stroke="#ef233c" stroke-width="7" stroke-linecap="round"/>
+            <line class="needle" x1="80" y1="80" x2="80" y2="28" stroke="#ef233c" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="80" cy="80" r="8" fill="#181b22" stroke="#ffffff" stroke-width="2.5"/>
+        </svg>
+        <h2 class="motorsport-boot-title">CHRONO // GT</h2>
+        <div class="motorsport-boot-sub">ENGAGING CARBON COCKPIT TELEMETRY</div>
+    </div>
+
+    <!-- Motorsport 0.28s Aero Racing-Stripe Switch Streak -->
+    <div id="motorsport-switch-overlay" aria-hidden="true"></div>
 
     <!-- THEMES PICKER MODAL -->
     <div id="themes-modal" class="depth-blur-overlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:25500; justify-content:center; align-items:center;" onclick="if(event.target===this) closeThemesModal()">
@@ -8599,6 +9711,46 @@
                                 <span class="theme-swatch-dot" style="background:#d71921;"></span>
                             </div>
                             <span class="theme-action-status" id="theme-status-nothing">Enter OS</span>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Card 4: Motorsport Carbon Cockpit (Chronograph Edition) -->
+                <button type="button" id="theme-card-motorsport" class="theme-choice-card" data-theme-id="motorsport" onclick="selectUiTheme('motorsport')">
+                    <div class="theme-preview-banner theme-preview-motorsport">
+                        <div class="theme-preview-motorsport-stripes"></div>
+                        <svg class="theme-preview-motorsport-dial" viewBox="0 0 140 140" fill="none">
+                            <path d="M 28 102 A 54 54 0 1 1 112 102" stroke="rgba(255,255,255,0.22)" stroke-width="4.5" stroke-linecap="round"/>
+                            <path d="M 22 86 A 52 52 0 0 1 70 18" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round"/>
+                            <path d="M 98 28 A 52 52 0 0 1 118 86" stroke="#ef233c" stroke-width="6" stroke-linecap="round"/>
+                            <line x1="70" y1="70" x2="104" y2="42" stroke="#ef233c" stroke-width="4" stroke-linecap="round"/>
+                            <circle cx="70" cy="70" r="6" fill="#181b22" stroke="#ffffff" stroke-width="2"/>
+                        </svg>
+                        <span class="theme-preview-motorsport-tag">Chrono • GT</span>
+                        <div class="theme-card-logo-badge" style="border-color:rgba(56,189,248,0.52); box-shadow:0 8px 22px rgba(0,0,0,0.85);">
+                            <img src="images/themes/motorsport-logo.svg" alt="Motorsport Carbon Logo">
+                        </div>
+                    </div>
+                    <div class="theme-card-body">
+                        <div class="theme-card-title-row">
+                            <h4 class="theme-card-name">Motorsport</h4>
+                            <span class="theme-badge-pill" style="background:rgba(56,189,248,0.14); color:#7dd3fc; border:1px solid rgba(56,189,248,0.4);">Chronograph</span>
+                        </div>
+                        <p class="theme-card-desc">Forged carbon cockpit UI, GT shift-LED HUD, racing stripes &amp; GT Audio lounge.</p>
+                        <div class="theme-feature-pills">
+                            <span class="theme-feature-chip">Carbon UI</span>
+                            <span class="theme-feature-chip">Shift HUD</span>
+                            <span class="theme-feature-chip">0.3s Aero</span>
+                            <span class="theme-feature-chip">GT Audio</span>
+                        </div>
+                        <div class="theme-card-footer">
+                            <div class="theme-swatches">
+                                <span class="theme-swatch-dot" style="background:#0a0b0f;"></span>
+                                <span class="theme-swatch-dot" style="background:#38bdf8;"></span>
+                                <span class="theme-swatch-dot" style="background:#ef233c;"></span>
+                                <span class="theme-swatch-dot" style="background:#f8fafc;"></span>
+                            </div>
+                            <span class="theme-action-status" id="theme-status-motorsport">Ignition</span>
                         </div>
                     </div>
                 </button>
@@ -9213,6 +10365,25 @@
             <div class="nothing-hud-group">
                 <span class="nothing-hud-chip" id="nothing-credits-hud">CR --</span>
                 <span class="nothing-hud-chip clock" id="nothing-clock-hud">00:00</span>
+            </div>
+        </div>
+
+        <!-- Motorsport Steering-Wheel Telemetry HUD Strip (visible ONLY in theme-motorsport) -->
+        <div id="motorsport-hud-bar" aria-label="Motorsport Telemetry HUD">
+            <div class="motorsport-hud-group">
+                <div class="motorsport-shift-leds" id="motorsport-shift-leds" title="Shift RPM / Attendance">
+                    <span class="led lit-g"></span>
+                    <span class="led lit-g"></span>
+                    <span class="led lit-b"></span>
+                    <span class="led lit-r"></span>
+                    <span class="led lit-r"></span>
+                </div>
+                <span class="motorsport-hud-chip flag-green" id="motorsport-status-chip">GREEN • 85%</span>
+                <span class="motorsport-hud-chip" id="motorsport-dayorder-hud">SECTOR: FREE</span>
+            </div>
+            <div class="motorsport-hud-group">
+                <span class="motorsport-hud-chip pts" id="motorsport-credits-hud">-- PTS</span>
+                <span class="motorsport-hud-chip lapclock" id="motorsport-clock-hud">00:00</span>
             </div>
         </div>
 
@@ -11157,8 +12328,8 @@
             if (pushToHistory && typeof triggerGta6SwitchClip === 'function') {
                 triggerGta6SwitchClip(prevViewId, viewId);
             }
-            if (pushToHistory && typeof triggerNothingSwitchPulse === 'function') {
-                triggerNothingSwitchPulse(prevViewId, viewId);
+            if (pushToHistory && typeof triggerThemeQuickSwitch === 'function') {
+                triggerThemeQuickSwitch(prevViewId, viewId);
             }
             
             const aiFab = document.getElementById('ai-fab');
@@ -14272,7 +15443,7 @@
         function initApp() {
             try {
                 const _bootTheme = localStorage.getItem('srm_ui_theme');
-                if (_bootTheme !== 'gta6' && _bootTheme !== 'nothing' && localStorage.getItem('srmTheme') === 'light') {
+                if (_bootTheme !== 'gta6' && _bootTheme !== 'nothing' && _bootTheme !== 'motorsport' && localStorage.getItem('srmTheme') === 'light') {
                     document.body.classList.add('light-mode');
                 }
                 if (typeof initUiThemeSystem === 'function') {
@@ -18475,6 +19646,26 @@ function checkAndShowHolidayBanner(viewId) {
                                 <circle cx="104" cy="68" r="3.2"/><circle cx="104" cy="80" r="3.2"/><circle cx="104" cy="92" r="3.2"/><circle cx="104" cy="104" r="3.2"/>
                             </g>
                             <circle cx="144" cy="40" r="6" fill="#d71921"/>
+                        </svg>`;
+                }
+                return;
+            }
+            if (activeCustomTheme === 'motorsport') {
+                idCard.dataset.theme = 'motorsport';
+                if (themeArt) {
+                    themeArt.className = 'id-theme-art';
+                    themeArt.innerHTML = `
+                        <svg class="id-theme-motorsport-badge" viewBox="0 0 180 180" aria-hidden="true">
+                            <polygon points="18,162 56,124 68,136 30,168" fill="#38bdf8" opacity="0.9"/>
+                            <polygon points="36,168 72,132 82,142 54,168" fill="#1d4ed8" opacity="0.9"/>
+                            <polygon points="58,168 88,138 98,148 76,168" fill="#ef233c" opacity="0.95"/>
+                            <path d="M 38 134 A 66 66 0 1 1 142 134" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M 30 116 A 64 64 0 0 1 90 26" fill="none" stroke="#38bdf8" stroke-width="6.5" stroke-linecap="round"/>
+                            <path d="M 128 38 A 64 64 0 0 1 150 116" fill="none" stroke="#ef233c" stroke-width="7.5" stroke-linecap="round"/>
+                            <text x="90" y="90" text-anchor="middle" font-family="Orbitron, Impact, sans-serif" font-size="28" font-weight="900" fill="#ffffff" letter-spacing="2">GT</text>
+                            <text x="90" y="114" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#38bdf8" letter-spacing="2">CHRONO</text>
+                            <line x1="90" y1="92" x2="128" y2="54" stroke="#ef233c" stroke-width="4.5" stroke-linecap="round"/>
+                            <circle cx="90" cy="92" r="7" fill="#11141c" stroke="#ffffff" stroke-width="2"/>
                         </svg>`;
                 }
                 return;
@@ -23807,8 +24998,14 @@ function predictDateRangeUI() {
             setTimeout(initBackgroundPushService, 3500);
         });
 
-        // ================= THEMES & GTA 6 TRANSITION ENGINE =================
+        // ================= THEMES & TRANSITION ENGINE =================
         const UI_THEME_KEY = 'srm_ui_theme';
+        const UI_THEME_META = {
+            default: { themeClass: null, logo: 'images/app-icon.svg', themeColor: '#000000', navColor: '#000000', pill: 'SRM', label: 'Select' },
+            gta6: { themeClass: 'theme-gta6', logo: 'images/themes/gta6-logo.svg', themeColor: '#15052b', navColor: '#090218', pill: 'VI', label: 'Enter Vice City' },
+            nothing: { themeClass: 'theme-nothing', logo: 'images/themes/nothing-logo.svg', themeColor: '#000000', navColor: '#000000', pill: 'OS', label: 'Enter OS' },
+            motorsport: { themeClass: 'theme-motorsport', logo: 'images/themes/motorsport-logo.svg', themeColor: '#090a0d', navColor: '#090a0d', pill: 'GT', label: 'Ignition' }
+        };
         let _gta6TransTimers = [];
         let _gta6TransActive = false;
         let _gta6TransStartTs = 0;
@@ -23816,8 +25013,7 @@ function predictDateRangeUI() {
         function getActiveUiTheme() {
             try {
                 const raw = localStorage.getItem(UI_THEME_KEY);
-                if (raw === 'gta6' || raw === 'nothing') return raw;
-                return 'default';
+                return Object.prototype.hasOwnProperty.call(UI_THEME_META, raw) ? raw : 'default';
             } catch (e) {
                 return 'default';
             }
@@ -23841,21 +25037,15 @@ function predictDateRangeUI() {
 
         function updateThemesModalUI() {
             const active = getActiveUiTheme();
-            const cardDefault = document.getElementById('theme-card-default');
-            const cardGta6 = document.getElementById('theme-card-gta6');
-            const cardNothing = document.getElementById('theme-card-nothing');
-            const statusDefault = document.getElementById('theme-status-default');
-            const statusGta6 = document.getElementById('theme-status-gta6');
-            const statusNothing = document.getElementById('theme-status-nothing');
+            Object.keys(UI_THEME_META).forEach((id) => {
+                const card = document.getElementById(`theme-card-${id}`);
+                const status = document.getElementById(`theme-status-${id}`);
+                const isActive = active === id;
+                if (card) card.classList.toggle('is-active', isActive);
+                if (status) status.innerText = isActive ? 'Active' : UI_THEME_META[id].label;
+            });
             const fabPill = document.getElementById('fab-theme-pill');
-
-            if (cardDefault) cardDefault.classList.toggle('is-active', active === 'default');
-            if (cardGta6) cardGta6.classList.toggle('is-active', active === 'gta6');
-            if (cardNothing) cardNothing.classList.toggle('is-active', active === 'nothing');
-            if (statusDefault) statusDefault.innerText = active === 'default' ? 'Active' : 'Select';
-            if (statusGta6) statusGta6.innerText = active === 'gta6' ? 'Active' : 'Enter Vice City';
-            if (statusNothing) statusNothing.innerText = active === 'nothing' ? 'Active' : 'Enter OS';
-            if (fabPill) fabPill.innerText = active === 'gta6' ? 'VI' : (active === 'nothing' ? 'OS' : 'SRM');
+            if (fabPill) fabPill.innerText = (UI_THEME_META[active] || UI_THEME_META.default).pill;
         }
 
         let _gta5IntroAudioEl = null;
@@ -24469,7 +25659,7 @@ function predictDateRangeUI() {
             }, 1060));
         }
 
-        function playNothingBootChime() {
+        function playThemeToneSequence(freqs, oscType = 'sine', stepSec = 0.085, peakGain = 0.08) {
             try {
                 if (localStorage.getItem('srm_sound_effects') === 'false') return;
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -24478,26 +25668,26 @@ function predictDateRangeUI() {
                 const ctx = window._srmAudioCtx;
                 if (ctx.state === 'suspended') ctx.resume().catch(() => {});
                 const now = ctx.currentTime;
-                [880, 1318.5].forEach((freq, i) => {
+                freqs.forEach((freq, i) => {
                     const osc = ctx.createOscillator();
                     const gain = ctx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(freq, now + i * 0.085);
-                    gain.gain.setValueAtTime(0.0001, now + i * 0.085);
-                    gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.085 + 0.015);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.085 + 0.16);
+                    osc.type = oscType;
+                    osc.frequency.setValueAtTime(freq, now + i * stepSec);
+                    gain.gain.setValueAtTime(0.0001, now + i * stepSec);
+                    gain.gain.exponentialRampToValueAtTime(peakGain, now + i * stepSec + 0.015);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * stepSec + 0.16);
                     osc.connect(gain);
                     gain.connect(ctx.destination);
-                    osc.start(now + i * 0.085);
-                    osc.stop(now + i * 0.085 + 0.18);
+                    osc.start(now + i * stepSec);
+                    osc.stop(now + i * stepSec + 0.18);
                 });
             } catch (e) {}
         }
 
-        function playNothingTransition() {
-            const overlay = document.getElementById('nothing-transition-overlay');
+        function runQuickBootOverlay(overlayId, themeId, freqs, oscType = 'sine', stepSec = 0.085) {
+            const overlay = document.getElementById(overlayId);
             if (!overlay) {
-                applyUiTheme('nothing');
+                applyUiTheme(themeId);
                 return;
             }
             clearGta6TransitionTimers();
@@ -24506,11 +25696,11 @@ function predictDateRangeUI() {
             void overlay.offsetWidth;
             overlay.classList.add('active');
 
-            playNothingBootChime();
+            playThemeToneSequence(freqs, oscType, stepSec);
             if (typeof triggerHaptic === 'function') triggerHaptic('medium');
 
             _gta6TransTimers.push(setTimeout(() => {
-                applyUiTheme('nothing');
+                applyUiTheme(themeId);
             }, 300));
 
             _gta6TransTimers.push(setTimeout(() => {
@@ -24519,74 +25709,61 @@ function predictDateRangeUI() {
             }, 960));
         }
 
+        function playNothingTransition() {
+            runQuickBootOverlay('nothing-transition-overlay', 'nothing', [880, 1318.5], 'sine', 0.085);
+        }
+
+        function playMotorsportTransition() {
+            runQuickBootOverlay('motorsport-transition-overlay', 'motorsport', [440, 587.3, 880], 'triangle', 0.075);
+        }
+
         function selectUiTheme(themeId) {
-            const target = (themeId === 'gta6' || themeId === 'nothing') ? themeId : 'default';
+            const target = Object.prototype.hasOwnProperty.call(UI_THEME_META, themeId) ? themeId : 'default';
             const current = getActiveUiTheme();
             closeThemesModal();
 
             if (target === current) {
-                if (target === 'gta6') {
-                    // Allow replaying the cool GTA 6 transition if user taps GTA 6 card again
-                    playGta6Transition();
-                } else if (target === 'nothing') {
-                    playNothingTransition();
-                } else if (typeof triggerHaptic === 'function') {
-                    triggerHaptic('light');
-                }
+                if (target === 'gta6') playGta6Transition();
+                else if (target === 'nothing') playNothingTransition();
+                else if (target === 'motorsport') playMotorsportTransition();
+                else if (typeof triggerHaptic === 'function') triggerHaptic('light');
                 return;
             }
 
-            if (target === 'gta6') {
-                playGta6Transition();
-            } else if (target === 'nothing') {
-                playNothingTransition();
-            } else {
-                playSrmRestoreTransition();
-            }
+            if (target === 'gta6') playGta6Transition();
+            else if (target === 'nothing') playNothingTransition();
+            else if (target === 'motorsport') playMotorsportTransition();
+            else playSrmRestoreTransition();
         }
 
         function applyUiTheme(themeId) {
-            const normalized = (themeId === 'gta6' || themeId === 'nothing') ? themeId : 'default';
+            const normalized = Object.prototype.hasOwnProperty.call(UI_THEME_META, themeId) ? themeId : 'default';
             try { localStorage.setItem(UI_THEME_KEY, normalized); } catch (e) {}
 
+            const meta = UI_THEME_META[normalized];
             const root = document.documentElement;
             const body = document.body;
             const brandLogo = document.getElementById('main-hub-brand-logo');
             const favicon = document.getElementById('dynamic-favicon');
             const navMeta = document.querySelector('meta[name="navigation-bar-color"]');
 
-            root.classList.remove('theme-gta6', 'theme-nothing');
-            if (body) body.classList.remove('theme-gta6', 'theme-nothing');
+            root.classList.remove('theme-gta6', 'theme-nothing', 'theme-motorsport');
+            if (body) body.classList.remove('theme-gta6', 'theme-nothing', 'theme-motorsport');
 
-            if (normalized === 'gta6') {
-                root.classList.add('theme-gta6');
+            if (meta.themeClass) {
+                root.classList.add(meta.themeClass);
                 if (body) {
-                    body.classList.add('theme-gta6');
+                    body.classList.add(meta.themeClass);
                     body.classList.remove('light-mode');
                 }
-                if (brandLogo) brandLogo.src = 'images/themes/gta6-logo.svg';
-                if (favicon) favicon.href = 'images/themes/gta6-logo.svg';
-                document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', '#15052b'));
-                if (navMeta) navMeta.setAttribute('content', '#090218');
-            } else if (normalized === 'nothing') {
-                root.classList.add('theme-nothing');
-                if (body) {
-                    body.classList.add('theme-nothing');
-                    body.classList.remove('light-mode');
-                }
-                if (brandLogo) brandLogo.src = 'images/themes/nothing-logo.svg';
-                if (favicon) favicon.href = 'images/themes/nothing-logo.svg';
-                document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', '#000000'));
-                if (navMeta) navMeta.setAttribute('content', '#000000');
-            } else {
-                if (body && localStorage.getItem('srmTheme') === 'light') {
-                    body.classList.add('light-mode');
-                }
-                if (brandLogo) brandLogo.src = 'images/app-icon.svg';
-                if (favicon) favicon.href = 'images/app-icon.svg';
-                document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', '#000000'));
-                if (navMeta) navMeta.setAttribute('content', '#000000');
+            } else if (body && localStorage.getItem('srmTheme') === 'light') {
+                body.classList.add('light-mode');
             }
+
+            if (brandLogo) brandLogo.src = meta.logo;
+            if (favicon) favicon.href = meta.logo;
+            document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', meta.themeColor));
+            if (navMeta) navMeta.setAttribute('content', meta.navColor);
 
             if (typeof applyDailyTheme === 'function') applyDailyTheme();
             updateThemesModalUI();
@@ -24670,9 +25847,55 @@ function predictDateRangeUI() {
             }
         }
 
+        function updateMotorsportHudBar(t = null) {
+            const ledsWrap = document.getElementById('motorsport-shift-leds');
+            const statusChip = document.getElementById('motorsport-status-chip');
+            const dayOrderChip = document.getElementById('motorsport-dayorder-hud');
+            const creditsChip = document.getElementById('motorsport-credits-hud');
+            const clockChip = document.getElementById('motorsport-clock-hud');
+            if (!statusChip && !dayOrderChip && !creditsChip && !clockChip) return;
+
+            const data = t || getLiveThemeTelemetry();
+            if (clockChip) clockChip.innerText = `${data.hh}:${data.mm} LAP`;
+            if (creditsChip) creditsChip.innerText = data.credits ? `${data.credits} PTS` : '-- PTS';
+            if (dayOrderChip) {
+                if (data.dayState === 'class' && data.dayOrderLabel) {
+                    dayOrderChip.innerText = data.dayOrderLabel.replace('DAY ORDER ', 'SECTOR DO-');
+                } else {
+                    dayOrderChip.innerText = data.dayOrderLabel || 'SECTOR: FREE';
+                }
+            }
+
+            let litLeds = 5;
+            let isPit = false;
+            if (!isNaN(data.pctVal)) {
+                if (data.pctVal >= 90) litLeds = 5;
+                else if (data.pctVal >= 82) litLeds = 4;
+                else if (data.pctVal >= 75) litLeds = 3;
+                else if (data.pctVal >= 65) { litLeds = 2; isPit = true; }
+                else { litLeds = 1; isPit = true; }
+            }
+            if (statusChip) {
+                if (!isNaN(data.pctVal)) {
+                    statusChip.innerText = isPit ? `PIT • ${data.pctVal.toFixed(0)}%` : `GREEN • ${data.pctVal.toFixed(0)}%`;
+                    statusChip.className = `motorsport-hud-chip ${isPit ? 'flag-pit' : 'flag-green'}`;
+                } else {
+                    statusChip.innerText = 'TRACK READY';
+                    statusChip.className = 'motorsport-hud-chip flag-green';
+                }
+            }
+            if (ledsWrap) {
+                const clsMap = ['lit-g', 'lit-g', 'lit-b', 'lit-r', 'lit-r'];
+                ledsWrap.querySelectorAll('.led').forEach((el, idx) => {
+                    el.className = idx < litLeds ? `led ${clsMap[idx]}` : 'led';
+                });
+            }
+        }
+
         function updateGta6HudBar() {
             const t = getLiveThemeTelemetry();
             updateNothingHudBar(t);
+            updateMotorsportHudBar(t);
 
             const starsWrap = document.getElementById('gta6-wanted-stars');
             const statusChip = document.getElementById('gta6-status-chip');
@@ -24900,18 +26123,28 @@ function predictDateRangeUI() {
             _gta6SwitchTimers.push(setTimeout(() => finishGta6SwitchClip(), 2400));
         }
 
-        let _nothingSwitchTimer = null;
-        function triggerNothingSwitchPulse(prevViewId, nextViewId) {
-            if (!document.body.classList.contains('theme-nothing') || _gta6TransActive) return;
-            if (!prevViewId || prevViewId === nextViewId) return;
+        let _quickSwitchTimer = null;
+        let _activeQuickBarId = null;
+        function triggerThemeQuickSwitch(prevViewId, nextViewId) {
+            if (_gta6TransActive || !prevViewId || prevViewId === nextViewId) return;
             if (!GTA6_SWITCH_VIEWS.has(nextViewId)) return;
-            const bar = document.getElementById('nothing-switch-overlay');
+            let barId = null;
+            if (document.body.classList.contains('theme-nothing')) barId = 'nothing-switch-overlay';
+            else if (document.body.classList.contains('theme-motorsport')) barId = 'motorsport-switch-overlay';
+            if (!barId) return;
+
+            const bar = document.getElementById(barId);
             if (!bar) return;
-            if (_nothingSwitchTimer) clearTimeout(_nothingSwitchTimer);
+            if (_quickSwitchTimer) clearTimeout(_quickSwitchTimer);
+            if (_activeQuickBarId && _activeQuickBarId !== barId) {
+                const prevBar = document.getElementById(_activeQuickBarId);
+                if (prevBar) prevBar.classList.remove('active');
+            }
+            _activeQuickBarId = barId;
             bar.classList.remove('active');
             void bar.offsetWidth;
             bar.classList.add('active');
-            _nothingSwitchTimer = setTimeout(() => {
+            _quickSwitchTimer = setTimeout(() => {
                 bar.classList.remove('active');
             }, 300);
         }
@@ -24942,6 +26175,7 @@ function predictDateRangeUI() {
             const active = getActiveUiTheme();
             if (active === 'gta6') updateGta6HudBar();
             else if (active === 'nothing') updateNothingHudBar();
+            else if (active === 'motorsport') updateMotorsportHudBar();
         }, 30000);
     </script>
 </body>

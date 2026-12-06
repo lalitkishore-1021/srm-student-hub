@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="carbonBase" cx="35%" cy="25%" r="85%">
+      <stop offset="0%" stop-color="#1e222b"/>
+      <stop offset="55%" stop-color="#0d0f13"/>
+      <stop offset="100%" stop-color="#050608"/>
+    </radialGradient>
+    <pattern id="carbonTwill" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#0b0c10"/>
+      <rect width="8" height="8" fill="#14171f"/>
+      <rect x="8" y="8" width="8" height="8" fill="#14171f"/>
+    </pattern>
+    <linearGradient id="gtSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="gtCrimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff3b5c"/>
+      <stop offset="100%" stop-color="#d90429"/>
+    </linearGradient>
+    <clipPath id="motoClip">
+      <rect width="512" height="512" rx="112" ry="112"/>
+    </clipPath>
+    <filter id="cyanSoft" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#38bdf8" flood-opacity="0.65"/>
+    </filter>
+    <filter id="redNeedleGlow" x="-35%" y="-35%" width="170%" height="170%">
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#ef233c" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#motoClip)">
+    <rect width="512" height="512" fill="url(#carbonBase)"/>
+    <rect width="512" height="512" fill="url(#carbonTwill)" opacity="0.72"/>
+
+    <!-- Martini / GT Racing Twin Pinstripes sweeping diagonally -->
+    <g opacity="0.92">
+      <polygon points="32,488 158,362 192,396 66,512" fill="#38bdf8"/>
+      <polygon points="82,512 206,388 228,410 126,512" fill="#1d4ed8"/>
+      <polygon points="136,512 238,410 264,436 188,512" fill="#ef233c"/>
+    </g>
+
+    <!-- Outer Tachometer Chrono Ring -->
+    <circle cx="256" cy="242" r="168" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="4"/>
+    <path d="M 122 342 A 168 168 0 1 1 390 342" fill="none" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round" opacity="0.82"/>
+    <!-- Sky-Blue Sector Arc -->
+    <path d="M 102 288 A 160 160 0 0 1 256 82" fill="none" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" filter="url(#cyanSoft)"/>
+    <!-- Redline Shift Arc -->
+    <path d="M 358 118 A 160 160 0 0 1 412 288" fill="none" stroke="#ef233c" stroke-width="11" stroke-linecap="round" filter="url(#redNeedleGlow)"/>
+
+    <!-- Inner Chronograph Sub-Dial -->
+    <circle cx="256" cy="242" r="118" fill="#090a0d" fill-opacity="0.86" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+
+    <!-- Precision Gauge Ticks -->
+    <g stroke="#e2e8f0" stroke-width="4" stroke-linecap="round">
+      <line x1="256" y1="88" x2="256" y2="112"/>
+      <line x1="172" y1="114" x2="185" y2="134"/>
+      <line x1="116" y1="184" x2="138" y2="195"/>
+      <line x1="116" y1="296" x2="138" y2="286"/>
+      <line x1="340" y1="114" x2="327" y2="134" stroke="#ef233c"/>
+      <line x1="396" y1="184" x2="374" y2="195" stroke="#ef233c"/>
+      <line x1="396" y1="296" x2="374" y2="286" stroke="#ef233c"/>
+    </g>
+
+    <!-- Monogram GT -->
+    <text x="256" y="218" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="78" font-weight="900" letter-spacing="6" fill="url(#gtSilver)">GT</text>
+    <text x="256" y="294" text-anchor="middle" font-family="Consolas, monospace" font-size="22" font-weight="700" letter-spacing="5" fill="#38bdf8">CHRONO</text>
+
+    <!-- Crimson Tachometer Needle -->
+    <g filter="url(#redNeedleGlow)">
+      <line x1="256" y1="242" x2="352" y2="152" stroke="url(#gtCrimson)" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="256" cy="242" r="18" fill="#181b22" stroke="#ffffff" stroke-width="4"/>
+      <circle cx="256" cy="242" r="7" fill="#ef233c"/>
+    </g>
+
+    <!-- Top Shift LED Bar (5 Chrono Shift LEDs) -->
+    <g>
+      <circle cx="204" cy="48" r="7" fill="#10b981"/>
+      <circle cx="230" cy="48" r="7" fill="#10b981"/>
+      <circle cx="256" cy="48" r="7" fill="#38bdf8"/>
+      <circle cx="282" cy="48" r="7" fill="#ef233c"/>
+      <circle cx="308" cy="48" r="7" fill="#ef233c"/>
+    </g>
+  </g>
+
+  <!-- CNC Brushed Metal Outer Bezel -->
+  <rect x="6" y="6" width="500" height="500" rx="106" ry="106" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="5"/>
+</svg>
