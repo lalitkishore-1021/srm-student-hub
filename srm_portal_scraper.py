@@ -365,7 +365,7 @@ class SRMPortalSession:
             print(f"[PORTAL] load_captcha exception: {e}", flush=True)
             return False
 
-    def login_attempt(self, netid: str, password: str, captcha_code: str, *args, **kwargs) -> Dict[str, Any]:
+    def login_attempt(self, netid: str, password: str, captcha_code: str, *args, verify_att: bool = True, **kwargs) -> Dict[str, Any]:
         now_ms = int(time.time() * 1000)
         calc_elapsed = max(0, int((now_ms - (self.load_ms or now_ms)) / 1000))
         elapsed_sec = max(random.randint(3, 5), calc_elapsed)
@@ -429,6 +429,9 @@ class SRMPortalSession:
             or "thegr8loginloader" in body_lower
         ):
             return self._classify_failure(body)
+
+        if not verify_att:
+            return {"ok": True, "att_html": None, "pending_fetch": True}
 
         # Fetch Attendance directly first (POST already lands on HRDMain); fall back to HRD_URL only if needed
         att_html = self.get_attendance_html()
@@ -904,22 +907,24 @@ def fetch_portal_data(username: str, password: str, courses_list: Optional[List[
     last_reason = "auth_failed"
 
     portal = SRMPortalSession(client_ip=client_ip)
+    marks_html = None
+    tt_html = None
+    prof_html = None
+    raw_mark_subjects = []
 
     for attempt in range(1, max_attempts + 1):
         if time.time() - start_ts > 80.0:
             break
-        if attempt >= 3 and attempt % 2 == 1:
-            portal = SRMPortalSession(client_ip=client_ip)
         att_rec = {"attempt": attempt}
         try:
-            loaded = portal.load_captcha() if attempt == 1 or attempt % 2 == 1 else portal.refresh_captcha()
+            loaded = portal.load_captcha() if attempt == 1 else portal.refresh_captcha()
             if not loaded or not portal.captcha_bytes:
                 print(f"[{netid}] [PORTAL] Attempt {attempt} load_captcha failed", flush=True)
                 att_rec["load_captcha"] = False
                 att_rec["last_body"] = (portal.last_body or "")[:300]
                 attempts_history.append(att_rec)
                 portal = SRMPortalSession(client_ip=client_ip)
-                time.sleep(0.25)
+                time.sleep(0.2)
                 continue
             att_rec["load_captcha"] = True
             solved = solve_captcha_bytes(portal.captcha_bytes)
@@ -932,21 +937,64 @@ def fetch_portal_data(username: str, password: str, courses_list: Optional[List[
                 print(f"[{netid}] [PORTAL] Attempt {attempt} solved captcha invalid ('{solved}')", flush=True)
                 att_rec["valid_captcha"] = False
                 attempts_history.append(att_rec)
-                time.sleep(0.2)
+                time.sleep(0.15)
                 continue
 
             print(f"[{netid}] [PORTAL-OCR] Attempt {attempt}/{max_attempts} predicted captcha: '{solved}'", flush=True)
-            res = portal.login_attempt(netid, password, solved, client_telemetry=client_telemetry)
+            res = portal.login_attempt(netid, password, solved, client_telemetry=client_telemetry, verify_att=False)
             att_rec["res"] = res
             att_rec["status"] = portal.last_status
             att_rec["alert"] = getattr(portal, "last_alert", "")
             att_rec["url"] = portal.last_url
             attempts_history.append(att_rec)
             if res.get("ok"):
-                att_html = res.get("att_html")
-                active_portal = portal
-                print(f"[{netid}] [PORTAL] Login succeeded on attempt {attempt} in {time.time() - start_ts:.2f}s!", flush=True)
-                break
+                # Fetch attendance, marks, timetable, and profile ALL concurrently right after POST succeeds
+                with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
+                    f_att = ex.submit(portal.get_attendance_html)
+                    f_marks = ex.submit(portal.get_marks_html)
+                    f_tt = ex.submit(portal.get_timetable_html)
+                    f_prof = ex.submit(portal.get_profile_html)
+
+                    marks_html = f_marks.result()
+                    f_inner = ex.submit(_prefetch_portal_mark_subjects, portal, marks_html)
+                    att_html = f_att.result()
+
+                    # Rare fallback: if ATT_URL needed HRD_URL session init, hit HRD_URL once and re-fetch
+                    if not att_html:
+                        try:
+                            portal.session.get(HRD_URL, headers={"Referer": LOGIN_URL}, timeout=6)
+                            att_html = portal.get_attendance_html()
+                            if att_html and not marks_html:
+                                marks_html = portal.get_marks_html()
+                                f_inner = ex.submit(_prefetch_portal_mark_subjects, portal, marks_html)
+                            if att_html and not tt_html:
+                                tt_html = f_tt.result() or portal.get_timetable_html()
+                            if att_html and not prof_html:
+                                prof_html = f_prof.result() or portal.get_profile_html()
+                        except Exception:
+                            pass
+
+                    if tt_html is None:
+                        tt_html = f_tt.result()
+                    if prof_html is None:
+                        prof_html = f_prof.result()
+                    raw_mark_subjects = f_inner.result()
+
+                if att_html:
+                    active_portal = portal
+                    print(f"[{netid}] [PORTAL] Login & parallel fetch succeeded on attempt {attempt} in {time.time() - start_ts:.2f}s!", flush=True)
+                    break
+
+                # Silent auth rejection detected after ATT_URL check
+                fail_res = portal._classify_failure(portal.last_body or "")
+                last_reason = fail_res.get("reason", "auth_failed")
+                last_fail_msg = fail_res.get("message", "Invalid Student Portal credentials")
+                print(f"[{netid}] [PORTAL] Attempt {attempt} silent auth fail ({last_reason}): {last_fail_msg}", flush=True)
+                if last_reason in ("account_locked", "invalid_credentials_fatal"):
+                    return {"success": False, "error": last_fail_msg, "reason": "invalid_credentials", "attempts": attempts_history}
+                time.sleep(0.2)
+                continue
+
             reason = res.get("reason", "")
             msg = res.get("message", "Invalid Student Portal credentials")
             last_reason = reason
@@ -955,28 +1003,16 @@ def fetch_portal_data(username: str, password: str, courses_list: Optional[List[
             if reason in ("account_locked", "invalid_credentials_fatal"):
                 print(f"[{netid}] [PORTAL] Auth stopped ({reason}): {msg}", flush=True)
                 return {"success": False, "error": msg, "reason": "invalid_credentials", "attempts": attempts_history}
-            time.sleep(0.25)
+            time.sleep(0.2)
         except Exception as e:
             print(f"[{netid}] [PORTAL] Attempt {attempt} error: {e}", flush=True)
             att_rec["error"] = str(e)
             attempts_history.append(att_rec)
             portal = SRMPortalSession(client_ip=client_ip)
-            time.sleep(0.25)
+            time.sleep(0.2)
 
     if not active_portal or not att_html:
         return {"success": False, "error": last_fail_msg, "reason": last_reason, "attempts": attempts_history}
-
-    # Pipeline marks -> inner-marks fetch concurrently while timetable and profile finish downloading
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
-        f_marks = ex.submit(active_portal.get_marks_html)
-        f_tt = ex.submit(active_portal.get_timetable_html)
-        f_prof = ex.submit(active_portal.get_profile_html)
-
-        marks_html = f_marks.result()
-        f_inner = ex.submit(_prefetch_portal_mark_subjects, active_portal, marks_html)
-        tt_html = f_tt.result()
-        prof_html = f_prof.result()
-        raw_mark_subjects = f_inner.result()
 
     timetable, parsed_courses = _parse_portal_timetable_and_courses(tt_html)
     courses_to_use = courses_list or parsed_courses or []
