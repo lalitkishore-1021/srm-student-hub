@@ -1,5 +1,5 @@
 // Change this version number every time you want to force phones to update!
-const CACHE_NAME = 'srm-hub-v139-clean-landing-fast-portal';
+const CACHE_NAME = 'srm-hub-v140-landing-4s-always';
 
 const ASSETS_TO_CACHE = [
     '/',
