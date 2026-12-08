@@ -3008,28 +3008,33 @@
             transform: translateY(1px) scale(0.98);
         }
         .login-mode-switch {
-            background: rgba(168, 85, 247, 0.11);
-            border: 1px solid rgba(192, 132, 252, 0.28);
-            color: #e9d5ff;
-            border-radius: 999px;
+            background: linear-gradient(135deg, #9333ea 0%, #6366f1 100%);
+            border: 1px solid rgba(233, 213, 255, 0.28);
+            color: #ffffff;
+            border-radius: 9999px;
+            font-family: 'Space Grotesk', 'Montserrat', sans-serif;
             font-size: 0.72rem;
-            font-weight: 600;
-            padding: 6px 14px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            padding: 8px 16px;
             margin-top: 2px;
             cursor: pointer;
-            transition: background 0.2s, border-color 0.2s, transform 0.18s;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+            box-shadow: 0 8px 20px rgba(147, 51, 234, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.24);
             max-width: 100%;
             white-space: nowrap;
         }
         .login-mode-switch:hover {
-            background: rgba(168, 85, 247, 0.24);
-            border-color: rgba(216, 180, 254, 0.55);
-            transform: translateY(-1px);
+            transform: translateY(-1px) scale(1.02);
+            box-shadow: 0 12px 26px rgba(147, 51, 234, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+        }
+        .login-mode-switch:active {
+            transform: translateY(1px) scale(0.98);
         }
         .login-mode-switch.is-portal {
-            background: rgba(99, 102, 241, 0.16);
-            border-color: rgba(165, 180, 252, 0.36);
-            color: #c7d2fe;
+            background: linear-gradient(135deg, #6366f1 0%, #9333ea 100%);
+            border-color: rgba(233, 213, 255, 0.32);
+            color: #ffffff;
         }
         @media (max-width: 440px) {
             .login-orb-shell {
@@ -3043,7 +3048,7 @@
             #login-card-box .login-subtext { margin-bottom: 9px; font-size: 0.73rem; }
             #login-card-box .login-input { padding: 10px 38px 10px 36px; font-size: 0.81rem; }
             #login-card-box .login-auth-btn { padding: 11px 18px; font-size: 0.83rem; margin-top: 2px; }
-            .login-mode-switch { font-size: 0.67rem; padding: 5px 11px; margin-top: 1px; }
+            .login-mode-switch { font-size: 0.68rem; padding: 6px 13px; margin-top: 1px; }
             #portal-card-box {
                 padding: 24px 32px 18px;
             }
@@ -10171,7 +10176,7 @@
                         <button class="login-auth-btn" id="login-auth-btn" onclick="startLiveSync()">SIGN IN</button>
 
                         <button type="button" id="login-mode-switch-btn" class="login-mode-switch" onclick="toggleLoginRegulationMode()">
-                            2026+ New Regulation? Use Student Portal &rarr;
+                            2026+ Regulations? Click here
                         </button>
                     </div>
 
@@ -19821,8 +19826,8 @@ function checkAndShowHolidayBanner(viewId) {
             if (switchBtn) {
                 switchBtn.classList.toggle('is-portal', isPortal);
                 switchBtn.innerHTML = isPortal
-                    ? '&larr; Joined before 2026? Use Academia Login'
-                    : '2026+ New Regulation? Use Student Portal &rarr;';
+                    ? '&larr; Joined before 2026? Click here'
+                    : '2026+ Regulations? Click here';
             }
             if (window.loginPenguinCtrl && (!pwdInp || document.activeElement !== pwdInp)) {
                 window.loginPenguinCtrl.syncState(false);
