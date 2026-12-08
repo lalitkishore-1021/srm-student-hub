@@ -115,35 +115,37 @@ def _login_academia_v2(session: requests.Session, clean_user: str, password: str
         'Accept-Language': 'en-US,en;q=0.9',
     }
 
+    encoded_service = urllib.parse.quote(service_url, safe='')
     default_signin = (
-        f'{base_url}/accounts/p/10002227248/signin'
-        '?hide_fp=true&orgtype=40&service_language=en'
+        f'{base_url}/accounts/p/40-10002227248/signin'
+        f'?hide_fp=true&orgtype=40&service_language=en&servicename=ZohoCreator'
+        f'&serviceurl={encoded_service}'
         '&css_url=/49910842/academia-academic-services/downloadPortalCustomCss/login&dcc=true'
     )
     signin_url = default_signin
-    try:
-        r_home = session.get(f'{base_url}/', headers=nav_headers, timeout=15)
-        m_iframe = re.search(r'https://academia\.srmist\.edu\.in/accounts/p/[^\s"\'<>]+signin[^\s"\'<>]*', r_home.text)
-        if m_iframe:
-            signin_url = html.unescape(m_iframe.group(0))
-    except Exception as e1:
-        print(f"[{clean_user}] Academia home fetch retry ({e1})", flush=True)
-        try:
-            r_home = session.get(f'{base_url}/', headers=nav_headers, timeout=18)
-            m_iframe = re.search(r'https://academia\.srmist\.edu\.in/accounts/p/[^\s"\'<>]+signin[^\s"\'<>]*', r_home.text)
-            if m_iframe:
-                signin_url = html.unescape(m_iframe.group(0))
-        except Exception as e2:
-            return {'success': False, 'error': f'Network error contacting Academia: {str(e2)}'}
-
     uri_prefix = '/accounts/p/40-10002227248'
     try:
-        r_signin = session.get(signin_url, headers={**nav_headers, 'Referer': f'{base_url}/'}, timeout=15)
+        r_signin = session.get(signin_url, headers={**nav_headers, 'Referer': f'{base_url}/'}, timeout=12)
         m_prefix = re.search(r"uriPrefix\s*=\s*['\"]([^'\"]+)['\"]", r_signin.text)
         if m_prefix:
             uri_prefix = m_prefix.group(1).strip()
-    except Exception as e:
-        return {'success': False, 'error': f'Network error loading Academia login frame: {str(e)}'}
+    except Exception as e_direct:
+        print(f"[{clean_user}] Direct signin retry via home ({e_direct})", flush=True)
+        r_signin = None
+
+    # Fallback: fetch landing page to discover iframe signin URL if direct signin didn't yield iamcsr
+    if not session.cookies.get('iamcsr'):
+        try:
+            r_home = session.get(f'{base_url}/', headers=nav_headers, timeout=12)
+            m_iframe = re.search(r'https://academia\.srmist\.edu\.in/accounts/p/[^\s"\'<>]+signin[^\s"\'<>]*', r_home.text)
+            if m_iframe:
+                signin_url = html.unescape(m_iframe.group(0))
+            r_signin = session.get(signin_url, headers={**nav_headers, 'Referer': f'{base_url}/'}, timeout=12)
+            m_prefix = re.search(r"uriPrefix\s*=\s*['\"]([^'\"]+)['\"]", r_signin.text)
+            if m_prefix:
+                uri_prefix = m_prefix.group(1).strip()
+        except Exception as e2:
+            return {'success': False, 'error': f'Network error loading Academia login frame: {str(e2)}'}
 
     iamcsr = session.cookies.get('iamcsr', '')
     if not iamcsr:
@@ -170,7 +172,7 @@ def _login_academia_v2(session: requests.Session, clean_user: str, password: str
                 'serviceurl': service_url,
             },
             headers={**api_headers, 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'},
-            timeout=15,
+            timeout=12,
         )
         lj = r_lookup.json()
     except Exception as e:
@@ -201,7 +203,7 @@ def _login_academia_v2(session: requests.Session, clean_user: str, password: str
             },
             json={'passwordauth': {'password': password}},
             headers={**api_headers, 'Content-Type': 'application/json;charset=UTF-8'},
-            timeout=15,
+            timeout=12,
         )
         pj = r_pwd.json()
     except Exception as e:
@@ -227,6 +229,7 @@ def _login_academia_v2(session: requests.Session, clean_user: str, password: str
     res_name = pj.get('resource_name') or 'passwordauth'
     auth_obj = pj.get(res_name) if isinstance(pj.get(res_name), dict) else (pj.get('passwordauth') or {})
     redirect_uri = auth_obj.get('redirect_uri') if isinstance(auth_obj, dict) else None
+    finalized = False
     if redirect_uri:
         if redirect_uri.startswith('/'):
             redirect_uri = base_url + redirect_uri
@@ -234,17 +237,22 @@ def _login_academia_v2(session: requests.Session, clean_user: str, password: str
             _terminate_academia_sessions(session, redirect_uri, uri_prefix, service_url, base_url, nav_headers, api_headers, clean_user)
         else:
             try:
-                r_red = session.get(redirect_uri, headers={**nav_headers, 'Referer': signin_url}, allow_redirects=True, timeout=15)
+                r_red = session.get(redirect_uri, headers={**nav_headers, 'Referer': signin_url}, allow_redirects=True, timeout=12)
                 if 'block-sessions' in (r_red.url or '') or 'sessions-reminder' in (r_red.url or ''):
                     _terminate_academia_sessions(session, r_red.url, uri_prefix, service_url, base_url, nav_headers, api_headers, clean_user)
+                else:
+                    red_urls = [r_red.url or ''] + [getattr(h, 'url', '') for h in (r_red.history or [])]
+                    if any('academia-academic-services' in u or 'redirectFromLogin' in u for u in red_urls) and 'signin' not in (r_red.url or '').lower():
+                        finalized = True
             except Exception as e:
                 print(f"[{clean_user}] Redirect follow warning: {e}", flush=True)
 
-    # Ensure Zoho Creator portal session cookies are finalized on academia-academic-services
-    try:
-        session.get(service_url, headers=nav_headers, allow_redirects=True, timeout=12)
-    except Exception:
-        pass
+    # Ensure Zoho Creator portal session cookies are finalized on academia-academic-services only if not reached via redirect
+    if not finalized:
+        try:
+            session.get(service_url, headers=nav_headers, allow_redirects=True, timeout=10)
+        except Exception:
+            pass
 
     print(f"[{clean_user}] Logged into Academia (IAM v2) in {time.time()-t0:.2f}s!", flush=True)
     return None
@@ -257,6 +265,13 @@ def fetch_academia_fast(email: str, password: str, batch_override: Optional[Any]
         clean_user += '@srmist.edu.in'
 
     session = requests.Session()
+    try:
+        from requests.adapters import HTTPAdapter
+        adapter = HTTPAdapter(pool_connections=12, pool_maxsize=12)
+        session.mount('https://', adapter)
+        session.mount('http://', adapter)
+    except Exception:
+        pass
     headers = {
         'Origin': 'https://academia.srmist.edu.in',
         'Referer': 'https://academia.srmist.edu.in/',
@@ -267,7 +282,7 @@ def fetch_academia_fast(email: str, password: str, batch_override: Optional[Any]
     if auth_err is not None:
         return auth_err
 
-    # 1. Fetch My_Time_Table and My_Attendance pages concurrently
+    # 1. Fetch ALL My_Time_Table, My_Attendance, and Unified_Time_Table Batch 1/2 pages in parallel
     import concurrent.futures
 
     def fetch_page_candidate(page_name: str) -> Optional[str]:
@@ -282,48 +297,51 @@ def fetch_academia_fast(email: str, password: str, batch_override: Optional[Any]
             pass
         return None
 
-    def fetch_first_valid(candidates: List[str], required_keywords: List[str]) -> Optional[str]:
-        if not candidates:
-            return None
-        # Fast path: check current primary candidate first
-        h0 = fetch_page_candidate(candidates[0])
-        if h0 and any(k.lower() in h0.lower() for k in required_keywords):
-            return h0
-        # Concurrent fallback across remaining candidates
-        if len(candidates) > 1:
-            with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, len(candidates) - 1)) as pool:
-                fut_to_cand = {pool.submit(fetch_page_candidate, c): c for c in candidates[1:]}
-                for fut in concurrent.futures.as_completed(fut_to_cand):
-                    try:
-                        h = fut.result()
-                        if h and any(k.lower() in h.lower() for k in required_keywords):
-                            return h
-                    except Exception:
-                        pass
+    def resolve_priority(futs: List[concurrent.futures.Future], required_keywords: List[str]) -> Optional[str]:
+        for fut in futs:
+            try:
+                h = fut.result(timeout=18)
+                if h and any(k.lower() in h.lower() for k in required_keywords):
+                    return h
+            except Exception:
+                pass
         return None
+
+    tt_candidates = ['My_Time_Table_2024_25', 'My_Time_Table_2025_26', 'My_Time_Table_2023_24', 'My_Time_Table']
+    att_candidates = ['My_Attendance_2024_25', 'My_Attendance', 'My_Attendance_2025_26', 'My_Attendance_2023_24', 'Attendance']
 
     prof_html = None
     att_html = None
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:
-        f_tt = executor.submit(
-            fetch_first_valid,
-            ['My_Time_Table_2024_25', 'My_Time_Table_2025_26', 'My_Time_Table_2023_24', 'My_Time_Table'],
-            ['Course Code', 'Faculty Advisor', 'Academic Advisor', 'Student Name', 'Registration Number']
-        )
-        f_att = executor.submit(
-            fetch_first_valid,
-            ['My_Attendance_2024_25', 'My_Attendance', 'My_Attendance_2025_26', 'My_Attendance_2023_24', 'Attendance'],
-            ['Hours Conducted', 'Attn %', 'Attendance %', 'Course Code', 'Test Performance']
-        )
-        try:
-            prof_html = f_tt.result(timeout=45)
-        except Exception as e:
-            print(f"[{clean_user}] Timetable page fetch error: {e}", flush=True)
-        try:
-            att_html = f_att.result(timeout=45)
-        except Exception as e:
-            print(f"[{clean_user}] Attendance page fetch error: {e}", flush=True)
+    executor = concurrent.futures.ThreadPoolExecutor(max_workers=12)
+    tt_futs = [executor.submit(fetch_page_candidate, c) for c in tt_candidates]
+    att_futs = [executor.submit(fetch_page_candidate, c) for c in att_candidates]
+    grid_futs = {
+        '1': executor.submit(fetch_page_candidate, 'Unified_Time_Table_2025_Batch_1'),
+        '2': executor.submit(fetch_page_candidate, 'Unified_Time_Table_2025_Batch_2'),
+    }
+
+    res_pool = concurrent.futures.ThreadPoolExecutor(max_workers=2)
+    f_tt = res_pool.submit(
+        resolve_priority,
+        tt_futs,
+        ['Course Code', 'Faculty Advisor', 'Academic Advisor', 'Student Name', 'Registration Number']
+    )
+    f_att = res_pool.submit(
+        resolve_priority,
+        att_futs,
+        ['Hours Conducted', 'Attn %', 'Attendance %', 'Course Code', 'Test Performance']
+    )
+    try:
+        prof_html = f_tt.result(timeout=25)
+    except Exception as e:
+        print(f"[{clean_user}] Timetable page fetch error: {e}", flush=True)
+    try:
+        att_html = f_att.result(timeout=25)
+    except Exception as e:
+        print(f"[{clean_user}] Attendance page fetch error: {e}", flush=True)
+    res_pool.shutdown(wait=False)
+    executor.shutdown(wait=False)
 
     if not prof_html and not att_html:
         print(f"[{clean_user}] Page extraction failed: prof_html=None att_html=None (status/auth cookie issue)", flush=True)
@@ -523,13 +541,21 @@ def fetch_academia_fast(email: str, password: str, batch_override: Optional[Any]
 
     profile["batch"] = batch_num
 
-    grid_url = f"https://academia.srmist.edu.in/srm_university/academia-academic-services/page/Unified_Time_Table_2025_Batch_{batch_num}"
     grid_html = None
-    try:
-        r_grid = session.get(grid_url, headers=headers, timeout=12)
-        grid_html = smart_extract_zoho(r_grid.text)
-    except Exception:
-        pass
+    f_grid = grid_futs.get(batch_num)
+    if f_grid is not None:
+        try:
+            grid_html = f_grid.result(timeout=12)
+        except Exception:
+            grid_html = None
+
+    if not grid_html:
+        grid_url = f"https://academia.srmist.edu.in/srm_university/academia-academic-services/page/Unified_Time_Table_2025_Batch_{batch_num}"
+        try:
+            r_grid = session.get(grid_url, headers=headers, timeout=10)
+            grid_html = smart_extract_zoho(r_grid.text)
+        except Exception:
+            pass
 
     if not grid_html:
         try:

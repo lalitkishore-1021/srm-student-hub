@@ -141,6 +141,10 @@
     <script>
         (function() {
             try {
+                document.documentElement.classList.add('landing-active');
+                setTimeout(function() {
+                    document.documentElement.classList.remove('landing-active');
+                }, 9000);
                 const t = localStorage.getItem('srm_ui_theme');
                 if (t === 'gta6') {
                     document.documentElement.classList.add('theme-gta6');
@@ -1997,67 +2001,165 @@
         }
 
         /* ====== ONBOARDING WALKTHROUGH ====== */
-        /* ====== ANIMATED LANDING SEQUENCE (LOGO SLIDE LEFT + TEXTROLL) ====== */
+        /* ====== ANIMATED LANDING SEQUENCE (MOTION PRIMITIVES CHOREOGRAPHY) ====== */
+        @property --ls-trail-angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
+        }
+        @keyframes lsBorderSpin {
+            to { --ls-trail-angle: 360deg; }
+        }
+        html.landing-active #landing-sequence {
+            display: flex;
+        }
         .landing-sequence {
+            --ls-bg: #030208;
+            --ls-a: #a855f7;
+            --ls-b: #f59e0b;
+            --ls-a-soft: rgba(168, 85, 247, 0.34);
+            --ls-b-soft: rgba(245, 158, 11, 0.16);
+            --ls-grid: rgba(168, 85, 247, 0.055);
+            --ls-badge-bg: linear-gradient(145deg, rgba(168, 85, 247, 0.22), rgba(14, 10, 28, 0.92));
+            --ls-badge-border: rgba(192, 132, 252, 0.38);
+            --ls-text-end: #e9d5ff;
+            --ls-sub-color: rgba(226, 212, 254, 0.78);
             position: fixed;
             inset: 0;
             z-index: 99999;
-            background: #000000;
+            background: radial-gradient(circle at 50% 48%, rgba(25, 14, 48, 0.42), var(--ls-bg) 72%);
+            background-color: var(--ls-bg);
             display: none;
             align-items: center;
             justify-content: center;
             overflow: hidden;
             opacity: 1;
-            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: scale(1);
+            filter: blur(0px);
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        html.theme-gta6 .landing-sequence,
+        body.theme-gta6 .landing-sequence {
+            --ls-bg: #060110;
+            --ls-a: #ff3d9a;
+            --ls-b: #22d3ee;
+            --ls-a-soft: rgba(255, 61, 154, 0.36);
+            --ls-b-soft: rgba(34, 211, 238, 0.2);
+            --ls-grid: rgba(255, 61, 154, 0.065);
+            --ls-badge-bg: linear-gradient(145deg, rgba(255, 61, 154, 0.24), rgba(14, 6, 34, 0.94));
+            --ls-badge-border: rgba(244, 114, 182, 0.42);
+            --ls-text-end: #fbcfe8;
+            --ls-sub-color: rgba(165, 243, 252, 0.85);
+            background: radial-gradient(circle at 50% 48%, rgba(44, 9, 54, 0.5), var(--ls-bg) 74%);
+            background-color: var(--ls-bg);
+        }
+        html.theme-nothing .landing-sequence,
+        body.theme-nothing .landing-sequence {
+            --ls-bg: #000000;
+            --ls-a: #ffffff;
+            --ls-b: #ff2a3c;
+            --ls-a-soft: rgba(255, 255, 255, 0.24);
+            --ls-b-soft: rgba(255, 42, 60, 0.22);
+            --ls-grid: rgba(255, 255, 255, 0.075);
+            --ls-badge-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(8, 8, 10, 0.98));
+            --ls-badge-border: rgba(255, 255, 255, 0.28);
+            --ls-text-end: #d4d4d8;
+            --ls-sub-color: rgba(228, 228, 231, 0.82);
+            background: #000000;
+        }
+        html.theme-nothing .landing-sequence .cosmic-grid-backdrop,
+        body.theme-nothing .landing-sequence .cosmic-grid-backdrop {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+            background-size: 18px 18px;
+        }
+        html.theme-nothing .landing-sequence .mp-text-roll,
+        body.theme-nothing .landing-sequence .mp-text-roll {
+            font-family: 'Doto', 'Space Mono', monospace;
+            letter-spacing: 0.06em;
+        }
+        html.theme-shubh .landing-sequence,
+        body.theme-shubh .landing-sequence {
+            --ls-bg: #050205;
+            --ls-a: #f43f5e;
+            --ls-b: #f59e0b;
+            --ls-a-soft: rgba(244, 63, 94, 0.34);
+            --ls-b-soft: rgba(245, 158, 11, 0.16);
+            --ls-grid: rgba(244, 63, 94, 0.055);
+            --ls-badge-bg: linear-gradient(145deg, rgba(225, 29, 72, 0.22), rgba(14, 6, 10, 0.94));
+            --ls-badge-border: rgba(251, 113, 133, 0.4);
+            --ls-text-end: #fecdd3;
+            --ls-sub-color: rgba(254, 205, 211, 0.82);
+            background: radial-gradient(circle at 50% 48%, rgba(44, 8, 18, 0.45), var(--ls-bg) 74%);
+            background-color: var(--ls-bg);
         }
         .landing-sequence.closing {
             opacity: 0;
-            transform: scale(1.04);
+            transform: scale(1.06);
+            filter: blur(10px);
             pointer-events: none;
         }
         .cosmic-grid-backdrop {
             position: absolute;
-            inset: 0;
+            inset: -6%;
             pointer-events: none;
             background-image:
-                linear-gradient(rgba(168, 85, 247, 0.045) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(168, 85, 247, 0.045) 1px, transparent 1px);
-            background-size: 40px 40px;
-            mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0.35) 100%);
-            -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 20%, rgba(0, 0, 0, 0.35) 100%);
+                linear-gradient(var(--ls-grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--ls-grid) 1px, transparent 1px);
+            background-size: 38px 38px;
+            mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 18%, rgba(0, 0, 0, 0.12) 82%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 18%, rgba(0, 0, 0, 0.12) 82%, transparent 100%);
+            transform: scale(1.12);
+            opacity: 0.35;
+            transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+        }
+        .landing-sequence.stage-logo .cosmic-grid-backdrop,
+        .landing-sequence.stage-roll .cosmic-grid-backdrop {
+            transform: scale(1);
+            opacity: 1;
         }
         .cosmic-purple-ball {
             position: absolute;
             border-radius: 50%;
             pointer-events: none;
-            background: radial-gradient(circle, rgba(138, 43, 226, 0.28), transparent 70%);
+            background: radial-gradient(circle, var(--ls-a-soft), transparent 70%);
             filter: blur(65px);
             will-change: transform, opacity;
         }
         .cosmic-purple-ball.ball-br {
             width: 440px;
             height: 440px;
-            bottom: -100px;
-            right: -80px;
-            animation: purpleBallDriftA 15s ease-in-out infinite reverse;
+            bottom: -110px;
+            right: -90px;
+            animation: purpleBallDriftA 14s ease-in-out infinite reverse;
         }
         .cosmic-purple-ball.ball-tl {
-            width: 440px;
-            height: 440px;
-            top: 10%;
-            left: 5%;
-            background: radial-gradient(circle, rgba(245, 158, 11, 0.14), transparent 70%);
-            animation: purpleBallDriftB 12s ease-in-out infinite;
+            width: 420px;
+            height: 420px;
+            top: 4%;
+            left: -4%;
+            background: radial-gradient(circle, var(--ls-b-soft), transparent 70%);
+            animation: purpleBallDriftB 11s ease-in-out infinite;
         }
         .cosmic-purple-ball.ball-glass-core {
-            width: 320px;
-            height: 320px;
-            right: -50px;
-            bottom: -60px;
-            background: radial-gradient(circle, rgba(138, 43, 226, 0.22), transparent 70%);
-            filter: blur(65px);
-            animation: purpleBallDriftC 18s ease-in-out infinite alternate;
+            width: 340px;
+            height: 340px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.55);
+            background: radial-gradient(circle, var(--ls-a-soft), transparent 72%);
+            filter: blur(75px);
+            opacity: 0.25;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+        }
+        .landing-sequence.stage-logo .cosmic-purple-ball.ball-glass-core,
+        .landing-sequence.stage-roll .cosmic-purple-ball.ball-glass-core {
+            transform: translate(-50%, -50%) scale(1.18);
+            opacity: 0.85;
         }
         @keyframes purpleBallDriftA {
             0%, 100% { transform: translate(0, 0) scale(1); }
@@ -2066,10 +2168,6 @@
         @keyframes purpleBallDriftB {
             0%, 100% { transform: translate(0, 0) scale(1); }
             50% { transform: translate(30px, 25px) scale(1.1); }
-        }
-        @keyframes purpleBallDriftC {
-            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.9; }
-            50% { transform: translate(-20px, -16px) scale(1.06); opacity: 1; }
         }
 
         .landing-lockup {
@@ -2080,57 +2178,142 @@
             justify-content: center;
             gap: 0;
             padding: 0 22px;
-            max-width: 94vw;
-            transition: gap 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+            max-width: 95vw;
+            transition: gap 0.62s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .landing-lockup.expanded {
             gap: clamp(14px, 3vw, 24px);
         }
-        .landing-logo-badge {
-            width: clamp(64px, 14vw, 84px);
-            height: clamp(64px, 14vw, 84px);
-            border-radius: 22px;
-            background: linear-gradient(145deg, rgba(168, 85, 247, 0.18), rgba(20, 16, 36, 0.85));
-            border: 1.5px solid rgba(192, 132, 252, 0.35);
-            box-shadow: 0 18px 46px rgba(147, 51, 234, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        .landing-badge-stage {
+            position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            transform: scale(0.5);
+        }
+        .landing-pulse-ring {
+            position: absolute;
+            inset: -4px;
+            border-radius: 26px;
+            border: 1.5px solid var(--ls-a);
             opacity: 0;
-            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+            transform: scale(0.75);
+            pointer-events: none;
+        }
+        .landing-pulse-ring.ring-b {
+            border-color: var(--ls-b);
+            border-radius: 28px;
+        }
+        .landing-sequence.stage-logo .landing-pulse-ring.ring-a,
+        .landing-sequence.stage-roll .landing-pulse-ring.ring-a {
+            animation: lsPulseWave 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .landing-sequence.stage-logo .landing-pulse-ring.ring-b,
+        .landing-sequence.stage-roll .landing-pulse-ring.ring-b {
+            animation: lsPulseWave 1.1s cubic-bezier(0.16, 1, 0.3, 1) 140ms forwards;
+        }
+        @keyframes lsPulseWave {
+            0% { opacity: 0.78; transform: scale(0.88); }
+            100% { opacity: 0; transform: scale(2.05); }
+        }
+        .landing-orbit-halo {
+            position: absolute;
+            inset: -14px;
+            border-radius: 30px;
+            border: 1px dashed var(--ls-badge-border);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.45s ease;
+        }
+        .landing-sequence.stage-logo .landing-orbit-halo,
+        .landing-sequence.stage-roll .landing-orbit-halo {
+            opacity: 0.55;
+            animation: lsHaloSpin 12s linear infinite;
+        }
+        @keyframes lsHaloSpin {
+            to { transform: rotate(360deg); }
+        }
+        .landing-logo-badge {
+            position: relative;
+            width: clamp(64px, 14vw, 84px);
+            height: clamp(64px, 14vw, 84px);
+            border-radius: 22px;
+            background: var(--ls-badge-bg);
+            border: 1.5px solid var(--ls-badge-border);
+            box-shadow: 0 18px 48px var(--ls-a-soft), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            transform: scale(0.42) rotate(-10deg);
+            opacity: 0;
+            filter: blur(6px);
+            transition: transform 0.54s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.36s ease, filter 0.42s ease;
+        }
+        .landing-logo-badge::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1.5px;
+            background: conic-gradient(from var(--ls-trail-angle), transparent 68%, var(--ls-a) 85%, var(--ls-b) 95%, transparent 100%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: lsBorderSpin 2.6s linear infinite;
+            pointer-events: none;
+        }
+        .landing-badge-sheen {
+            position: absolute;
+            inset: -40% -80%;
+            background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.42) 50%, transparent 65%);
+            transform: translateX(-110%);
+            pointer-events: none;
+        }
+        .landing-sequence.stage-logo .landing-badge-sheen,
+        .landing-sequence.stage-roll .landing-badge-sheen {
+            animation: lsBadgeSheen 0.85s cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
+        }
+        @keyframes lsBadgeSheen {
+            from { transform: translateX(-110%); }
+            to { transform: translateX(120%); }
         }
         .landing-sequence.stage-logo .landing-logo-badge,
         .landing-sequence.stage-roll .landing-logo-badge {
-            transform: scale(1);
+            transform: scale(1) rotate(0deg);
             opacity: 1;
+            filter: blur(0px);
         }
         .landing-logo-badge img, .landing-logo-badge svg {
-            width: 58%;
-            height: 58%;
+            width: 60%;
+            height: 60%;
+            object-fit: contain;
             display: block;
-            filter: drop-shadow(0 0 14px rgba(192, 132, 252, 0.55));
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 0 14px var(--ls-a-soft));
         }
         .landing-textroll-wrap {
             max-width: 0;
             opacity: 0;
             overflow: hidden;
-            transition: max-width 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+            transition: max-width 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
         }
         .landing-lockup.expanded .landing-textroll-wrap {
-            max-width: 680px;
+            max-width: 720px;
             opacity: 1;
         }
         .mp-text-roll {
+            position: relative;
             font-family: 'Space Grotesk', 'Montserrat', sans-serif;
-            font-size: clamp(1.38rem, 4.6vw, 2.55rem);
+            font-size: clamp(1.36rem, 4.6vw, 2.55rem);
             font-weight: 700;
             letter-spacing: 0.08em;
-            line-height: 1.1;
+            line-height: 1.12;
             color: #ffffff;
             white-space: nowrap;
             display: inline-flex;
@@ -2148,71 +2331,175 @@
             display: inline-block;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
-            will-change: transform, opacity;
+            will-change: transform, opacity, filter;
         }
         .mp-tr-front {
             transform-origin: 50% 25%;
             transform: rotateX(0deg);
-            color: rgba(192, 132, 252, 0.45);
+            color: var(--ls-a);
+            opacity: 0.55;
         }
         .mp-tr-back {
             transform-origin: 50% 100%;
             transform: rotateX(90deg);
-            background: linear-gradient(180deg, #ffffff 30%, #e9d5ff 100%);
+            background: linear-gradient(110deg, #ffffff 22%, var(--ls-text-end) 46%, #ffffff 54%, var(--ls-text-end) 80%);
+            background-size: 240% 100%;
+            background-position: 100% 50%;
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
         }
         .mp-tr-ghost { visibility: hidden; }
         .landing-sequence.stage-roll .mp-tr-front {
-            animation: mpTextRollOut 0.46s cubic-bezier(0.4, 0, 0.8, 1) var(--d-out, 0ms) forwards;
+            animation: mpTextRollOut 0.34s cubic-bezier(0.4, 0, 0.8, 1) var(--d-out, 0ms) forwards;
         }
         .landing-sequence.stage-roll .mp-tr-back {
-            animation: mpTextRollIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) var(--d-in, 90ms) forwards;
+            animation:
+                mpTextRollIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) var(--d-in, 60ms) forwards,
+                lsTextShimmer 1.3s ease-in-out 520ms forwards;
         }
         @keyframes mpTextRollOut {
-            0% { transform: rotateX(0deg); opacity: 1; }
+            0% { transform: rotateX(0deg); opacity: 0.7; }
             100% { transform: rotateX(90deg); opacity: 0; }
         }
         @keyframes mpTextRollIn {
-            0% { transform: rotateX(90deg); opacity: 0; }
-            100% { transform: rotateX(0deg); opacity: 1; }
+            0% { transform: rotateX(90deg) translateY(4px); opacity: 0; filter: blur(4px); }
+            100% { transform: rotateX(0deg) translateY(0); opacity: 1; filter: blur(0px); }
         }
-        .landing-sub-tagline {
-            font-family: 'Space Grotesk', 'Montserrat', sans-serif;
-            font-size: clamp(0.65rem, 1.8vw, 0.78rem);
-            font-weight: 600;
-            letter-spacing: 0.24em;
-            text-transform: uppercase;
-            color: rgba(216, 180, 254, 0.68);
-            margin-top: 6px;
+        @keyframes lsTextShimmer {
+            0% { background-position: 110% 50%; }
+            100% { background-position: -30% 50%; }
+        }
+        .landing-beam-line {
+            width: 100%;
+            height: 2px;
+            margin-top: 7px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--ls-a), var(--ls-b), transparent 95%);
+            transform-origin: left center;
+            transform: scaleX(0);
             opacity: 0;
-            transform: translateY(6px);
-            transition: opacity 0.45s ease 0.45s, transform 0.45s ease 0.45s;
+            transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1) 180ms, opacity 0.3s ease 180ms;
         }
-        .landing-sequence.stage-roll .landing-sub-tagline {
-            opacity: 1;
-            transform: translateY(0);
+        .landing-sequence.stage-roll .landing-beam-line {
+            transform: scaleX(1);
+            opacity: 0.92;
         }
-        .landing-tap-hint {
-            position: absolute;
-            bottom: 34px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.72rem;
+        .landing-sub-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .landing-sub-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Space Grotesk', 'Montserrat', sans-serif;
+            font-size: clamp(0.62rem, 1.8vw, 0.75rem);
+            font-weight: 700;
             letter-spacing: 0.16em;
             text-transform: uppercase;
-            color: rgba(216, 180, 254, 0.45);
+            color: var(--ls-sub-color);
             opacity: 0;
-            animation: hintFadeIn 0.5s ease 0.8s forwards;
-            pointer-events: none;
+            transform: translateY(7px);
+            filter: blur(4px);
+            transition: opacity 0.38s ease var(--chip-d, 260ms), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) var(--chip-d, 260ms), filter 0.38s ease var(--chip-d, 260ms);
         }
-        @keyframes hintFadeIn { to { opacity: 1; } }
+        .landing-sequence.stage-roll .landing-sub-chip {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0px);
+        }
+        .landing-live-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--ls-b);
+            box-shadow: 0 0 8px var(--ls-b);
+            flex-shrink: 0;
+        }
+        .landing-edition-tag {
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1px solid var(--ls-badge-border);
+            background: rgba(255, 255, 255, 0.05);
+            font-size: clamp(0.56rem, 1.5vw, 0.65rem);
+            letter-spacing: 0.14em;
+        }
+        .landing-launch-footer {
+            position: absolute;
+            bottom: max(28px, env(safe-area-inset-bottom, 28px));
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 9px;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .landing-progress-track {
+            width: clamp(110px, 28vw, 160px);
+            height: 2.5px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .landing-sequence.stage-logo .landing-progress-track,
+        .landing-sequence.stage-roll .landing-progress-track {
+            opacity: 1;
+        }
+        .landing-progress-fill {
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--ls-a), var(--ls-b));
+            transform-origin: left center;
+            transform: scaleX(0);
+        }
+        .landing-sequence.stage-logo .landing-progress-fill,
+        .landing-sequence.stage-roll .landing-progress-fill {
+            animation: lsBarFill 1.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes lsBarFill {
+            0% { transform: scaleX(0.05); }
+            100% { transform: scaleX(1); }
+        }
+        .landing-tap-hint {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--ls-sub-color);
+            opacity: 0;
+            animation: hintFadeIn 0.45s ease 0.38s forwards;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        @keyframes hintFadeIn { to { opacity: 0.58; } }
+        @keyframes lsContentReveal {
+            0% { opacity: 0.65; transform: translateY(10px) scale(0.985); filter: blur(4px); }
+            100% { opacity: 1; transform: none; filter: blur(0px); }
+        }
+        body.landing-revealed #home-view .profile-card,
+        body.landing-revealed #home-view .home-hero,
+        body.landing-revealed #home-view .quick-actions-grid,
+        body.landing-revealed #login-view .penguin-stage-wrap {
+            animation: lsContentReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
         @media (prefers-reduced-motion: reduce) {
-            .cosmic-purple-ball, .mp-tr-front, .mp-tr-back { animation: none !important; }
+            .cosmic-purple-ball, .mp-tr-front, .mp-tr-back, .landing-logo-badge::after,
+            .landing-pulse-ring, .landing-orbit-halo, .landing-badge-sheen,
+            .landing-progress-fill, body.landing-revealed * { animation: none !important; }
             .mp-tr-front { opacity: 0; }
-            .mp-tr-back { transform: none; opacity: 1; }
+            .mp-tr-back { transform: none; opacity: 1; filter: none; }
+            .landing-beam-line { transform: scaleX(1); opacity: 0.9; }
+            .landing-sub-chip { opacity: 1; transform: none; filter: none; }
+            .landing-progress-fill { transform: scaleX(1); }
         }
 
         /* ====== SKELETON LOADING ====== */
@@ -9870,7 +10157,7 @@
 
     <div id="edge-loader"></div>
 
-    <!-- ANIMATED LANDING SEQUENCE (LOGO SLIDES LEFT + MOTION-PRIMITIVES TEXTROLL) -->
+    <!-- ANIMATED LANDING SEQUENCE (MOTION PRIMITIVES LAUNCH SHOWCASE) -->
     <div id="landing-sequence" class="landing-sequence" style="display:none;" onclick="finishLandingSequence()">
         <div class="cosmic-grid-backdrop"></div>
         <div class="cosmic-purple-ball ball-tl"></div>
@@ -9878,15 +10165,27 @@
         <div class="cosmic-purple-ball ball-glass-core"></div>
 
         <div class="landing-lockup" id="landing-lockup">
-            <div class="landing-logo-badge">
-                <img src="images/app-icon.svg" alt="SRM Student Hub Logo">
+            <div class="landing-badge-stage">
+                <div class="landing-pulse-ring ring-a"></div>
+                <div class="landing-pulse-ring ring-b"></div>
+                <div class="landing-orbit-halo"></div>
+                <div class="landing-logo-badge">
+                    <div class="landing-badge-sheen"></div>
+                    <img id="landing-theme-icon" src="images/app-icon.svg" alt="SRM Student Hub Logo">
+                </div>
             </div>
             <div class="landing-textroll-wrap">
                 <span id="landing-text-roll" class="mp-text-roll" aria-label="SRM STUDENT HUB">SRM STUDENT HUB</span>
-                <span class="landing-sub-tagline">Academia &bull; Portal &bull; Lounge</span>
+                <div class="landing-beam-line"></div>
+                <div id="landing-sub-row" class="landing-sub-row">
+                    <span class="landing-sub-chip" style="--chip-d:240ms"><span class="landing-live-dot"></span><span>Academia &bull; Portal &bull; Lounge</span></span>
+                </div>
             </div>
         </div>
-        <div class="landing-tap-hint">Tap anywhere to continue</div>
+        <div class="landing-launch-footer">
+            <div class="landing-progress-track"><div class="landing-progress-fill"></div></div>
+            <div class="landing-tap-hint">Tap anywhere to enter</div>
+        </div>
     </div>
 
     <!-- iOS Style Sync Confirmation Modal -->
@@ -13317,6 +13616,14 @@
                 // Success - store password locally for 3-hr background auto sync
                 localStorage.setItem('syncPortalPwd', portalPwd);
                 localStorage.setItem('syncPortalNetId', netId);
+                localStorage.setItem('lastAutoSyncTime', Date.now().toString());
+                localStorage.setItem('lastSyncSuccessTime', Date.now().toString());
+                const portalBanner = document.getElementById('sync-reminder-banner');
+                if (portalBanner) portalBanner.style.display = 'none';
+                const portalSyncDot = document.getElementById('sync-breathing-ring');
+                if (portalSyncDot) {
+                    portalSyncDot.className = navigator.onLine ? 'breathing-ring' : 'breathing-ring offline';
+                }
                 
                 const attList = Array.isArray(data.data) ? data.data : [];
                 const marksList = Array.isArray(data.marks) ? data.marks : [];
@@ -13339,6 +13646,8 @@
                     if (!mergedProf.regNo && mergedProf.reg_no) mergedProf.regNo = mergedProf.reg_no;
                     localStorage.setItem('squadProfile', JSON.stringify(mergedProf));
                     try { renderProfile(mergedProf); } catch(e) {}
+                    try { updateWelcomeGreeting(mergedProf); } catch(e) {}
+                    try { updateHomeState(); } catch(e) {}
                 }
                 if (data.timetable && Object.values(data.timetable).some(arr => Array.isArray(arr) && arr.length > 0)) {
                     localStorage.setItem('squadTimetable', JSON.stringify(data.timetable));
@@ -13372,7 +13681,7 @@
                 
                 setTimeout(() => {
                     closePortalSyncModal();
-                }, 1150);
+                }, 850);
                 
             } catch(err) {
                 if (syncTimer) clearInterval(syncTimer);
@@ -13434,7 +13743,8 @@
         function triggerTimetableRecovery() {
             const regNo = localStorage.getItem("syncRegNo");
             const pwd = localStorage.getItem("syncPwd");
-            if (!regNo || !pwd) {
+            const portalPwd = localStorage.getItem("syncPortalPwd");
+            if (!regNo || (!pwd && !portalPwd)) {
                 alert("Please log in again to sync timetable details.");
                 return;
             }
@@ -13453,8 +13763,12 @@
                 if (!hasClasses || isOfflineProf) {
                     const regNo = localStorage.getItem("syncRegNo");
                     const pwd = localStorage.getItem("syncPwd");
-                    if (regNo && pwd) {
+                    const portalPwd = localStorage.getItem("syncPortalPwd");
+                    if (regNo && (pwd || portalPwd)) {
                         const now = Date.now();
+                        const lastSuccess = parseInt(localStorage.getItem('lastSyncSuccessTime') || '0', 10);
+                        // Avoid duplicate background re-scrape right after a fresh login/sync
+                        if (now - lastSuccess < 5 * 60 * 1000) return;
                         const lastRecovery = parseInt(localStorage.getItem('lastAutoRecoveryAttempt') || '0', 10);
                         const THREE_HOURS = 3 * 60 * 60 * 1000;
                         if (now - lastRecovery > THREE_HOURS) {
@@ -13593,7 +13907,7 @@
                         result = { success: false, error: "Sync cancelled." };
                         break;
                     }
-                    await new Promise(r => setTimeout(r, 450)); // Fast polling every 450ms
+                    await new Promise(r => setTimeout(r, 250)); // Fast polling every 250ms
                     if (window.abortLoginSync) {
                         result = { success: false, error: "Sync cancelled." };
                         break;
@@ -13771,7 +14085,7 @@
                     
                     const fab = document.getElementById('ai-fab');
                     if (fab) fab.classList.remove('hidden-fab');
-                }, 1150);
+                }, 850);
 
             } catch (e) {
                 console.error("Login sync exception:", e);
@@ -13786,6 +14100,7 @@
         }
 
         async function backgroundSync() {
+            if (window._bgSyncInFlight) return;
             const regNo = localStorage.getItem("syncRegNo");
             const pwd = localStorage.getItem("syncPwd");
             const portalPwd = localStorage.getItem("syncPortalPwd");
@@ -13793,11 +14108,27 @@
             
             if (!regNo || (!pwd && !portalPwd)) return; // Cannot auto sync
 
+            window._bgSyncInFlight = true;
             showSyncToast();
             let syncSuccess = false;
+            let authFailed = false;
+            let syncedAttList = [];
+            let syncedTT = {};
+            let syncedProf = {};
+
+            const isRealName = (n) => {
+                if (!n || typeof n !== 'string') return false;
+                const t = n.trim();
+                if (t.length < 4) return false;
+                if (t.toLowerCase().includes('offline')) return false;
+                if (t.toLowerCase() === 'student') return false;
+                if (/^[A-Z]{1,4}\d{3,8}$/i.test(t)) return false;
+                if (/^RA\d{10,}/i.test(t)) return false;
+                return t.includes(' ') || t.length > 8;
+            };
 
             try {
-                // 1. Direct SRM Portal Sync if portal password exists
+                // 1. Direct SRM Portal Sync if portal password exists (also primary path for 2026+ regulations)
                 if (portalPwd) {
                     try {
                         let cleanNetId = (localStorage.getItem('syncPortalNetId') || regNo || '').split('@')[0].trim().toLowerCase();
@@ -13829,6 +14160,7 @@
                             syncSuccess = true;
                             const attList = Array.isArray(pData.data) ? pData.data : [];
                             const marksList = Array.isArray(pData.marks) ? pData.marks : [];
+                            syncedAttList = attList;
                             if (attList.length > 0) {
                                 localStorage.setItem('squadAttendance', JSON.stringify(attList));
                                 try { renderAttendance(attList); } catch(e) {}
@@ -13842,14 +14174,26 @@
                             }
                             if (pData.profile && pData.profile.name) {
                                 const curProf = JSON.parse(localStorage.getItem('squadProfile') || '{}');
-                                const mergedPortalProf = Object.assign({}, curProf, pData.profile);
-                                if (!mergedPortalProf.regNo && mergedPortalProf.reg_no) mergedPortalProf.regNo = mergedPortalProf.reg_no;
-                                localStorage.setItem('squadProfile', JSON.stringify(mergedPortalProf));
-                                try { renderProfile(mergedPortalProf); } catch(e) {}
+                                const portalIsReal = isRealName(pData.profile.name);
+                                const existingIsReal = isRealName(curProf && curProf.name);
+                                let finalProf = curProf;
+                                if (portalIsReal || !existingIsReal) {
+                                    finalProf = Object.assign({}, curProf, pData.profile);
+                                    if (!finalProf.regNo && finalProf.reg_no) finalProf.regNo = finalProf.reg_no;
+                                    localStorage.setItem('squadProfile', JSON.stringify(finalProf));
+                                    try { renderProfile(finalProf); } catch(e) {}
+                                } else {
+                                    try { renderProfile(curProf); } catch(e) {}
+                                }
+                                syncedProf = finalProf;
+                                try { if (typeof updateWelcomeGreeting === 'function') updateWelcomeGreeting(finalProf); } catch(e) {}
                             }
                             if (pData.timetable && Object.values(pData.timetable).some(arr => Array.isArray(arr) && arr.length > 0)) {
+                                syncedTT = pData.timetable;
                                 localStorage.setItem('squadTimetable', JSON.stringify(pData.timetable));
                                 try { renderTimetable(pData.timetable); } catch(e) {}
+                            } else {
+                                try { syncedTT = JSON.parse(localStorage.getItem('squadTimetable') || '{}'); } catch(e) {}
                             }
                             // Update home attendance stat display
                             const homeAttVal = document.getElementById('home-att-val');
@@ -13863,6 +14207,8 @@
                                     homeAttVal.innerText = ((totalAtt / totalCond) * 100).toFixed(1) + '%';
                                 }
                             }
+                        } else if (pData.error && /password|credential|invalid/i.test(pData.error)) {
+                            authFailed = true;
                         }
                     } catch(pe) {
                         console.warn("Background portal sync warning:", pe);
@@ -13891,8 +14237,8 @@
                         let result = null;
                         let polls = 0;
                         
-                        while (polls < 60) {
-                            await new Promise(r => setTimeout(r, 450));
+                        while (polls < 100) {
+                            await new Promise(r => setTimeout(r, 250));
                             polls++;
                             try {
                                 const statusRes = await fetch(`${BACKEND_URL}/api/sync_status/${syncId}`);
@@ -13907,47 +14253,39 @@
                         if (result && result.success) {
                             syncSuccess = true;
                             localStorage.setItem('lastAcademiaSyncTime', Date.now().toString());
-                            localStorage.setItem('lastSyncSuccessTime', Date.now().toString());
-                            const banner = document.getElementById('sync-reminder-banner');
-                            if (banner) banner.style.display = 'none';
                             
                             const attList = Array.isArray(result.data) ? result.data : [];
                             const marksList = Array.isArray(result.marks) ? result.marks : [];
                             const ttDict = result.timetable || {};
                             const profile = result.profile || {};
+                            if (attList.length > 0) syncedAttList = attList;
+                            syncedTT = ttDict;
 
                             // Safe Profile update
                             const existingProf = JSON.parse(localStorage.getItem('squadProfile') || '{}');
-                            const isRealName = (n) => {
-                                if (!n || typeof n !== 'string') return false;
-                                const t = n.trim();
-                                if (t.length < 4) return false;
-                                if (t.toLowerCase().includes('offline')) return false;
-                                if (t.toLowerCase() === 'student') return false;
-                                if (/^[A-Z]{1,4}\d{3,8}$/i.test(t)) return false;
-                                if (/^RA\d{10,}/i.test(t)) return false;
-                                return t.includes(' ') || t.length > 8;
-                            };
                             const isDummyProf = !isRealName(profile.name);
                             const existingIsReal = isRealName(existingProf && existingProf.name);
                             if (!isDummyProf) {
                                 const mergedProf = Object.assign({}, existingProf, profile);
+                                syncedProf = mergedProf;
                                 localStorage.setItem('squadProfile', JSON.stringify(mergedProf));
                                 try { renderProfile(mergedProf); } catch (e) {}
                             } else if (existingIsReal) {
+                                syncedProf = existingProf;
                                 try { renderProfile(existingProf); } catch (e) {}
                             }
 
                             // Safe Timetable update
-                            const existingTT = JSON.parse(localStorage.getItem('squadTimetable') || '{}');
+                            const existingTT2 = JSON.parse(localStorage.getItem('squadTimetable') || '{}');
                             const newHasClasses = ttDict && Object.values(ttDict).some(arr => Array.isArray(arr) && arr.length > 0);
-                            const oldHasClasses = existingTT && Object.values(existingTT).some(arr => Array.isArray(arr) && arr.length > 0);
+                            const oldHasClasses = existingTT2 && Object.values(existingTT2).some(arr => Array.isArray(arr) && arr.length > 0);
 
                             if (newHasClasses) {
                                 localStorage.setItem('squadTimetable', JSON.stringify(ttDict));
                                 try { renderTimetable(ttDict); } catch (e) {}
                             } else if (oldHasClasses) {
-                                try { renderTimetable(existingTT); } catch (e) {}
+                                syncedTT = existingTT2;
+                                try { renderTimetable(existingTT2); } catch (e) {}
                             }
                             if (Array.isArray(result.courses) && result.courses.length > 0) {
                                 localStorage.setItem('squadCourses', JSON.stringify(result.courses));
@@ -13961,10 +14299,8 @@
                                 localStorage.setItem('squadMarks', JSON.stringify(marksList));
                                 try { renderMarks(marksList); } catch (e) {}
                             }
-
-                            try { checkAndShowNotificationBanner(); } catch(e) {}
-                            try { initBackgroundPushService(); } catch(e) {}
-                            try { syncStudentScheduleToServiceWorker(ttDict, attList, profile); } catch(e) {}
+                        } else if (result && result.error && /wrong|invalid|incorrect|credential/i.test(result.error)) {
+                            authFailed = true;
                         }
                     }
                 }
@@ -13972,12 +14308,29 @@
                 if (syncSuccess) {
                     localStorage.setItem('lastAutoSyncTime', Date.now().toString());
                     localStorage.setItem('lastSyncSuccessTime', Date.now().toString());
+                    const banner = document.getElementById('sync-reminder-banner');
+                    if (banner) banner.style.display = 'none';
+                    const syncDot = document.getElementById('sync-breathing-ring');
+                    if (syncDot) {
+                        syncDot.className = navigator.onLine ? 'breathing-ring' : 'breathing-ring offline';
+                    }
+                    try { updateHomeState(); } catch(e) {}
+                    try { checkAndShowNotificationBanner(); } catch(e) {}
+                    try { initBackgroundPushService(); } catch(e) {}
+                    try { syncStudentScheduleToServiceWorker(syncedTT, syncedAttList, syncedProf); } catch(e) {}
                     hideSyncToast(true);
                 } else {
+                    if (!authFailed) {
+                        // Retry in ~15 mins instead of blocking 3 full hours on transient network/server hiccups
+                        const retryAfter15m = Date.now() - (3 * 60 * 60 * 1000) + (15 * 60 * 1000);
+                        localStorage.setItem('lastAutoSyncTime', retryAfter15m.toString());
+                    }
                     hideSyncToast(false);
                 }
             } catch (e) {
                 hideSyncToast(false);
+            } finally {
+                window._bgSyncInFlight = false;
             }
         }
 
@@ -19580,53 +19933,119 @@ function checkAndShowHolidayBanner(viewId) {
             const chars = (text || '').split('');
             el.innerHTML = chars.map((ch, i) => {
                 const safe = ch === ' ' ? '&nbsp;' : escapeHtml(ch);
-                const dOut = i * 38;
-                const dIn = i * 38 + 90;
+                const dOut = i * 22;
+                const dIn = i * 22 + 55;
                 return `<span class="mp-tr-char" aria-hidden="true"><span class="mp-tr-front" style="--d-out:${dOut}ms">${safe}</span><span class="mp-tr-back" style="--d-in:${dIn}ms">${safe}</span><span class="mp-tr-ghost">${safe}</span></span>`;
             }).join('') + `<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;">${escapeHtml(text)}</span>`;
+        }
+
+        function getLandingSubHtml(themeId) {
+            const editionLabels = {
+                gta6: 'VICE EDITION',
+                nothing: 'NOTHING OS',
+                shubh: 'SHUBH STUDIO',
+                default: 'PORTAL LIVE'
+            };
+            const edition = editionLabels[themeId] || 'PORTAL LIVE';
+            let firstName = '';
+            try {
+                const rawProfile = localStorage.getItem('squadProfile');
+                if (rawProfile) {
+                    const prof = JSON.parse(rawProfile);
+                    const full = (prof && (prof.name || prof.studentName || '')).trim();
+                    if (full) {
+                        firstName = full.split(/\s+/)[0].slice(0, 16);
+                    }
+                }
+            } catch (e) {}
+
+            if (firstName) {
+                return `
+                    <span class="landing-sub-chip" style="--chip-d:220ms">
+                        <span class="landing-live-dot"></span>
+                        <span>Welcome Back, ${escapeHtml(firstName)}</span>
+                    </span>
+                    <span class="landing-sub-chip landing-edition-tag" style="--chip-d:320ms">${escapeHtml(edition)}</span>
+                `;
+            }
+            return `
+                <span class="landing-sub-chip" style="--chip-d:200ms"><span class="landing-live-dot"></span><span>Academia</span></span>
+                <span class="landing-sub-chip" style="--chip-d:285ms"><span>&bull; Portal</span></span>
+                <span class="landing-sub-chip" style="--chip-d:370ms"><span>&bull; Lounge</span></span>
+                <span class="landing-sub-chip landing-edition-tag" style="--chip-d:440ms">${escapeHtml(edition)}</span>
+            `;
         }
 
         function finishLandingSequence() {
             _landingTimers.forEach(t => clearTimeout(t));
             _landingTimers = [];
             const overlay = document.getElementById('landing-sequence');
-            if (!overlay || overlay.style.display === 'none') return;
+            if (!overlay || overlay.style.display === 'none' || overlay.dataset.closing === '1') {
+                document.documentElement.classList.remove('landing-active');
+                return;
+            }
+            overlay.dataset.closing = '1';
             overlay.classList.add('closing');
+            document.documentElement.classList.remove('landing-active');
+            document.body.classList.add('landing-revealed');
+            setTimeout(() => document.body.classList.remove('landing-revealed'), 620);
             setTimeout(() => {
                 overlay.style.display = 'none';
                 overlay.classList.remove('closing', 'stage-logo', 'stage-roll');
+                delete overlay.dataset.closing;
                 const lockup = document.getElementById('landing-lockup');
                 if (lockup) lockup.classList.remove('expanded');
-            }, 620);
+                if (typeof checkAndShowAdPopup === 'function') {
+                    setTimeout(() => checkAndShowAdPopup(), 180);
+                }
+            }, 460);
         }
 
-        function showLandingIntroIfNeeded() {
-            const hasProfile = localStorage.getItem('squadProfile');
-            if (hasProfile) return;
+        function startLandingSequence() {
             const overlay = document.getElementById('landing-sequence');
             const lockup = document.getElementById('landing-lockup');
             const rollEl = document.getElementById('landing-text-roll');
-            if (!overlay || !lockup || !rollEl) return;
+            const subRow = document.getElementById('landing-sub-row');
+            const themeIcon = document.getElementById('landing-theme-icon');
+            if (!overlay || !lockup || !rollEl) {
+                document.documentElement.classList.remove('landing-active');
+                return;
+            }
 
             _landingTimers.forEach(t => clearTimeout(t));
             _landingTimers = [];
+            delete overlay.dataset.closing;
             overlay.classList.remove('closing', 'stage-logo', 'stage-roll');
             lockup.classList.remove('expanded');
+
+            const themeId = (typeof getActiveUiTheme === 'function') ? getActiveUiTheme() : 'default';
+            const meta = (typeof UI_THEME_META !== 'undefined' && UI_THEME_META[themeId])
+                ? UI_THEME_META[themeId]
+                : { logo: 'images/app-icon.svg' };
+            if (themeIcon && meta.logo) themeIcon.setAttribute('src', meta.logo);
+
             buildTextRollSpans(rollEl, 'SRM STUDENT HUB');
+            if (subRow) subRow.innerHTML = getLandingSubHtml(themeId);
+
             overlay.style.display = 'flex';
+            void overlay.offsetWidth;
 
             _landingTimers.push(setTimeout(() => {
                 overlay.classList.add('stage-logo');
-            }, 30));
+            }, 20));
 
             _landingTimers.push(setTimeout(() => {
                 lockup.classList.add('expanded');
                 overlay.classList.add('stage-roll');
-            }, 640));
+            }, 300));
 
             _landingTimers.push(setTimeout(() => {
                 finishLandingSequence();
-            }, 3200));
+            }, 1460));
+        }
+
+        function showLandingIntroIfNeeded() {
+            startLandingSequence();
         }
 
         function buildPenguinSvg(uid) {
@@ -19869,6 +20288,10 @@ function checkAndShowHolidayBanner(viewId) {
             } catch (e) {}
 
             showLandingIntroIfNeeded();
+        });
+
+        window.addEventListener('pageshow', (e) => {
+            if (e && e.persisted) startLandingSequence();
         });
 
         // ====== SKELETON LOADING HELPERS ======

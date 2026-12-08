@@ -211,6 +211,13 @@ INDIAN_FIRST_OCTETS = {"14", "27", "49", "103", "106", "117", "122", "125", "139
 class SRMPortalSession:
     def __init__(self, client_ip: Optional[str] = None):
         self.session = requests.Session()
+        try:
+            from requests.adapters import HTTPAdapter
+            adapter = HTTPAdapter(pool_connections=12, pool_maxsize=12)
+            self.session.mount("https://", adapter)
+            self.session.mount("http://", adapter)
+        except Exception:
+            pass
         self.session.headers.update(HEADERS)
 
         eff_ip = (client_ip or "").strip()
@@ -235,11 +242,115 @@ class SRMPortalSession:
         self.domain_field_name = "dtoken_x"
         self.captcha_field_name = "cptoken_x"
         self.random_delimiter = "0000"
+        self.captcha_url = None
         self.captcha_bytes = None
         self.load_ms = None
         self.last_body = ""
         self.last_status = None
         self.last_url = None
+
+    def refresh_captcha_image(self) -> bool:
+        """Fetch only a fresh CAPTCHA image on an already-initialized session."""
+        if not self.captcha_url:
+            return False
+        active_nonce = self.captcha_nonce or self.nonce or ""
+        proof = base64.b64encode(f"{active_nonce}:sp.srmist.edu.in".encode()).decode()
+        cr = self.session.get(
+            self.captcha_url,
+            headers={
+                "X-Domain-Proof": proof,
+                "Accept": "image/png, image/jpeg, image/svg+xml, image/*;q=0.9",
+                "Referer": LOGIN_URL,
+                "Sec-Fetch-Site": "same-origin",
+                "Sec-Fetch-Mode": "cors",
+                "Sec-Fetch-Dest": "empty",
+            },
+            timeout=10,
+        )
+        if cr.status_code == 200 and cr.content:
+            self.captcha_bytes = cr.content
+            self.load_ms = int(time.time() * 1000)
+            return True
+        print(f"[PORTAL] refresh_captcha_image: captcha image HTTP {cr.status_code}, len={len(cr.content) if cr.content else 0}", flush=True)
+        return False
+
+    def _parse_login_page_and_fetch_captcha(self, text: str, status_code: int = 200) -> bool:
+        m = re.search(r"window\.SECURE_CONFIG\s*=\s*\{[^}]*?nonce\s*:\s*'([^']+)'", text)
+        if not m:
+            m = re.search(r"window\.SECURE_CONFIG\.nonce\s*=\s*'([^']+)'", text)
+        self.captcha_nonce = m.group(1) if m else ""
+        if not self.captcha_nonce:
+            m_fp_val = re.search(r'id="fpNonce"\s*value="([^"]+)"', text)
+            self.nonce = m_fp_val.group(1) if m_fp_val else ""
+        else:
+            self.nonce = self.captcha_nonce
+
+        m_fp = re.search(r'id="fpNonce"\s*value="([^"]+)"', text)
+        self.fp_nonce = m_fp.group(1) if m_fp else ""
+
+        df = re.search(r'domainFieldName\s*=\s*[\'"]([^\'"]+)[\'"]', text)
+        cf = re.search(r'captchaFieldName\s*=\s*[\'"]([^\'"]+)[\'"]', text)
+        self.domain_field_name = df.group(1) if df else "dtoken_x"
+        self.captcha_field_name = cf.group(1) if cf else "cptoken_x"
+
+        m_delim = re.search(r"randomDelimiter\s*=\s*'([^']+)'", text)
+        self.random_delimiter = m_delim.group(1) if m_delim else "0000"
+
+        # Parse input fields preserving exact values of secureToken and honeypots
+        soup_page = BeautifulSoup(text, "html.parser")
+        form_el = soup_page.find("form", id="login_form") or soup_page.find("form")
+        fields = {}
+        if form_el:
+            for inp in form_el.find_all("input"):
+                inp_name = inp.get("name")
+                if inp_name:
+                    fields[inp_name] = inp.get("value") or ""
+        else:
+            for inp in soup_page.find_all("input"):
+                inp_name = inp.get("name")
+                if inp_name:
+                    fields[inp_name] = inp.get("value") or ""
+        self.login_form_fields = fields
+
+        # Extract server timestamp from secureToken if present
+        self.server_ts = None
+        sec_token = fields.get("secureToken", "")
+        if sec_token:
+            try:
+                decoded = base64.b64decode(sec_token).decode("utf-8", errors="ignore")
+                parts = decoded.split("|")
+                if len(parts) >= 1 and parts[0] and not self.fp_nonce:
+                    self.fp_nonce = parts[0]
+                if len(parts) >= 3 and parts[2].isdigit():
+                    self.server_ts = int(parts[2])
+            except Exception:
+                pass
+
+        m_cap = re.search(r"SCaptchaServlet[^'\" ]*", text)
+        if not m_cap:
+            is_f5 = "bobcmn" in text
+            print(f"[PORTAL] load_captcha: SCaptchaServlet not found (status={status_code}, len={len(text)}, f5_waf={is_f5})", flush=True)
+            return False
+        import html
+        seg = html.unescape(m_cap.group(0))
+        if not seg.startswith("/"):
+            seg = "/" + seg
+        if not seg.startswith("/srmiststudentportal"):
+            seg = "/srmiststudentportal" + seg
+        self.captcha_url = "https://sp.srmist.edu.in" + seg
+        return self.refresh_captcha_image()
+
+    def refresh_captcha(self) -> bool:
+        """Reuse POST response form tokens + warm session when retrying after a failed login attempt."""
+        try:
+            if self.last_body and "SCaptchaServlet" in self.last_body:
+                if self._parse_login_page_and_fetch_captcha(self.last_body, self.last_status or 200):
+                    return True
+            if self.captcha_url and self.refresh_captcha_image():
+                return True
+        except Exception as e:
+            print(f"[PORTAL] refresh_captcha exception: {e}", flush=True)
+        return self.load_captcha()
 
     def load_captcha(self) -> bool:
         try:
@@ -248,90 +359,8 @@ class SRMPortalSession:
                 r = self.session.get(LOGIN_URL, timeout=12)
             text = r.text or ""
             self.last_body = text
-
-            m = re.search(r"window\.SECURE_CONFIG\s*=\s*\{[^}]*?nonce\s*:\s*'([^']+)'", text)
-            if not m:
-                m = re.search(r"window\.SECURE_CONFIG\.nonce\s*=\s*'([^']+)'", text)
-            self.captcha_nonce = m.group(1) if m else ""
-            if not self.captcha_nonce:
-                m_fp_val = re.search(r'id="fpNonce"\s*value="([^"]+)"', text)
-                self.nonce = m_fp_val.group(1) if m_fp_val else ""
-            else:
-                self.nonce = self.captcha_nonce
-
-            m_fp = re.search(r'id="fpNonce"\s*value="([^"]+)"', text)
-            self.fp_nonce = m_fp.group(1) if m_fp else ""
-
-            df = re.search(r'domainFieldName\s*=\s*[\'"]([^\'"]+)[\'"]', text)
-            cf = re.search(r'captchaFieldName\s*=\s*[\'"]([^\'"]+)[\'"]', text)
-            self.domain_field_name = df.group(1) if df else "dtoken_x"
-            self.captcha_field_name = cf.group(1) if cf else "cptoken_x"
-
-            m_delim = re.search(r"randomDelimiter\s*=\s*'([^']+)'", text)
-            self.random_delimiter = m_delim.group(1) if m_delim else "0000"
-
-            # Parse input fields preserving exact values of secureToken and honeypots
-            soup_page = BeautifulSoup(text, "html.parser")
-            form_el = soup_page.find("form", id="login_form") or soup_page.find("form")
-            fields = {}
-            if form_el:
-                for inp in form_el.find_all("input"):
-                    inp_name = inp.get("name")
-                    if inp_name:
-                        fields[inp_name] = inp.get("value") or ""
-            else:
-                for inp in soup_page.find_all("input"):
-                    inp_name = inp.get("name")
-                    if inp_name:
-                        fields[inp_name] = inp.get("value") or ""
-            self.login_form_fields = fields
-
-            # Extract server timestamp from secureToken if present
-            self.server_ts = None
-            sec_token = fields.get("secureToken", "")
-            if sec_token:
-                try:
-                    decoded = base64.b64decode(sec_token).decode("utf-8", errors="ignore")
-                    parts = decoded.split("|")
-                    if len(parts) >= 1 and parts[0] and not self.fp_nonce:
-                        self.fp_nonce = parts[0]
-                    if len(parts) >= 3 and parts[2].isdigit():
-                        self.server_ts = int(parts[2])
-                except Exception:
-                    pass
-
-            m_cap = re.search(r"SCaptchaServlet[^'\" ]*", text)
-            if not m_cap:
-                is_f5 = "bobcmn" in text
-                print(f"[PORTAL] load_captcha: SCaptchaServlet not found (status={r.status_code}, len={len(text)}, f5_waf={is_f5})", flush=True)
-                return False
-            import html
-            seg = html.unescape(m_cap.group(0))
-            if not seg.startswith("/"):
-                seg = "/" + seg
-            if not seg.startswith("/srmiststudentportal"):
-                seg = "/srmiststudentportal" + seg
-            captcha_url = "https://sp.srmist.edu.in" + seg
-            active_nonce = self.captcha_nonce or self.nonce or ""
-            proof = base64.b64encode(f"{active_nonce}:sp.srmist.edu.in".encode()).decode()
-            cr = self.session.get(
-                captcha_url,
-                headers={
-                    "X-Domain-Proof": proof,
-                    "Accept": "image/png, image/jpeg, image/svg+xml, image/*;q=0.9",
-                    "Referer": LOGIN_URL,
-                    "Sec-Fetch-Site": "same-origin",
-                    "Sec-Fetch-Mode": "cors",
-                    "Sec-Fetch-Dest": "empty",
-                },
-                timeout=12,
-            )
-            if cr.status_code == 200 and cr.content:
-                self.captcha_bytes = cr.content
-                self.load_ms = int(time.time() * 1000)
-                return True
-            print(f"[PORTAL] load_captcha: captcha image HTTP {cr.status_code}, len={len(cr.content) if cr.content else 0}", flush=True)
-            return False
+            self.last_status = r.status_code
+            return self._parse_login_page_and_fetch_captcha(text, r.status_code)
         except Exception as e:
             print(f"[PORTAL] load_captcha exception: {e}", flush=True)
             return False
@@ -378,9 +407,9 @@ class SRMPortalSession:
             "Client-IP": self.client_ip,
             "X-Real-IP": self.client_ip,
         }
-        resp = self.session.post(LOGIN_SERVLET, data=fp_body, headers=headers, timeout=15)
+        resp = self.session.post(LOGIN_SERVLET, data=fp_body, headers=headers, timeout=12)
         if extract_and_apply_f5_cookie(self.session, resp.text or ""):
-            resp = self.session.post(LOGIN_SERVLET, data=fp_body, headers=headers, timeout=15)
+            resp = self.session.post(LOGIN_SERVLET, data=fp_body, headers=headers, timeout=12)
         body = resp.text or ""
         self.last_status = resp.status_code
         self.last_url = str(resp.url)
@@ -389,9 +418,25 @@ class SRMPortalSession:
         alert_chk = soup_chk.find(class_=lambda c: c and ("alert" in c or "error" in c))
         self.last_alert = alert_chk.get_text(separator=" ", strip=True) if alert_chk else ""
         url_lower = str(resp.url).lower()
+        body_lower = body.lower()
+
+        # Fail fast if LOGIN_SERVLET explicitly rejected us (avoid 2 wasted GETs on HRD_URL and ATT_URL)
+        if (
+            self.last_alert
+            or "youlogin" in url_lower
+            or "login_form" in body_lower
+            or "loginform" in body_lower
+            or "thegr8loginloader" in body_lower
+        ):
+            return self._classify_failure(body)
+
+        # Fetch Attendance directly first (POST already lands on HRDMain); fall back to HRD_URL only if needed
+        att_html = self.get_attendance_html()
+        if att_html:
+            return {"ok": True, "att_html": att_html}
 
         try:
-            self.session.get(HRD_URL, headers={"Referer": LOGIN_URL}, timeout=8)
+            self.session.get(HRD_URL, headers={"Referer": LOGIN_URL}, timeout=6)
         except Exception:
             pass
         att_html = self.get_attendance_html()
@@ -709,10 +754,9 @@ def _parse_portal_attendance(html_content: Optional[str], courses_list: List[Dic
     return att_list
 
 
-def _parse_portal_marks(portal: SRMPortalSession, marks_html: Optional[str], courses_list: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    marks_list = []
+def _prefetch_portal_mark_subjects(portal: SRMPortalSession, marks_html: Optional[str]) -> List[Dict[str, Any]]:
     if not marks_html:
-        return marks_list
+        return []
 
     soup = BeautifulSoup(marks_html, "html.parser")
     raw_subjects = []
@@ -786,7 +830,7 @@ def _parse_portal_marks(portal: SRMPortalSession, marks_html: Optional[str], cou
                         pass
         return tests
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
         futures = {ex.submit(fetch_inner, s): s for s in raw_subjects}
         for fut in concurrent.futures.as_completed(futures):
             s = futures[fut]
@@ -795,6 +839,11 @@ def _parse_portal_marks(portal: SRMPortalSession, marks_html: Optional[str], cou
             except Exception:
                 s["tests"] = []
 
+    return raw_subjects
+
+
+def _build_portal_marks(raw_subjects: List[Dict[str, Any]], courses_list: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    marks_list = []
     for s in raw_subjects:
         code = s["code"]
         title = s["title"]
@@ -823,6 +872,11 @@ def _parse_portal_marks(portal: SRMPortalSession, marks_html: Optional[str], cou
     return marks_list
 
 
+def _parse_portal_marks(portal: SRMPortalSession, marks_html: Optional[str], courses_list: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    raw_subjects = _prefetch_portal_mark_subjects(portal, marks_html)
+    return _build_portal_marks(raw_subjects, courses_list)
+
+
 def fetch_portal_data(username: str, password: str, courses_list: Optional[List[Dict[str, Any]]] = None, client_telemetry: Optional[str] = None, client_ip: Optional[str] = None) -> Dict[str, Any]:
     """
     Logs into sp.srmist.edu.in using Ratio-D's TinyOCR CAPTCHA solver and fetches
@@ -849,31 +903,36 @@ def fetch_portal_data(username: str, password: str, courses_list: Optional[List[
     last_fail_msg = "Could not authenticate with SRM Student Portal"
     last_reason = "auth_failed"
 
+    portal = SRMPortalSession(client_ip=client_ip)
+
     for attempt in range(1, max_attempts + 1):
         if time.time() - start_ts > 80.0:
             break
-        portal = SRMPortalSession(client_ip=client_ip)
+        if attempt >= 3 and attempt % 2 == 1:
+            portal = SRMPortalSession(client_ip=client_ip)
         att_rec = {"attempt": attempt}
         try:
-            if not portal.load_captcha() or not portal.captcha_bytes:
+            loaded = portal.load_captcha() if attempt == 1 or attempt % 2 == 1 else portal.refresh_captcha()
+            if not loaded or not portal.captcha_bytes:
                 print(f"[{netid}] [PORTAL] Attempt {attempt} load_captcha failed", flush=True)
                 att_rec["load_captcha"] = False
                 att_rec["last_body"] = (portal.last_body or "")[:300]
                 attempts_history.append(att_rec)
-                time.sleep(1.0)
+                portal = SRMPortalSession(client_ip=client_ip)
+                time.sleep(0.25)
                 continue
             att_rec["load_captcha"] = True
             solved = solve_captcha_bytes(portal.captcha_bytes)
             att_rec["solved"] = solved
             if not solved or len(solved) not in (5, 6):
-                if portal.load_captcha() and portal.captcha_bytes:
+                if portal.refresh_captcha_image() and portal.captcha_bytes:
                     solved = solve_captcha_bytes(portal.captcha_bytes)
                     att_rec["solved_retry"] = solved
             if not solved or len(solved) not in (5, 6):
                 print(f"[{netid}] [PORTAL] Attempt {attempt} solved captcha invalid ('{solved}')", flush=True)
                 att_rec["valid_captcha"] = False
                 attempts_history.append(att_rec)
-                time.sleep(1.0)
+                time.sleep(0.2)
                 continue
 
             print(f"[{netid}] [PORTAL-OCR] Attempt {attempt}/{max_attempts} predicted captcha: '{solved}'", flush=True)
@@ -896,29 +955,33 @@ def fetch_portal_data(username: str, password: str, courses_list: Optional[List[
             if reason in ("account_locked", "invalid_credentials_fatal"):
                 print(f"[{netid}] [PORTAL] Auth stopped ({reason}): {msg}", flush=True)
                 return {"success": False, "error": msg, "reason": "invalid_credentials", "attempts": attempts_history}
-            time.sleep(random.uniform(1.0, 1.8))
+            time.sleep(0.25)
         except Exception as e:
             print(f"[{netid}] [PORTAL] Attempt {attempt} error: {e}", flush=True)
             att_rec["error"] = str(e)
             attempts_history.append(att_rec)
-            time.sleep(1.0)
+            portal = SRMPortalSession(client_ip=client_ip)
+            time.sleep(0.25)
 
     if not active_portal or not att_html:
         return {"success": False, "error": last_fail_msg, "reason": last_reason, "attempts": attempts_history}
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+    # Pipeline marks -> inner-marks fetch concurrently while timetable and profile finish downloading
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
         f_marks = ex.submit(active_portal.get_marks_html)
         f_tt = ex.submit(active_portal.get_timetable_html)
         f_prof = ex.submit(active_portal.get_profile_html)
 
         marks_html = f_marks.result()
+        f_inner = ex.submit(_prefetch_portal_mark_subjects, active_portal, marks_html)
         tt_html = f_tt.result()
         prof_html = f_prof.result()
+        raw_mark_subjects = f_inner.result()
 
     timetable, parsed_courses = _parse_portal_timetable_and_courses(tt_html)
     courses_to_use = courses_list or parsed_courses or []
     att_list = _parse_portal_attendance(att_html, courses_to_use)
-    marks_list = _parse_portal_marks(active_portal, marks_html, courses_to_use)
+    marks_list = _build_portal_marks(raw_mark_subjects, courses_to_use)
     profile = _parse_portal_profile(prof_html, netid)
 
     print(

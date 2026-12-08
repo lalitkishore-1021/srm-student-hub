@@ -650,6 +650,8 @@ def get_portal_data_with_fallback(net_id, portal_pwd, *args, **kwargs):
                 'data': p_res.get('data', []),
                 'marks': p_res.get('marks', []),
                 'profile': p_res.get('profile', {}),
+                'timetable': p_res.get('timetable', {}),
+                'courses': p_res.get('courses', []),
                 'source': p_res.get('source', 'srm_portal')
             }
             c_dict[clean_id] = entry_data
@@ -692,6 +694,8 @@ def get_portal_data_with_fallback(net_id, portal_pwd, *args, **kwargs):
             'data': cached_entry.get('data', []),
             'marks': cached_entry.get('marks', []),
             'profile': cached_entry.get('profile', {}),
+            'timetable': cached_entry.get('timetable', {}),
+            'courses': cached_entry.get('courses', []),
             'source': 'srm_portal_verified'
         }
 
@@ -1032,7 +1036,7 @@ def portal_sync():
         att = p_res.get('data', [])
         marks = p_res.get('marks', [])
 
-        courses = client_courses or _STUDENT_COURSES_CACHE.get(net_id) or []
+        courses = client_courses or p_res.get('courses') or _STUDENT_COURSES_CACHE.get(net_id) or []
         if courses:
             course_by_code = {}
             for c in courses:
@@ -1077,7 +1081,7 @@ def portal_sync():
             'marks': marks,
             'profile': prof,
             'timetable': p_res.get('timetable') or {},
-            'courses': p_res.get('courses') or []
+            'courses': courses
         })
     except Exception as e:
         return jsonify({'success': False, 'error': f'Portal sync error: {str(e)}'})
