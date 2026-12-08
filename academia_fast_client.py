@@ -14,6 +14,7 @@ Direct HTTP client for academia.srmist.edu.in using Zoho signin.ac endpoint:
 import html
 import re
 import time
+import urllib.parse
 from typing import Any, Dict, List, Optional
 from bs4 import BeautifulSoup
 import requests
@@ -54,6 +55,201 @@ def smart_extract_zoho(raw_html: str) -> Optional[str]:
         return html.unescape(hidden['zmlvalue']).replace(r'\-', '-').replace(r'\/', '/')
     return None
 
+def _terminate_academia_sessions(
+    session: requests.Session,
+    redirect_uri: str,
+    uri_prefix: str,
+    service_url: str,
+    base_url: str,
+    nav_headers: Dict[str, str],
+    api_headers: Dict[str, str],
+    clean_user: str,
+) -> None:
+    """Clear Zoho concurrent session blocks/reminders when Academia hits active-session limit."""
+    print(f"[{clean_user}] Handling Academia session limit prompt ({redirect_uri.split('?')[0]})...", flush=True)
+    try:
+        session.get(redirect_uri, headers=nav_headers, timeout=10)
+    except Exception:
+        pass
+    fresh_csr = session.cookies.get('iamcsr', '')
+    term_headers = {
+        **api_headers,
+        'Referer': redirect_uri,
+        **({'X-ZCSRF-TOKEN': f'iamcsrcoo={fresh_csr}'} if fresh_csr else {}),
+    }
+    if 'block-sessions' in redirect_uri:
+        try:
+            del_r = session.delete(f'{base_url}{uri_prefix}/webclient/v1/announcement/pre/blocksessions', headers=term_headers, timeout=10)
+            print(f"[{clean_user}] Blocked sessions cleared (HTTP {del_r.status_code})", flush=True)
+        except Exception as e:
+            print(f"[{clean_user}] Warning clearing blocked sessions: {e}", flush=True)
+    else:
+        try:
+            del_r = session.delete(f'{base_url}{uri_prefix}/webclient/v1/account/self/user/self/activesessions', headers=term_headers, timeout=10)
+            print(f"[{clean_user}] Active sessions cleared (HTTP {del_r.status_code})", flush=True)
+        except Exception as e:
+            print(f"[{clean_user}] Warning clearing active sessions: {e}", flush=True)
+        try:
+            session.get(
+                f'{base_url}{uri_prefix}/announcement/sessions-reminder/next',
+                params={'status': '2', 'serviceurl': service_url, 'service_language': 'en', 'orgtype': '40'},
+                headers={**nav_headers, 'Referer': redirect_uri},
+                allow_redirects=True,
+                timeout=12,
+            )
+        except Exception as e:
+            print(f"[{clean_user}] Warning confirming session closure: {e}", flush=True)
+
+
+def _login_academia_v2(session: requests.Session, clean_user: str, password: str, t0: float) -> Optional[Dict[str, Any]]:
+    """
+    Authenticate with Academia via Zoho IAM v2 (lookup -> primary/password -> redirect).
+    Returns None when session cookies are ready, or an error dict on failure.
+    """
+    base_url = 'https://academia.srmist.edu.in'
+    service_url = f'{base_url}/portal/academia-academic-services/redirectFromLogin'
+    ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+    nav_headers = {
+        'User-Agent': ua,
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'Accept-Language': 'en-US,en;q=0.9',
+    }
+
+    default_signin = (
+        f'{base_url}/accounts/p/10002227248/signin'
+        '?hide_fp=true&orgtype=40&service_language=en'
+        '&css_url=/49910842/academia-academic-services/downloadPortalCustomCss/login&dcc=true'
+    )
+    signin_url = default_signin
+    try:
+        r_home = session.get(f'{base_url}/', headers=nav_headers, timeout=15)
+        m_iframe = re.search(r'https://academia\.srmist\.edu\.in/accounts/p/[^\s"\'<>]+signin[^\s"\'<>]*', r_home.text)
+        if m_iframe:
+            signin_url = html.unescape(m_iframe.group(0))
+    except Exception as e1:
+        print(f"[{clean_user}] Academia home fetch retry ({e1})", flush=True)
+        try:
+            r_home = session.get(f'{base_url}/', headers=nav_headers, timeout=18)
+            m_iframe = re.search(r'https://academia\.srmist\.edu\.in/accounts/p/[^\s"\'<>]+signin[^\s"\'<>]*', r_home.text)
+            if m_iframe:
+                signin_url = html.unescape(m_iframe.group(0))
+        except Exception as e2:
+            return {'success': False, 'error': f'Network error contacting Academia: {str(e2)}'}
+
+    uri_prefix = '/accounts/p/40-10002227248'
+    try:
+        r_signin = session.get(signin_url, headers={**nav_headers, 'Referer': f'{base_url}/'}, timeout=15)
+        m_prefix = re.search(r"uriPrefix\s*=\s*['\"]([^'\"]+)['\"]", r_signin.text)
+        if m_prefix:
+            uri_prefix = m_prefix.group(1).strip()
+    except Exception as e:
+        return {'success': False, 'error': f'Network error loading Academia login frame: {str(e)}'}
+
+    iamcsr = session.cookies.get('iamcsr', '')
+    if not iamcsr:
+        print(f"[{clean_user}] Missing iamcsr cookie (cookies={list(session.cookies.keys())})", flush=True)
+        return {'success': False, 'error': 'Academia login security token missing. Please try again.'}
+
+    api_headers = {
+        'User-Agent': ua,
+        'Accept': '*/*',
+        'Origin': base_url,
+        'Referer': signin_url,
+        'X-ZCSRF-TOKEN': f'iamcsrcoo={iamcsr}',
+    }
+    cli_time = str(int(time.time() * 1000))
+    lookup_url = f'{base_url}{uri_prefix}/signin/v2/lookup/{urllib.parse.quote(clean_user, safe="")}'
+    try:
+        r_lookup = session.post(
+            lookup_url,
+            data={
+                'mode': 'primary',
+                'cli_time': cli_time,
+                'orgtype': '40',
+                'service_language': 'en',
+                'serviceurl': service_url,
+            },
+            headers={**api_headers, 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'},
+            timeout=15,
+        )
+        lj = r_lookup.json()
+    except Exception as e:
+        print(f"[{clean_user}] Academia lookup error: {e}", flush=True)
+        return {'success': False, 'error': f'Academia lookup failed: {str(e)}'}
+
+    lookup_obj = lj.get('lookup') if isinstance(lj, dict) else None
+    if not isinstance(lookup_obj, dict) or not lookup_obj.get('identifier') or not lookup_obj.get('digest'):
+        l_msg = (lj.get('localized_message') or lj.get('message') or 'Account lookup failed.') if isinstance(lj, dict) else 'Invalid lookup response.'
+        l_codes = ({e.get('code') for e in (lj.get('errors') or []) if isinstance(e, dict)} | ({lj.get('code')} if lj.get('code') else set())) if isinstance(lj, dict) else set()
+        print(f"[{clean_user}] Lookup failed: codes={l_codes} msg={l_msg}", flush=True)
+        if any('HIP' in str(c) or 'CAP' in str(c) for c in l_codes) or 'captcha' in l_msg.lower():
+            return {'success': False, 'error': 'Academia security check (CAPTCHA) required. Please try again in 1 minute.'}
+        return {'success': False, 'auth_failed': True, 'error': 'Wrong NetID/Email or Academia account does not exist.'}
+
+    zuid = lookup_obj['identifier']
+    digest = lookup_obj['digest']
+    pwd_url = f'{base_url}{uri_prefix}/signin/v2/primary/{zuid}/password'
+    try:
+        r_pwd = session.post(
+            pwd_url,
+            params={
+                'digest': digest,
+                'cli_time': cli_time,
+                'orgtype': '40',
+                'service_language': 'en',
+                'serviceurl': service_url,
+            },
+            json={'passwordauth': {'password': password}},
+            headers={**api_headers, 'Content-Type': 'application/json;charset=UTF-8'},
+            timeout=15,
+        )
+        pj = r_pwd.json()
+    except Exception as e:
+        print(f"[{clean_user}] Academia password auth response error: {e}", flush=True)
+        return {'success': False, 'error': f'Academia password verification failed: {str(e)}'}
+
+    st_code = pj.get('status_code')
+    code = pj.get('code')
+    err_codes = {e.get('code') for e in (pj.get('errors') or []) if isinstance(e, dict)} | ({code} if code else set())
+    if not (isinstance(st_code, int) and 200 <= st_code <= 299) or pj.get('errors'):
+        loc_msg = pj.get('localized_message') or pj.get('message') or 'Invalid Academia credentials.'
+        print(f"[{clean_user}] Password auth rejected: status={st_code} codes={err_codes} msg={loc_msg}", flush=True)
+        if 'IN102' in err_codes or 'IN101' in err_codes or any(w in loc_msg.lower() for w in ('password', 'incorrect', 'invalid', 'mismatch')):
+            return {'success': False, 'auth_failed': True, 'error': f"{loc_msg.rstrip('.')}. Make sure this is your Academia password!"}
+        if any('HIP' in str(c) or 'CAP' in str(c) for c in err_codes) or 'captcha' in loc_msg.lower():
+            return {'success': False, 'error': 'Academia security check (CAPTCHA) required. Please try again in 1 minute.'}
+        return {'success': False, 'error': loc_msg}
+
+    if code == 'MFA302':
+        print(f"[{clean_user}] Academia MFA prompt detected", flush=True)
+        return {'success': False, 'error': 'Two-factor authentication (MFA) is enabled on your Academia account.'}
+
+    res_name = pj.get('resource_name') or 'passwordauth'
+    auth_obj = pj.get(res_name) if isinstance(pj.get(res_name), dict) else (pj.get('passwordauth') or {})
+    redirect_uri = auth_obj.get('redirect_uri') if isinstance(auth_obj, dict) else None
+    if redirect_uri:
+        if redirect_uri.startswith('/'):
+            redirect_uri = base_url + redirect_uri
+        if 'block-sessions' in redirect_uri or 'sessions-reminder' in redirect_uri:
+            _terminate_academia_sessions(session, redirect_uri, uri_prefix, service_url, base_url, nav_headers, api_headers, clean_user)
+        else:
+            try:
+                r_red = session.get(redirect_uri, headers={**nav_headers, 'Referer': signin_url}, allow_redirects=True, timeout=15)
+                if 'block-sessions' in (r_red.url or '') or 'sessions-reminder' in (r_red.url or ''):
+                    _terminate_academia_sessions(session, r_red.url, uri_prefix, service_url, base_url, nav_headers, api_headers, clean_user)
+            except Exception as e:
+                print(f"[{clean_user}] Redirect follow warning: {e}", flush=True)
+
+    # Ensure Zoho Creator portal session cookies are finalized on academia-academic-services
+    try:
+        session.get(service_url, headers=nav_headers, allow_redirects=True, timeout=12)
+    except Exception:
+        pass
+
+    print(f"[{clean_user}] Logged into Academia (IAM v2) in {time.time()-t0:.2f}s!", flush=True)
+    return None
+
+
 def fetch_academia_fast(email: str, password: str, batch_override: Optional[Any] = None) -> Dict[str, Any]:
     t0 = time.time()
     clean_user = email.strip()
@@ -64,55 +260,12 @@ def fetch_academia_fast(email: str, password: str, batch_override: Optional[Any]
     headers = {
         'Origin': 'https://academia.srmist.edu.in',
         'Referer': 'https://academia.srmist.edu.in/',
-        'User-Agent': 'Mozilla/5.0'
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
     }
 
-    login_url = 'https://academia.srmist.edu.in/accounts/signin.ac'
-    payload = {
-        'username': clean_user,
-        'password': password,
-        'client_portal': 'true',
-        'portal': '10002227248',
-        'servicename': 'ZohoCreator',
-        'serviceurl': 'https://academia.srmist.edu.in/',
-        'is_ajax': 'true',
-        'grant_type': 'password',
-        'service_language': 'en'
-    }
-
-    try:
-        r = session.post(login_url, data=payload, headers=headers, timeout=22)
-    except Exception:
-        try:
-            time.sleep(0.8)
-            r = session.post(login_url, data=payload, headers=headers, timeout=25)
-        except Exception as e2:
-            return {'success': False, 'error': f'Network error contacting Academia: {str(e2)}'}
-
-    try:
-        resp_json = r.json()
-    except Exception:
-        return {'success': False, 'error': 'Academia returned an unexpected response. Please try again.'}
-
-    if resp_json.get('status') == 'fail' or 'error' in resp_json:
-        err = resp_json.get('error', {})
-        msg = err.get('password') or err.get('msg') or err.get('username') or 'Invalid Academia email or password.'
-        return {'success': False, 'error': f'{msg}. Make sure this is your Academia password!'}
-
-    token_data = resp_json.get('data', {})
-    token = token_data.get('access_token')
-    redirect_url = token_data.get('oauthorize_uri')
-    if not token or not redirect_url:
-        return {'success': False, 'error': 'Failed to obtain Academia access token.'}
-
-    # Exchange access token for session cookie with allow_redirects=False (instant ~300ms)
-    auth_url = f'{redirect_url}&access_token={token}'
-    try:
-        session.get(auth_url, headers=headers, allow_redirects=False, timeout=20)
-    except Exception as e:
-        return {'success': False, 'error': f'Academia authorization failed: {str(e)}'}
-
-    print(f"[{clean_user}] Logged into Academia in {time.time()-t0:.2f}s!", flush=True)
+    auth_err = _login_academia_v2(session, clean_user, password, t0)
+    if auth_err is not None:
+        return auth_err
 
     # 1. Fetch My_Time_Table and My_Attendance pages concurrently
     import concurrent.futures
@@ -173,6 +326,7 @@ def fetch_academia_fast(email: str, password: str, batch_override: Optional[Any]
             print(f"[{clean_user}] Attendance page fetch error: {e}", flush=True)
 
     if not prof_html and not att_html:
+        print(f"[{clean_user}] Page extraction failed: prof_html=None att_html=None (status/auth cookie issue)", flush=True)
         return {'success': False, 'error': 'Could not extract academic data from Academia.'}
 
     soup_p = BeautifulSoup(prof_html or att_html, 'html.parser')

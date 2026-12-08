@@ -1,6 +1,15 @@
 
+import sys
 import time
 import threading
+
+try:
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(line_buffering=True)
+    if hasattr(sys.stderr, 'reconfigure'):
+        sys.stderr.reconfigure(line_buffering=True)
+except Exception:
+    pass
 import concurrent.futures
 import queue
 import os
@@ -723,6 +732,8 @@ def start_session():
     
     acad_pwd = (data.get('pwd') or '').strip()
     portal_pwd = (data.get('portalPwd') or data.get('portal_pwd') or '').strip()
+    reg_log = (data.get('regNo') or '').split('@')[0].strip().lower() or 'unknown'
+    print(f"[{reg_log}] [START_SESSION] sync_id={sync_id} acad={bool(acad_pwd)} portal={bool(portal_pwd)} ip={client_ip}", flush=True)
 
     def worker_wrapper(reg_no, acad_pwd_in, portal_pwd_in, batch, sid):
         import concurrent.futures
@@ -797,14 +808,24 @@ def start_session():
             if not ac_ok and not portal_ok:
                 p_err = (portal_res or {}).get('error', '')
                 ac_err = (ac_res or {}).get('error', '')
-                if not portal_pwd_in:
-                    final_err = "Wrong NetID or Password. Please check your Academia password."
+                print(f"[{net_id}] [AUTH FAIL] ac_err={ac_err!r} p_err={p_err!r}", flush=True)
+                is_auth_fail = bool((ac_res or {}).get('auth_failed')) or any(
+                    w in (ac_err + ' ' + p_err).lower()
+                    for w in ['wrong', 'invalid', 'incorrect', 'credential', 'does not exist']
+                )
+                is_net_err = any(
+                    w in (ac_err + ' ' + p_err).lower()
+                    for w in ['network', 'timeout', 'timed out', 'connection', 'captcha', 'mfa', 'security', 'unavailable', 'token missing']
+                )
+                if is_auth_fail:
+                    if not portal_pwd_in:
+                        final_err = "Wrong NetID or Password. Please check your Academia password."
+                    else:
+                        final_err = "Wrong NetID or Password. Please check your Academia & SRM Portal passwords."
+                elif is_net_err:
+                    final_err = ac_err or p_err or "University servers took too long to respond. Please try again."
                 else:
-                    final_err = "Wrong NetID or Password. Please check your Academia & SRM Portal passwords."
-                if any(w in p_err.lower() or w in ac_err.lower() for w in ['password', 'credential', 'invalid', 'wrong']):
-                    pass
-                elif 'network' in p_err.lower() or 'network' in ac_err.lower() or 'timeout' in p_err.lower() or 'timeout' in ac_err.lower():
-                    final_err = "University servers took too long to respond. Please try again."
+                    final_err = ac_err or p_err or "Login verification failed. Please try again."
                 sync_jobs[sid] = {'status': 'failed', 'result': {'success': False, 'error': final_err}, 'timestamp': time.time()}
                 return
 
@@ -915,11 +936,17 @@ def start_session():
                 name = save_prof.get('name', net_id.upper())
                 if 'offline' not in name.lower() and name.lower() != 'student':
                     save_student_to_db(net_id, name, register_no, result.get('data', []), result.get('marks', []), is_mock=result.get('is_mock_attendance', False))
+                print(
+                    f"[{net_id}] [LOGIN SUCCESS] name={name!r} reg={register_no} att={len(merged_att)} marks={len(merged_marks)} courses={len(merged_courses)} tt={tt_classes_count}",
+                    flush=True,
+                )
 
             sync_jobs[sid] = {'status': 'completed', 'result': result, 'timestamp': time.time()}
         except queue.Empty:
+            print(f"[{reg_no}] [SYNC TIMEOUT] queue.Empty in worker_wrapper", flush=True)
             sync_jobs[sid] = {'status': 'failed', 'result': {'success': False, 'error': 'Background task crashed or timed out.'}, 'timestamp': time.time()}
         except Exception as e:
+            print(f"[{reg_no}] [SYNC EXCEPTION] {e}", flush=True)
             sync_jobs[sid] = {'status': 'failed', 'result': {'success': False, 'error': f'Background task exception: {str(e)}'}, 'timestamp': time.time()}
 
     t = threading.Thread(target=worker_wrapper, args=(data.get('regNo'), acad_pwd, portal_pwd, data.get('batch', 1), sync_id))
@@ -964,11 +991,13 @@ def portal_sync():
     if not net_id or not portal_pwd:
         return jsonify({'success': False, 'error': 'Please enter your SRM Student Portal Password.'}), 400
 
+    print(f"[{net_id}] [PORTAL_SYNC] start ip={client_ip}", flush=True)
     try:
         p_res = get_portal_data_with_fallback(net_id, portal_pwd, client_telemetry=data.get('telemetry'), client_ip=client_ip)
         if not p_res or not p_res.get('success'):
             err = (p_res or {}).get('error', 'SRM Portal authentication failed.')
             reason = (p_res or {}).get('reason', '')
+            print(f"[{net_id}] [PORTAL_SYNC FAIL] reason={reason!r} err={err!r}", flush=True)
             if reason in ('invalid_credentials', 'invalid_credentials_fatal') or any(w in err.lower() for w in ['wrong password', 'user id or password entered is invalid']):
                 err = 'Invalid SRM Student Portal Password. Student Portal (sp.srmist.edu.in) uses a separate password from Academia (default is your Date of Birth in DDMMYYYY format). You can reset it at https://ssp.srmist.edu.in/resetpassword/'
             elif not err or err == 'Could not authenticate with SRM Student Portal':
@@ -1013,6 +1042,7 @@ def portal_sync():
         save_reg = prof.get('reg_no') or net_id.upper()
         if 'offline' not in save_name.lower() and save_name.lower() != 'student':
             save_student_to_db(net_id, save_name, save_reg, att, marks, is_mock=False)
+        print(f"[{net_id}] [PORTAL_SYNC SUCCESS] att={len(att)} marks={len(marks)}", flush=True)
 
         return jsonify({
             'success': True,
