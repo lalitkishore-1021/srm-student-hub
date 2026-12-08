@@ -496,6 +496,7 @@ def _parse_portal_profile(html_content: Optional[str], netid: str) -> Dict[str, 
     profile = {
         "name": "",
         "reg_no": netid.upper(),
+        "regNo": netid.upper(),
         "program": "",
         "department": "",
         "section": "",
@@ -516,8 +517,15 @@ def _parse_portal_profile(html_content: Optional[str], netid: str) -> Dict[str, 
                 continue
             if "student name" in label:
                 profile["name"] = val
+            elif (
+                not profile["name"]
+                and label.strip(" :") in ("name", "full name", "student's name", "candidate name")
+                and not any(x in label for x in ("father", "mother", "guardian", "advisor", "school", "college"))
+            ):
+                profile["name"] = val
             elif "register no" in label or "registration" in label:
                 profile["reg_no"] = val
+                profile["regNo"] = val
             elif "institution" in label or "department" in label:
                 profile["department"] = val
             elif "program" in label:

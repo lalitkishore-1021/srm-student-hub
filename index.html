@@ -2601,6 +2601,7 @@
             transform-origin: center;
             transform-box: fill-box;
         }
+        .penguin-actor svg { overflow: visible; }
         .peng-cheek {
             transition: opacity 0.3s ease;
             opacity: 0.45;
@@ -2608,6 +2609,14 @@
         .peng-eye-lid-peek {
             transition: transform 0.25s ease, opacity 0.25s ease;
             opacity: 0;
+        }
+        .peng-watch, .peng-eyes-relieved, .peng-mouth-phew, .peng-sigh-puff {
+            opacity: 0;
+            transition: opacity 0.26s ease;
+            pointer-events: none;
+        }
+        .peng-eye-blink, .peng-mouth-smile {
+            transition: opacity 0.22s ease;
         }
 
         /* Penguin States */
@@ -2638,6 +2647,86 @@
         }
         .penguin-actor[data-state="peek"] .peng-head-group {
             transform: rotate(-4deg) translateY(1.5px);
+        }
+
+        /* Penguin Waiting / Watching Clock Pose (~5s sync wait) */
+        .penguin-actor[data-state="watch"] {
+            animation: pengWaitBob 1.1s ease-in-out infinite;
+        }
+        .penguin-actor[data-state="watch"] .peng-hand-l {
+            transform: translate(11px, -23px) rotate(-14deg) scale(1.06);
+        }
+        .penguin-actor[data-state="watch"] .peng-hand-r {
+            transform: translate(-11px, -17px) rotate(14deg);
+        }
+        .penguin-actor[data-state="watch"] .peng-watch {
+            opacity: 1;
+        }
+        .penguin-actor[data-state="watch"] .peng-watch-hand {
+            transform-origin: 36px 96px;
+            animation: pengWatchTick 1.6s linear infinite;
+        }
+        .penguin-actor[data-state="watch"] .peng-brow-l,
+        .penguin-actor[data-state="watch"] .peng-brow-r {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .penguin-actor[data-state="watch"] .peng-pupils {
+            animation: pengWatchGlance 2.2s ease-in-out infinite;
+        }
+        .penguin-actor[data-state="watch"] .peng-head-group {
+            transform: rotate(-5deg) translateY(1px);
+        }
+        @keyframes pengWaitBob {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-3px) rotate(-1.5deg); }
+        }
+        @keyframes pengWatchTick {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes pengWatchGlance {
+            0%, 100% { transform: translate(-4.2px, 3.8px); }
+            50% { transform: translate(-2.6px, 4.6px); }
+        }
+
+        /* Penguin 100% Completion Celebration ("Huuusss! Finally") */
+        .penguin-actor[data-state="phew"] {
+            animation: pengPhewBounce 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .penguin-actor[data-state="phew"] .peng-eye-blink,
+        .penguin-actor[data-state="phew"] .peng-mouth-smile {
+            opacity: 0;
+        }
+        .penguin-actor[data-state="phew"] .peng-eyes-relieved,
+        .penguin-actor[data-state="phew"] .peng-mouth-phew {
+            opacity: 1;
+        }
+        .penguin-actor[data-state="phew"] .peng-cheek {
+            opacity: 0.95;
+        }
+        .penguin-actor[data-state="phew"] .peng-hand-l {
+            transform: translate(-8px, 4px) rotate(-26deg);
+        }
+        .penguin-actor[data-state="phew"] .peng-hand-r {
+            transform: translate(8px, 4px) rotate(26deg);
+        }
+        .penguin-actor[data-state="phew"] .peng-head-group {
+            transform: translateY(2px) rotate(2deg);
+        }
+        .penguin-actor[data-state="phew"] .peng-sigh-puff {
+            opacity: 1;
+            animation: pengSighFloat 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes pengPhewBounce {
+            0% { transform: translateY(0) scale(1); }
+            40% { transform: translateY(-7px) scale(1.06); }
+            100% { transform: translateY(0) scale(1); }
+        }
+        @keyframes pengSighFloat {
+            0% { opacity: 0; transform: translate(-6px, 8px) scale(0.72); }
+            25% { opacity: 1; transform: translate(0px, 0px) scale(1.04); }
+            100% { opacity: 0.96; transform: translate(5px, -8px) scale(1); }
         }
 
         /* Circular Shell + Progressive Perimeter Ring around Login Orb */
@@ -2918,14 +3007,43 @@
         .login-auth-btn:active {
             transform: translateY(1px) scale(0.98);
         }
+        .login-mode-switch {
+            background: rgba(168, 85, 247, 0.11);
+            border: 1px solid rgba(192, 132, 252, 0.28);
+            color: #e9d5ff;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            margin-top: 2px;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s, transform 0.18s;
+            max-width: 100%;
+            white-space: nowrap;
+        }
+        .login-mode-switch:hover {
+            background: rgba(168, 85, 247, 0.24);
+            border-color: rgba(216, 180, 254, 0.55);
+            transform: translateY(-1px);
+        }
+        .login-mode-switch.is-portal {
+            background: rgba(99, 102, 241, 0.16);
+            border-color: rgba(165, 180, 252, 0.36);
+            color: #c7d2fe;
+        }
         @media (max-width: 440px) {
             .login-orb-shell {
                 width: min(372px, 95vw);
                 height: min(372px, 95vw);
             }
             .login-card-enhanced {
-                padding: 26px 32px 22px;
+                padding: 22px 30px 18px;
             }
+            #login-card-box .login-headline { font-size: 1.42rem; margin-bottom: 2px; }
+            #login-card-box .login-subtext { margin-bottom: 9px; font-size: 0.73rem; }
+            #login-card-box .login-input { padding: 10px 38px 10px 36px; font-size: 0.81rem; }
+            #login-card-box .login-auth-btn { padding: 11px 18px; font-size: 0.83rem; margin-top: 2px; }
+            .login-mode-switch { font-size: 0.67rem; padding: 5px 11px; margin-top: 1px; }
             #portal-card-box {
                 padding: 24px 32px 18px;
             }
@@ -2935,7 +3053,7 @@
             #portal-card-box .login-input { padding: 10px 38px 10px 36px; font-size: 0.81rem; }
             #portal-card-box .login-auth-btn { padding: 11px 18px; font-size: 0.82rem; margin-top: 2px; }
             #portal-card-box .orb-status-pill { padding: 6px 10px; font-size: 0.68rem; line-height: 1.24; }
-            #login-form-container, .portal-orb-form { max-width: 264px; gap: 8px; }
+            #login-form-container, .portal-orb-form { max-width: 264px; gap: 7px; }
             .login-input { padding: 11px 40px 11px 38px; font-size: 0.84rem; }
             .login-subtext { margin-bottom: 12px; font-size: 0.76rem; }
             .penguin-actor { width: 116px; height: 92px; margin-bottom: -22px; }
@@ -10025,7 +10143,7 @@
                 </svg>
                 <div class="login-card-enhanced" id="login-card-box">
                     <h2 class="login-headline">Login</h2>
-                    <p class="login-subtext">Use Academia credentials</p>
+                    <p class="login-subtext" id="login-mode-subtext">Use Academia credentials</p>
 
                     <div id="login-form-container">
                         <div class="login-input-wrapper">
@@ -10047,17 +10165,21 @@
                                 <span class="login-switch-track"><span class="login-switch-thumb"></span></span>
                                 <span>Remember me</span>
                             </label>
-                            <a href="https://academia.srmist.edu.in/" target="_blank" rel="noopener noreferrer" class="login-forgot-link">Forgot password?</a>
+                            <a href="https://academia.srmist.edu.in/" id="login-forgot-link" target="_blank" rel="noopener noreferrer" class="login-forgot-link">Forgot password?</a>
                         </div>
 
                         <button class="login-auth-btn" id="login-auth-btn" onclick="startLiveSync()">SIGN IN</button>
+
+                        <button type="button" id="login-mode-switch-btn" class="login-mode-switch" onclick="toggleLoginRegulationMode()">
+                            2026+ New Regulation? Use Student Portal &rarr;
+                        </button>
                     </div>
 
                     <div id="login-loader-container" style="display: none; flex-direction: column; align-items: center; justify-content: center; margin-top: 8px; width: 100%; max-width: 268px;">
                         <div class="orb-pct-pill" id="login-progress-pct"><span class="orb-spinner" style="margin-right:8px;"></span><span id="login-progress-pct-text">0%</span></div>
                         <h3 id="sync-status" style="margin: 0 0 10px 0; font-size: 0.88rem; color: #e9d5ff; font-family: 'Space Grotesk', 'Montserrat', sans-serif; line-height: 1.4;">Connecting to Academia...</h3>
                         <div id="login-tip" style="color: rgba(216,180,254,0.68); font-size: 0.76rem; font-style: italic; min-height: 34px; padding: 0 6px; text-align: center; transition: opacity 0.3s; line-height: 1.38;">Did you know? The library has a massive collection of e-books available for free.</div>
-                        <button id="login-back-btn" class="action-btn" style="display: none; margin-top: 12px; background: rgba(168,85,247,0.22); border: 1px solid rgba(192,132,252,0.35); color: #fff; border-radius: 999px; padding: 9px 22px; font-weight: 700;" onclick="document.getElementById('login-loader-container').style.display='none'; document.getElementById('login-form-container').style.display='flex'; if(typeof setOrbProgress==='function') setOrbProgress('login', 0, 'idle'); this.style.display='none'; window.abortLoginSync=true;">&#8592; Try Again</button>
+                        <button id="login-back-btn" class="action-btn" style="display: none; margin-top: 12px; background: rgba(168,85,247,0.22); border: 1px solid rgba(192,132,252,0.35); color: #fff; border-radius: 999px; padding: 9px 22px; font-weight: 700;" onclick="document.getElementById('login-loader-container').style.display='none'; document.getElementById('login-form-container').style.display='flex'; if(typeof setOrbProgress==='function') setOrbProgress('login', 0, 'idle'); if(window.loginPenguinCtrl) window.loginPenguinCtrl.setState('idle'); this.style.display='none'; window.abortLoginSync=true;">&#8592; Try Again</button>
                     </div>
                 </div>
             </div>
@@ -12495,6 +12617,24 @@
             }
         }
 
+        function updateWelcomeGreeting(profile) {
+            try {
+                const wn = document.getElementById('welcomeName');
+                if (!wn || !profile) return;
+                const rawName = (profile.name || '').trim();
+                const firstName = rawName ? rawName.split(/\s+/)[0] : 'User';
+                const hour = new Date().getHours();
+                const day = new Date().getDay();
+                let greeting = "Hi, " + firstName;
+                if (day === 0) greeting = "It's Sunday. No classes. Enjoy your day off, " + firstName + "!";
+                else if (hour >= 5 && hour < 12) greeting = "Good morning, " + firstName + ".";
+                else if (hour >= 12 && hour < 17) greeting = "Good afternoon, " + firstName + ".";
+                else if (hour >= 17 && hour < 21) greeting = "Good evening, " + firstName + ". Time to review?";
+                else greeting = "Late night grind, " + firstName + "?";
+                wn.innerText = greeting;
+            } catch (e) {}
+        }
+
         function renderProfile(profile) {
             if (!profile) return;
             // Helper: detect if a name is a real person name (not a netid/stub)
@@ -12515,16 +12655,17 @@
                     displayName = savedProf.name;
                 } else {
                     // Last resort: show netid or STUDENT — don't crash
-                    const netId = (profile.regNo || localStorage.getItem('squadNetId') || localStorage.getItem('syncRegNo') || '').split('@')[0];
+                    const netId = (profile.regNo || profile.reg_no || localStorage.getItem('squadNetId') || localStorage.getItem('syncRegNo') || '').split('@')[0];
                     displayName = netId.toUpperCase() || 'STUDENT';
                 }
             }
             if (!displayName) displayName = 'STUDENT';
+            updateWelcomeGreeting({ name: displayName });
 
             const nameEl = document.querySelector('.id-name');
             const regEl = document.querySelector('.id-reg');
             if (nameEl) nameEl.innerText = displayName.toUpperCase();
-            if (regEl) regEl.innerText = (profile.regNo || '').toUpperCase();
+            if (regEl) regEl.innerText = (profile.regNo || profile.reg_no || '').toUpperCase();
 
             // Use specific IDs for detail spans
             const courseSpan = document.getElementById('id-detail-course');
@@ -13106,6 +13247,7 @@
                 submitBtn.innerText = 'SYNCING...';
             }
             setOrbProgress('portal', 10, 'loading');
+            if (window.portalPenguinCtrl) window.portalPenguinCtrl.setState('watch');
             if (statusBox) {
                 statusBox.style.display = 'flex';
                 statusBox.style.alignItems = 'center';
@@ -13147,6 +13289,7 @@
                 
                 if (!data.success) {
                     setOrbProgress('portal', 100, 'error');
+                    if (window.portalPenguinCtrl) window.portalPenguinCtrl.setState('idle');
                     if (submitBtn) {
                         submitBtn.disabled = false;
                         submitBtn.innerText = 'TRY AGAIN';
@@ -13185,6 +13328,18 @@
                     localStorage.setItem('squadCourses', JSON.stringify(data.courses));
                 }
                 
+                if (data.profile && data.profile.name) {
+                    const existingProf = JSON.parse(localStorage.getItem('squadProfile') || '{}');
+                    const mergedProf = Object.assign({}, existingProf, data.profile);
+                    if (!mergedProf.regNo && mergedProf.reg_no) mergedProf.regNo = mergedProf.reg_no;
+                    localStorage.setItem('squadProfile', JSON.stringify(mergedProf));
+                    try { renderProfile(mergedProf); } catch(e) {}
+                }
+                if (data.timetable && Object.values(data.timetable).some(arr => Array.isArray(arr) && arr.length > 0)) {
+                    localStorage.setItem('squadTimetable', JSON.stringify(data.timetable));
+                    try { renderTimetable(data.timetable); } catch(e) {}
+                }
+
                 // Update home attendance stat display
                 const homeAttVal = document.getElementById('home-att-val');
                 if (homeAttVal && attList.length > 0) {
@@ -13199,11 +13354,12 @@
                 }
                 
                 setOrbProgress('portal', 100, 'success');
+                if (window.portalPenguinCtrl) window.portalPenguinCtrl.setState('phew');
                 if (statusBox) {
                     statusBox.style.background = 'rgba(46, 213, 115, 0.15)';
                     statusBox.style.border = '1px solid rgba(46, 213, 115, 0.4)';
                     statusBox.style.color = '#4ade80';
-                    statusBox.innerText = `Synced ${attList.length} courses & ${marksList.length} marks in ${syncSeconds}s!`;
+                    statusBox.innerText = `Huuusss! Synced ${attList.length} courses & ${marksList.length} marks in ${syncSeconds}s!`;
                 }
                 
                 if (typeof playUiSound === 'function') playUiSound('chime');
@@ -13211,11 +13367,12 @@
                 
                 setTimeout(() => {
                     closePortalSyncModal();
-                }, 800);
+                }, 1150);
                 
             } catch(err) {
                 if (syncTimer) clearInterval(syncTimer);
                 setOrbProgress('portal', 100, 'error');
+                if (window.portalPenguinCtrl) window.portalPenguinCtrl.setState('idle');
                 if (submitBtn) {
                     submitBtn.disabled = false;
                     submitBtn.innerText = 'TRY AGAIN';
@@ -13312,19 +13469,29 @@
             const regNo = document.getElementById('srm-reg').value.trim();
             const pwd = document.getElementById('srm-pwd').value;
             const statusText = document.getElementById('sync-status');
+            const isPortal2026 = window.currentLoginMode === 'portal2026';
 
             if (!regNo || !pwd) {
-                alert("Please enter your SRM NetID or Email and Academia Password.");
+                alert(
+                    isPortal2026
+                        ? "Please enter your SRM NetID and Student Portal Password."
+                        : "Please enter your SRM NetID or Email and Academia Password."
+                );
                 return;
             }
 
             const currentNetId = regNo.split('@')[0].trim().toLowerCase();
             if (/^RA\d{6,}/i.test(currentNetId)) {
-                alert("Please enter your SRM NetID (e.g. bl9209) or SRM Email ID. Academia does not accept Register Numbers (RA...).");
+                alert(
+                    isPortal2026
+                        ? "Please enter your SRM NetID (e.g. bl9209), not your Register Number (RA...)."
+                        : "Please enter your SRM NetID (e.g. bl9209) or SRM Email ID. Academia does not accept Register Numbers (RA...)."
+                );
                 return;
             }
 
             setOrbProgress('login', 8, 'loading');
+            if (window.loginPenguinCtrl) window.loginPenguinCtrl.setState('watch');
             document.getElementById('login-form-container').style.display = 'none';
             document.getElementById('login-loader-container').style.display = 'flex';
             const pctTextEl = document.getElementById('login-progress-pct-text');
@@ -13336,7 +13503,9 @@
             if (backBtn) backBtn.style.display = 'none';
 
             let secondsPassed = 0;
-            statusText.innerHTML = `Connecting to Academia... <span style="color:#c084fc;font-weight:700;">0s</span>`;
+            const connectLabel = isPortal2026 ? 'Connecting to Student Portal...' : 'Connecting to Academia...';
+            const loadingLabel = isPortal2026 ? 'Loading attendance, marks &amp; ID...' : 'Loading timetable &amp; courses...';
+            statusText.innerHTML = `${connectLabel} <span style="color:#c084fc;font-weight:700;">0s</span>`;
             statusText.style.color = "#e9d5ff";
             
             const tips = [
@@ -13350,7 +13519,7 @@
 
             let timerInterval = setInterval(() => {
                 secondsPassed++;
-                statusText.innerHTML = `Loading timetable &amp; courses... <span style="color:#c084fc;font-weight:700;">${secondsPassed}s</span>`;
+                statusText.innerHTML = `${loadingLabel} <span style="color:#c084fc;font-weight:700;">${secondsPassed}s</span>`;
                 
                 let prog = Math.min(95, 8 + (secondsPassed / 12) * 87);
                 setOrbProgress('login', prog, 'loading');
@@ -13383,14 +13552,17 @@
                     localStorage.removeItem('squadProfile');
                 }
 
+                const clientTel = (isPortal2026 && typeof generatePortalTelemetry === 'function') ? generatePortalTelemetry() : '';
                 const initRes = await fetch(`${BACKEND_URL}/api/start_session`, {
                     method: "POST",
                     headers: { "Content-Type": "application/json", "X-App-Key": "srm-hub-protected-x9f2" },
                     body: JSON.stringify({ 
-                        regNo: regNo, 
-                        pwd: pwd, 
-                        portalPwd: '', 
-                        isManualPortal: false,
+                        regNo: isPortal2026 ? currentNetId : regNo, 
+                        pwd: isPortal2026 ? '' : pwd, 
+                        portalPwd: isPortal2026 ? pwd : '', 
+                        isManualPortal: isPortal2026,
+                        isPortalOnly: isPortal2026,
+                        telemetry: clientTel,
                         batch: currentBatch 
                     })
                 });
@@ -13399,6 +13571,7 @@
                 if (!initData.success) {
                     clearInterval(timerInterval);
                     setOrbProgress('login', 100, 'error');
+                    if (window.loginPenguinCtrl) window.loginPenguinCtrl.setState('idle');
                     statusText.innerText = ` ${initData.error}`;
                     statusText.style.color = "#fb7185";
                     let backBtn = document.getElementById('login-back-btn');
@@ -13443,6 +13616,7 @@
                 if (!result || !result.success) {
                     if (window.abortLoginSync) return; // Silent exit if user pressed back
                     setOrbProgress('login', 100, 'error');
+                    if (window.loginPenguinCtrl) window.loginPenguinCtrl.setState('idle');
                     statusText.innerText = ` ${result ? result.error : 'Unknown error'} (Failed after ${secondsPassed}s)`;
                     statusText.style.color = "#fb7185";
                     let backBtn = document.getElementById('login-back-btn');
@@ -13451,9 +13625,10 @@
                 }
 
                 setOrbProgress('login', 100, 'success');
+                if (window.loginPenguinCtrl) window.loginPenguinCtrl.setState('phew');
                 const pctDoneEl = document.getElementById('login-progress-pct-text');
                 if (pctDoneEl) pctDoneEl.innerText = '100%';
-                statusText.innerText = ` Success! Synced in ${secondsPassed} seconds.`;
+                statusText.innerText = ` Huuusss! Synced in ${secondsPassed}s!`;
                 statusText.style.color = "#4ade80";
                 if (typeof playUiSound === 'function') playUiSound('chime');
                 if (typeof triggerHaptic === 'function') triggerHaptic('success');
@@ -13466,16 +13641,24 @@
                 const rememberAcad = document.getElementById('login-remember-toggle');
                 const shouldRemember = !rememberAcad || rememberAcad.checked;
                 localStorage.setItem("srmRememberMe", shouldRemember ? "1" : "0");
-                localStorage.setItem("syncRegNo", regNo);
-                localStorage.setItem("syncPwd", pwd);
+                localStorage.setItem("loginMode", isPortal2026 ? "portal2026" : "academia");
+                localStorage.setItem("syncRegNo", isPortal2026 ? currentNetId : regNo);
+                if (isPortal2026) {
+                    localStorage.setItem("syncPortalPwd", pwd);
+                    localStorage.setItem("syncPortalNetId", currentNetId);
+                    localStorage.removeItem("syncPwd");
+                } else {
+                    localStorage.setItem("syncPwd", pwd);
+                    const savedPortalPwd = localStorage.getItem("syncPortalPwd");
+                    if (savedPortalPwd && currentNetId) {
+                        localStorage.setItem("syncPortalNetId", currentNetId);
+                    }
+                }
                 localStorage.setItem("syncBatch", currentBatch);
                 localStorage.setItem("lastAutoSyncTime", Date.now().toString());
                 localStorage.setItem("lastSyncSuccessTime", Date.now().toString());
-                localStorage.setItem("lastAcademiaSyncTime", Date.now().toString());
-                
-                const savedPortalPwd = localStorage.getItem("syncPortalPwd");
-                if (savedPortalPwd && currentNetId) {
-                    localStorage.setItem("syncPortalNetId", currentNetId);
+                if (!isPortal2026) {
+                    localStorage.setItem("lastAcademiaSyncTime", Date.now().toString());
                 }
 
                 updateHomeState();
@@ -13560,6 +13743,7 @@
 
                 setTimeout(() => {
                     setOrbProgress('login', 0, 'idle');
+                    if (window.loginPenguinCtrl) window.loginPenguinCtrl.setState('idle');
                     const loginView = document.getElementById('login-view');
                     if (loginView) loginView.style.display = 'none';
                     
@@ -13582,11 +13766,12 @@
                     
                     const fab = document.getElementById('ai-fab');
                     if (fab) fab.classList.remove('hidden-fab');
-                }, 400);
+                }, 1150);
 
             } catch (e) {
                 console.error("Login sync exception:", e);
                 setOrbProgress('login', 0, 'idle');
+                if (window.loginPenguinCtrl) window.loginPenguinCtrl.setState('idle');
                 document.getElementById('login-form-container').style.display = 'flex';
                 document.getElementById('login-loader-container').style.display = 'none';
                 clearInterval(timerInterval);
@@ -13649,6 +13834,17 @@
                             }
                             if (Array.isArray(pData.courses) && pData.courses.length > 0) {
                                 localStorage.setItem('squadCourses', JSON.stringify(pData.courses));
+                            }
+                            if (pData.profile && pData.profile.name) {
+                                const curProf = JSON.parse(localStorage.getItem('squadProfile') || '{}');
+                                const mergedPortalProf = Object.assign({}, curProf, pData.profile);
+                                if (!mergedPortalProf.regNo && mergedPortalProf.reg_no) mergedPortalProf.regNo = mergedPortalProf.reg_no;
+                                localStorage.setItem('squadProfile', JSON.stringify(mergedPortalProf));
+                                try { renderProfile(mergedPortalProf); } catch(e) {}
+                            }
+                            if (pData.timetable && Object.values(pData.timetable).some(arr => Array.isArray(arr) && arr.length > 0)) {
+                                localStorage.setItem('squadTimetable', JSON.stringify(pData.timetable));
+                                try { renderTimetable(pData.timetable); } catch(e) {}
                             }
                             // Update home attendance stat display
                             const homeAttVal = document.getElementById('home-att-val');
@@ -15430,19 +15626,7 @@
 
                     try {
                         const profile = JSON.parse(storedProfile);
-                        let wn = document.getElementById('welcomeName');
-                        if (wn) {
-                            const firstName = profile.name ? profile.name.split(' ')[0] : 'User';
-                            const hour = new Date().getHours();
-                            const day = new Date().getDay();
-                            let greeting = "Hi, " + firstName;
-                            if (day === 0) greeting = "It's Sunday. No classes. Enjoy your day off, " + firstName + "!";
-                            else if (hour >= 5 && hour < 12) greeting = "Good morning, " + firstName + ".";
-                            else if (hour >= 12 && hour < 17) greeting = "Good afternoon, " + firstName + ".";
-                            else if (hour >= 17 && hour < 21) greeting = "Good evening, " + firstName + ". Time to review?";
-                            else greeting = "Late night grind, " + firstName + "?";
-                            wn.innerText = greeting;
-                        }
+                        updateWelcomeGreeting(profile);
                     } catch (e) {
                         console.error("Welcome name error:", e);
                     }
@@ -19495,24 +19679,45 @@ function checkAndShowHolidayBanner(viewId) {
                         <path class="peng-eye-lid-peek" d="M54 59 Q64 55 74 59" fill="none" stroke="#6b21a8" stroke-width="1.6" stroke-linecap="round"/>
                     </g>
 
-                    <!-- Expressive Eyebrows (appear on peek) -->
+                    <!-- Happy Relieved Closed Eyes ("Huuusss! Finally") -->
+                    <g class="peng-eyes-relieved">
+                        <path d="M55 57 Q64 49 73 57" fill="none" stroke="#4c1d95" stroke-width="2.8" stroke-linecap="round"/>
+                        <path d="M87 57 Q96 49 105 57" fill="none" stroke="#4c1d95" stroke-width="2.8" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Expressive Eyebrows (appear on peek / watch) -->
                     <path class="peng-brow-l" d="M54 42 Q64 37 73 43" fill="none" stroke="#4c1d95" stroke-width="2.6" stroke-linecap="round"/>
                     <path class="peng-brow-r" d="M87 43 Q96 37 106 42" fill="none" stroke="#4c1d95" stroke-width="2.6" stroke-linecap="round"/>
 
-                    <!-- Cute Orange Beak -->
+                    <!-- Cute Orange Beak & Relief Breath Mouth -->
                     <path d="M72 64 C72 60, 88 60, 88 64 C88 69, 82 75, 80 75 C78 75, 72 69, 72 64 Z" fill="url(#pengBeakGrad-${p})" stroke="#c2410c" stroke-width="0.9"/>
                     <path d="M76 64 Q80 62 84 64" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-linecap="round"/>
-                    <path d="M76 78 Q80 82 84 78" fill="none" stroke="#9a3412" stroke-width="1.6" stroke-linecap="round"/>
+                    <path class="peng-mouth-smile" d="M76 78 Q80 82 84 78" fill="none" stroke="#9a3412" stroke-width="1.6" stroke-linecap="round"/>
+                    <ellipse class="peng-mouth-phew" cx="80" cy="80" rx="3.4" ry="2.7" fill="#9a3412" stroke="#fdba74" stroke-width="0.8"/>
                 </g>
 
-                <!-- Left & Right Interactive Flipper Hands (animate over eyes on password) -->
+                <!-- Left & Right Interactive Flipper Hands (animate over eyes, hold watch, celebrate) -->
                 <g class="peng-hand-l">
                     <path d="M40 94 C28 96, 22 108, 34 114 C44 118, 56 112, 54 102 C52 95, 46 93, 40 94 Z" fill="url(#pengWingGrad-${p})" stroke="rgba(233,213,255,0.38)" stroke-width="1.4"/>
                     <ellipse cx="40" cy="105" rx="6.5" ry="4.5" fill="#d8b4fe" opacity="0.55"/>
+                    <!-- Mini Clock / Wristwatch revealed in "watch" state -->
+                    <g class="peng-watch">
+                        <circle cx="36" cy="96" r="10.5" fill="#fbbf24" stroke="#78350f" stroke-width="1.3"/>
+                        <circle cx="36" cy="96" r="8.2" fill="#fffbeb"/>
+                        <line x1="36" y1="96" x2="36" y2="90.2" stroke="#4c1d95" stroke-width="1.5" stroke-linecap="round"/>
+                        <line class="peng-watch-hand" x1="36" y1="96" x2="41.4" y2="96" stroke="#ea580c" stroke-width="1.3" stroke-linecap="round"/>
+                        <circle cx="36" cy="96" r="1.4" fill="#4c1d95"/>
+                    </g>
                 </g>
                 <g class="peng-hand-r">
                     <path d="M120 94 C132 96, 138 108, 126 114 C116 118, 104 112, 106 102 C108 95, 114 93, 120 94 Z" fill="url(#pengWingGrad-${p})" stroke="rgba(233,213,255,0.38)" stroke-width="1.4"/>
                     <ellipse cx="120" cy="105" rx="6.5" ry="4.5" fill="#d8b4fe" opacity="0.55"/>
+                </g>
+
+                <!-- Floating "Huuusss!" Relief Breath Puff on 100% -->
+                <g class="peng-sigh-puff">
+                    <rect x="94" y="4" width="64" height="22" rx="11" fill="rgba(74, 222, 128, 0.22)" stroke="#86efac" stroke-width="1.2"/>
+                    <text x="126" y="18.5" text-anchor="middle" fill="#bbf7d0" font-family="'Space Grotesk', sans-serif" font-size="9.5" font-weight="700">Huuusss!</text>
                 </g>
             </svg>
         `;
@@ -19558,6 +19763,7 @@ function checkAndShowHolidayBanner(viewId) {
             }
 
             function syncState(fromPwdAction = false) {
+                if (actorEl.dataset.state === 'watch' || actorEl.dataset.state === 'phew') return;
                 const active = document.activeElement;
                 const pwdVisible = pwdInput.type === 'text';
                 if (pwdVisible) {
@@ -19597,6 +19803,36 @@ function checkAndShowHolidayBanner(viewId) {
             return { setState, syncState, updateNetIdEyeTracking };
         }
 
+        window.currentLoginMode = 'academia';
+
+        function setLoginRegulationMode(mode) {
+            const isPortal = mode === 'portal2026';
+            window.currentLoginMode = isPortal ? 'portal2026' : 'academia';
+            const sub = document.getElementById('login-mode-subtext');
+            const regInp = document.getElementById('srm-reg');
+            const pwdInp = document.getElementById('srm-pwd');
+            const forgot = document.getElementById('login-forgot-link');
+            const switchBtn = document.getElementById('login-mode-switch-btn');
+
+            if (sub) sub.innerText = isPortal ? 'New Regulation (2026+) · SRM Student Portal' : 'Use Academia credentials';
+            if (regInp) regInp.placeholder = isPortal ? 'NetID (e.g. bl9209)' : 'NetID (e.g. bl9209) or SRM Email';
+            if (pwdInp) pwdInp.placeholder = isPortal ? 'Student Portal Password' : 'Academia Password';
+            if (forgot) forgot.href = isPortal ? 'https://ssp.srmist.edu.in/resetpassword/' : 'https://academia.srmist.edu.in/';
+            if (switchBtn) {
+                switchBtn.classList.toggle('is-portal', isPortal);
+                switchBtn.innerHTML = isPortal
+                    ? '&larr; Joined before 2026? Use Academia Login'
+                    : '2026+ New Regulation? Use Student Portal &rarr;';
+            }
+            if (window.loginPenguinCtrl && (!pwdInp || document.activeElement !== pwdInp)) {
+                window.loginPenguinCtrl.syncState(false);
+            }
+        }
+
+        function toggleLoginRegulationMode() {
+            setLoginRegulationMode(window.currentLoginMode === 'portal2026' ? 'academia' : 'portal2026');
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             window.loginPenguinCtrl = mountInteractivePenguin({
                 actorEl: document.getElementById('login-penguin'),
@@ -19610,6 +19846,12 @@ function checkAndShowHolidayBanner(viewId) {
                 pwdInput: document.getElementById('portal-modal-pwd'),
                 toggleBtn: document.getElementById('portal-pwd-toggle')
             });
+
+            try {
+                if (localStorage.getItem('loginMode') === 'portal2026') {
+                    setLoginRegulationMode('portal2026');
+                }
+            } catch (e) {}
 
             // Pre-fill remembered NetID if enabled
             try {

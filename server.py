@@ -770,15 +770,20 @@ def start_session():
                 if not portal_pwd_in:
                     return {'success': False, 'error': 'No SRM Portal password provided'}
                 try:
-                    p_res = get_portal_data_with_fallback(net_id, portal_pwd_in)
+                    p_res = get_portal_data_with_fallback(
+                        net_id,
+                        portal_pwd_in,
+                        client_telemetry=data.get('telemetry'),
+                        client_ip=client_ip,
+                    )
                     if p_res and p_res.get('success'):
-                        print(f"[{net_id}] SRM Student Portal resolved successfully!")
+                        print(f"[{net_id}] SRM Student Portal resolved successfully!", flush=True)
                         return p_res
                     err_msg = (p_res or {}).get('error', 'SRM Portal auth failed')
-                    print(f"[{net_id}] SRM Portal returned: {err_msg}")
+                    print(f"[{net_id}] SRM Portal returned: {err_msg}", flush=True)
                     return p_res or {'success': False, 'error': err_msg}
                 except Exception as pe:
-                    print(f"[{net_id}] SRM Portal scraper exception: {pe}")
+                    print(f"[{net_id}] SRM Portal scraper exception: {pe}", flush=True)
                     return {'success': False, 'error': str(pe)}
             
             # Run Portal only if portal password provided; run Academia if acad password provided
@@ -790,15 +795,17 @@ def start_session():
 
             if future_portal:
                 try:
-                    portal_res = future_portal.result(timeout=14)
+                    # Dual-portal preserves original 14s timeout; 2026+ Portal-only gets full scrape time (65s)
+                    portal_timeout = 14 if future_ac else 65
+                    portal_res = future_portal.result(timeout=portal_timeout)
                 except Exception as e:
-                    print(f"[{reg_no}] SRM Portal wait: {e}")
+                    print(f"[{reg_no}] SRM Portal wait: {e}", flush=True)
 
             if future_ac:
                 try:
                     ac_res = future_ac.result(timeout=28)
                 except Exception as e:
-                    print(f"[{reg_no}] Academia wait: {e}")
+                    print(f"[{reg_no}] Academia wait: {e}", flush=True)
 
             executor.shutdown(wait=False)
 
@@ -808,16 +815,28 @@ def start_session():
             if not ac_ok and not portal_ok:
                 p_err = (portal_res or {}).get('error', '')
                 ac_err = (ac_res or {}).get('error', '')
+                p_reason = (portal_res or {}).get('reason', '')
                 print(f"[{net_id}] [AUTH FAIL] ac_err={ac_err!r} p_err={p_err!r}", flush=True)
-                is_auth_fail = bool((ac_res or {}).get('auth_failed')) or any(
-                    w in (ac_err + ' ' + p_err).lower()
-                    for w in ['wrong', 'invalid', 'incorrect', 'credential', 'does not exist']
+                is_auth_fail = (
+                    bool((ac_res or {}).get('auth_failed'))
+                    or p_reason in ('invalid_credentials', 'invalid_credentials_fatal')
+                    or any(
+                        w in (ac_err + ' ' + p_err).lower()
+                        for w in ['wrong', 'invalid', 'incorrect', 'credential', 'does not exist']
+                    )
                 )
                 is_net_err = any(
                     w in (ac_err + ' ' + p_err).lower()
                     for w in ['network', 'timeout', 'timed out', 'connection', 'captcha', 'mfa', 'security', 'unavailable', 'token missing']
                 )
-                if is_auth_fail:
+                if not future_ac and portal_pwd_in:
+                    if is_auth_fail:
+                        final_err = "Invalid SRM Student Portal ID or Password. Default password is your Date of Birth (DDMMYYYY)."
+                    elif is_net_err:
+                        final_err = p_err or "SRM Student Portal is busy. Please try again in a few seconds."
+                    else:
+                        final_err = p_err or "Could not sign in to SRM Student Portal. Please try again."
+                elif is_auth_fail:
                     if not portal_pwd_in:
                         final_err = "Wrong NetID or Password. Please check your Academia password."
                     else:
@@ -921,14 +940,20 @@ def start_session():
                     profile['course'] = 'SRM University'
                 result['profile'] = profile
 
-            # Timetable resilience: if scraped timetable has 0 classes, restore from cache
+            if not profile.get('regNo'):
+                profile['regNo'] = profile.get('reg_no') or net_id.upper()
+            result['profile'] = profile
+
+            # Timetable resilience: if scraped timetable has 0 classes, restore from cache; otherwise save Portal timetable for 2026+ mode
             curr_tt = result.get('timetable') or {}
             tt_classes_count = sum(len(v) for v in curr_tt.values() if isinstance(v, list))
             if tt_classes_count == 0:
                 cached_tt = get_cached_timetable_for_student(net_id)
                 if cached_tt:
                     result['timetable'] = cached_tt
-                    print(f"[{net_id}] Restored cached timetable with {sum(len(v) for v in cached_tt.values() if isinstance(v, list))} classes")
+                    print(f"[{net_id}] Restored cached timetable with {sum(len(v) for v in cached_tt.values() if isinstance(v, list))} classes", flush=True)
+            elif not acad_pwd_in:
+                save_cached_timetable_for_student(net_id, curr_tt)
 
             if result.get('success'):
                 save_prof = result.get('profile', {})
@@ -1040,15 +1065,19 @@ def portal_sync():
         prof = p_res.get('profile') or {}
         save_name = prof.get('name') or net_id.upper()
         save_reg = prof.get('reg_no') or net_id.upper()
+        if not prof.get('regNo'):
+            prof['regNo'] = save_reg
         if 'offline' not in save_name.lower() and save_name.lower() != 'student':
             save_student_to_db(net_id, save_name, save_reg, att, marks, is_mock=False)
-        print(f"[{net_id}] [PORTAL_SYNC SUCCESS] att={len(att)} marks={len(marks)}", flush=True)
+        print(f"[{net_id}] [PORTAL_SYNC SUCCESS] name={save_name!r} att={len(att)} marks={len(marks)}", flush=True)
 
         return jsonify({
             'success': True,
             'data': att,
             'marks': marks,
-            'profile': prof
+            'profile': prof,
+            'timetable': p_res.get('timetable') or {},
+            'courses': p_res.get('courses') or []
         })
     except Exception as e:
         return jsonify({'success': False, 'error': f'Portal sync error: {str(e)}'})
