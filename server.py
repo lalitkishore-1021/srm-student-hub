@@ -215,6 +215,7 @@ def init_db():
             ('students', 'last_opened_at', 'TEXT'),
             ('students', 'academia_status', "TEXT DEFAULT 'Pending'"),
             ('students', 'academia_login_at', 'TEXT'),
+            ('students', 'academia_error', 'TEXT'),
             ('students', 'portal_status', "TEXT DEFAULT 'Pending'"),
             ('students', 'portal_login_at', 'TEXT'),
             ('students', 'portal_error', 'TEXT'),
@@ -327,6 +328,7 @@ def init_db():
             ('students', 'last_opened_at', 'TEXT'),
             ('students', 'academia_status', "TEXT DEFAULT 'Pending'"),
             ('students', 'academia_login_at', 'TEXT'),
+            ('students', 'academia_error', 'TEXT'),
             ('students', 'portal_status', "TEXT DEFAULT 'Pending'"),
             ('students', 'portal_login_at', 'TEXT'),
             ('students', 'portal_error', 'TEXT'),
@@ -493,30 +495,36 @@ def save_student_to_db(net_id, name, register_no, att_data, marks_data, is_mock=
 def record_login_status(net_id, service, status, error=None):
     if not net_id:
         return
-    clean_id = (net_id or "").split('@')[0].strip().lower()
+    clean_id = clean_net_id(net_id)
+    if re.match(r'^[a-z]1\d{4}$', clean_id):
+        clean_id = clean_id[0] + 'l' + clean_id[2:]
     now_iso = datetime.utcnow().isoformat()
+    err_txt = '' if status == 'Success' else (error or '')[:250]
     try:
         conn = get_db()
         cur = conn.cursor()
         if service == 'academia':
             if DATABASE_URL:
                 cur.execute('''
-                    INSERT INTO students (net_id, name, register_no, academia_status, academia_login_at, created_at, last_opened_at)
-                    VALUES (%s, %s, %s, %s, %s, %s, %s)
+                    INSERT INTO students (net_id, name, register_no, academia_status, academia_login_at, academia_error, created_at, last_opened_at)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
                     ON CONFLICT(net_id) DO UPDATE SET
                         academia_status = EXCLUDED.academia_status,
-                        academia_login_at = EXCLUDED.academia_login_at
-                ''', (clean_id, clean_id.upper(), clean_id.upper(), status, now_iso, now_iso, now_iso))
+                        academia_login_at = EXCLUDED.academia_login_at,
+                        academia_error = EXCLUDED.academia_error,
+                        last_opened_at = EXCLUDED.last_opened_at
+                ''', (clean_id, clean_id.upper(), clean_id.upper(), status, now_iso, err_txt, now_iso, now_iso))
             else:
                 cur.execute('''
-                    INSERT INTO students (net_id, name, register_no, academia_status, academia_login_at, created_at, last_opened_at)
-                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    INSERT INTO students (net_id, name, register_no, academia_status, academia_login_at, academia_error, created_at, last_opened_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                     ON CONFLICT(net_id) DO UPDATE SET
                         academia_status = excluded.academia_status,
-                        academia_login_at = excluded.academia_login_at
-                ''', (clean_id, clean_id.upper(), clean_id.upper(), status, now_iso, now_iso, now_iso))
+                        academia_login_at = excluded.academia_login_at,
+                        academia_error = excluded.academia_error,
+                        last_opened_at = excluded.last_opened_at
+                ''', (clean_id, clean_id.upper(), clean_id.upper(), status, now_iso, err_txt, now_iso, now_iso))
         elif service == 'portal':
-            err_txt = (error or '')[:200]
             if DATABASE_URL:
                 cur.execute('''
                     INSERT INTO students (net_id, name, register_no, portal_status, portal_login_at, portal_error, created_at, last_opened_at)
@@ -524,7 +532,8 @@ def record_login_status(net_id, service, status, error=None):
                     ON CONFLICT(net_id) DO UPDATE SET
                         portal_status = EXCLUDED.portal_status,
                         portal_login_at = EXCLUDED.portal_login_at,
-                        portal_error = EXCLUDED.portal_error
+                        portal_error = EXCLUDED.portal_error,
+                        last_opened_at = EXCLUDED.last_opened_at
                 ''', (clean_id, clean_id.upper(), clean_id.upper(), status, now_iso, err_txt, now_iso, now_iso))
             else:
                 cur.execute('''
@@ -533,7 +542,8 @@ def record_login_status(net_id, service, status, error=None):
                     ON CONFLICT(net_id) DO UPDATE SET
                         portal_status = excluded.portal_status,
                         portal_login_at = excluded.portal_login_at,
-                        portal_error = excluded.portal_error
+                        portal_error = excluded.portal_error,
+                        last_opened_at = excluded.last_opened_at
                 ''', (clean_id, clean_id.upper(), clean_id.upper(), status, now_iso, err_txt, now_iso, now_iso))
         conn.commit()
         cur.close()
@@ -804,17 +814,31 @@ def start_session():
                     portal_res = future_portal.result(timeout=portal_timeout)
                 except Exception as e:
                     print(f"[{reg_no}] SRM Portal wait: {e}", flush=True)
+                    portal_res = {'success': False, 'error': f'Student Portal timed out or errored: {e}'}
 
             if future_ac:
                 try:
                     ac_res = future_ac.result(timeout=28)
                 except Exception as e:
                     print(f"[{reg_no}] Academia wait: {e}", flush=True)
+                    ac_res = {'success': False, 'error': f'Academia timed out or errored: {e}'}
 
             executor.shutdown(wait=False)
 
             ac_ok = bool(ac_res and ac_res.get('success'))
             portal_ok = bool(portal_res and portal_res.get('success'))
+
+            if future_ac:
+                if ac_ok:
+                    record_login_status(net_id, 'academia', 'Success')
+                else:
+                    record_login_status(net_id, 'academia', 'Failed', error=(ac_res or {}).get('error', 'Academia login failed'))
+
+            if future_portal:
+                if portal_ok:
+                    record_login_status(net_id, 'portal', 'Success')
+                else:
+                    record_login_status(net_id, 'portal', 'Failed', error=(portal_res or {}).get('error', 'Student Portal login failed'))
 
             if not ac_ok and not portal_ok:
                 p_err = (portal_res or {}).get('error', '')
@@ -1031,6 +1055,7 @@ def portal_sync():
                 err = 'Invalid SRM Student Portal Password. Student Portal (sp.srmist.edu.in) uses a separate password from Academia (default is your Date of Birth in DDMMYYYY format). You can reset it at https://ssp.srmist.edu.in/resetpassword/'
             elif not err or err == 'Could not authenticate with SRM Student Portal':
                 err = 'SRM Portal is busy or verifying security check. Please try clicking Try Again in a few seconds.'
+            record_login_status(net_id, 'portal', 'Failed', error=err)
             return jsonify({'success': False, 'error': err})
 
         att = p_res.get('data', [])
@@ -1073,6 +1098,7 @@ def portal_sync():
             prof['regNo'] = save_reg
         if 'offline' not in save_name.lower() and save_name.lower() != 'student':
             save_student_to_db(net_id, save_name, save_reg, att, marks, is_mock=False)
+        record_login_status(net_id, 'portal', 'Success')
         print(f"[{net_id}] [PORTAL_SYNC SUCCESS] name={save_name!r} att={len(att)} marks={len(marks)}", flush=True)
 
         return jsonify({
@@ -1084,6 +1110,7 @@ def portal_sync():
             'courses': courses
         })
     except Exception as e:
+        record_login_status(net_id, 'portal', 'Failed', error=str(e))
         return jsonify({'success': False, 'error': f'Portal sync error: {str(e)}'})
 
 @app.route('/api/debug_sync', methods=['POST'])
@@ -4058,193 +4085,594 @@ def render_admin_dashboard(stats_data, admin_key):
     chat_msgs = stats_data.get("total_chat_messages", 0)
     market_items = stats_data.get("total_marketplace_items", 0)
     events = stats_data.get("total_events", 0)
-    
+    lost_found = stats_data.get("total_lost_and_found", 0)
+    wall_posts = stats_data.get("total_wall_posts", 0)
+    music_tracks = stats_data.get("total_music_tracks", 0)
+    cabs_count = stats_data.get("total_cabs", 0)
+    projects_count = stats_data.get("total_projects", 0)
+
+    portal_ok_cnt = stats_data.get("portal_success_count", 0)
+    portal_fail_cnt = stats_data.get("portal_failed_count", 0)
+    portal_pend_cnt = stats_data.get("portal_pending_count", 0)
+    acad_ok_cnt = stats_data.get("academia_success_count", 0)
+    acad_fail_cnt = stats_data.get("academia_failed_count", 0)
+    acad_pend_cnt = stats_data.get("academia_pending_count", 0)
+    both_ok_cnt = stats_data.get("both_success_count", 0)
+    avg_att = stats_data.get("avg_attendance", 0)
+
     synced_users = stats_data.get("recent_synced_users", [])
     opened_users = stats_data.get("recent_opened_users", [])
     new_users = stats_data.get("recent_new_users", [])
-    
-    json_str = json.dumps(stats_data)
-    
+    failed_users = stats_data.get("recent_failed_users", [])
+
+    p_denom = max(1, total_users)
+    acad_pct = round((acad_ok_cnt / p_denom) * 100, 1)
+    portal_pct = round((portal_ok_cnt / p_denom) * 100, 1)
+    both_pct = round((both_ok_cnt / p_denom) * 100, 1)
+
+    json_str = json.dumps(stats_data).replace("</", "<\\/")
+    safe_key = json.dumps(admin_key or "")
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SRM Student Hub - Admin Analytics</title>
+<title>SRM Student Hub - Admin Command Center</title>
 <style>
   :root {{
-    --bg: #090a10;
-    --card: #12141f;
+    --bg: #07080d;
+    --bg-elev: #0f111a;
+    --card: rgba(18, 21, 33, 0.88);
+    --card-hover: rgba(24, 28, 44, 0.96);
     --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.14);
     --accent: #ffaa00;
+    --accent-soft: rgba(255, 170, 0, 0.14);
     --success: #2ed573;
+    --success-soft: rgba(46, 213, 115, 0.14);
     --danger: #ff4757;
+    --danger-soft: rgba(255, 71, 87, 0.14);
     --warning: #ffa502;
-    --text: #ffffff;
-    --muted: #8b92a5;
+    --info: #38bdf8;
+    --info-soft: rgba(56, 189, 248, 0.14);
+    --text: #f8fafc;
+    --muted: #8b95ad;
   }}
-  * {{ box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }}
-  body {{ background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }}
-  .container {{ max-width: 1100px; margin: 0 auto; }}
-  .header {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); gap: 12px; }}
-  .header h1 {{ font-size: 1.4rem; font-weight: 800; color: #fff; letter-spacing: -0.5px; }}
-  .header-actions {{ display: flex; gap: 8px; align-items: center; }}
-  .btn {{ padding: 7px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; text-decoration: none; border: 1px solid var(--border); background: var(--card); color: #fff; transition: 0.2s; }}
-  .btn:hover {{ background: rgba(255,255,255,0.08); }}
-  .btn-accent {{ background: var(--accent); color: #000; border: none; }}
-  
-  .stats-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }}
-  .stat-card {{ background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }}
-  .stat-val {{ font-size: 1.7rem; font-weight: 800; color: #fff; }}
-  .stat-lbl {{ font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }}
-  
-  .tabs {{ display: flex; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 8px; overflow-x: auto; }}
-  .tab-btn {{ padding: 8px 14px; border-radius: 8px; background: transparent; border: none; color: var(--muted); font-size: 0.85rem; font-weight: 600; cursor: pointer; }}
-  .tab-btn.active {{ background: rgba(255, 170, 0, 0.15); color: var(--accent); border: 1px solid rgba(255, 170, 0, 0.3); }}
-  
-  .search-bar {{ width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: #fff; font-size: 0.85rem; margin-bottom: 14px; outline: none; }}
+  * {{ box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif; }}
+  body {{
+    background: radial-gradient(circle at 12% 0%, rgba(255,170,0,0.08) 0%, transparent 40%),
+                radial-gradient(circle at 88% 12%, rgba(56,189,248,0.07) 0%, transparent 42%),
+                var(--bg);
+    color: var(--text);
+    padding: 18px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }}
+  .container {{ max-width: 1220px; margin: 0 auto; }}
+
+  /* Header */
+  .header {{
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    margin-bottom: 20px; padding: 16px 20px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    backdrop-filter: blur(12px); gap: 14px;
+  }}
+  .brand-row {{ display: flex; align-items: center; gap: 12px; }}
+  .brand-badge {{
+    width: 40px; height: 40px; border-radius: 12px;
+    background: linear-gradient(135deg, #ffaa00, #ff6b00);
+    display: flex; align-items: center; justify-content: center; color: #000; font-weight: 900;
+    box-shadow: 0 4px 18px rgba(255, 170, 0, 0.25);
+  }}
+  .header h1 {{ font-size: 1.25rem; font-weight: 800; letter-spacing: -0.4px; color: #fff; }}
+  .sub-meta {{ display: flex; align-items: center; gap: 10px; font-size: 0.78rem; color: var(--muted); margin-top: 2px; flex-wrap: wrap; }}
+  .live-dot {{
+    display: inline-flex; align-items: center; gap: 5px;
+    color: var(--success); font-weight: 600;
+  }}
+  .live-dot::before {{
+    content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--success);
+    box-shadow: 0 0 8px var(--success); animation: pulse 2s infinite;
+  }}
+  @keyframes pulse {{ 0%, 100% {{ opacity: 1; transform: scale(1); }} 50% {{ opacity: 0.45; transform: scale(0.85); }} }}
+
+  .header-actions {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }}
+  .btn {{
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 13px; border-radius: 10px; font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; text-decoration: none; border: 1px solid var(--border-strong);
+    background: rgba(255,255,255,0.04); color: #e2e8f0; transition: all 0.18s;
+  }}
+  .btn:hover {{ background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.22); transform: translateY(-1px); }}
+  .btn-accent {{ background: linear-gradient(135deg, #ffaa00, #ff8800); color: #000; border: none; font-weight: 700; }}
+  .btn-accent:hover {{ filter: brightness(1.08); background: linear-gradient(135deg, #ffaa00, #ff8800); }}
+  .btn-info {{ background: var(--info-soft); border-color: rgba(56,189,248,0.35); color: var(--info); }}
+  .btn-active {{ background: var(--success-soft); border-color: rgba(46,213,115,0.45); color: var(--success); }}
+
+  /* KPI Grid */
+  .stats-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 16px; }}
+  .stat-card {{
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 15px 16px; position: relative; overflow: hidden; transition: 0.2s;
+  }}
+  .stat-card:hover {{ border-color: var(--border-strong); transform: translateY(-2px); }}
+  .stat-head {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }}
+  .stat-lbl {{ font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; }}
+  .stat-icon {{ color: var(--muted); opacity: 0.8; }}
+  .stat-val {{ font-size: 1.85rem; font-weight: 800; color: #fff; line-height: 1.1; }}
+  .stat-sub {{ font-size: 0.72rem; color: var(--muted); margin-top: 5px; }}
+
+  /* Secondary micro-metrics strip */
+  .micro-strip {{
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px;
+    margin-bottom: 18px;
+  }}
+  .micro-pill {{
+    background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px;
+    padding: 9px 12px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem;
+  }}
+  .micro-pill span {{ color: var(--muted); }}
+  .micro-pill strong {{ color: #fff; font-weight: 700; }}
+
+  /* Portal Health Panel */
+  .health-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 20px; }}
+  .health-card {{ background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 15px 16px; }}
+  .health-top {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }}
+  .health-title {{ font-size: 0.85rem; font-weight: 700; color: #fff; }}
+  .health-pct {{ font-size: 0.85rem; font-weight: 800; color: var(--success); }}
+  .progress-track {{ width: 100%; height: 8px; background: rgba(255,255,255,0.07); border-radius: 99px; overflow: hidden; display: flex; margin-bottom: 10px; }}
+  .prog-ok {{ background: var(--success); height: 100%; }}
+  .prog-fail {{ background: var(--danger); height: 100%; }}
+  .prog-pend {{ background: rgba(255,170,0,0.4); height: 100%; }}
+  .health-legend {{ display: flex; gap: 14px; font-size: 0.74rem; color: var(--muted); flex-wrap: wrap; }}
+  .legend-dot {{ display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; }}
+
+  /* Controls: Tabs, Filters, Search */
+  .controls-box {{
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px; margin-bottom: 16px;
+  }}
+  .tabs {{ display: flex; gap: 6px; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 10px; overflow-x: auto; }}
+  .tab-btn {{
+    padding: 8px 14px; border-radius: 9px; background: transparent; border: 1px solid transparent;
+    color: var(--muted); font-size: 0.82rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: 0.15s;
+  }}
+  .tab-btn:hover {{ color: #fff; background: rgba(255,255,255,0.04); }}
+  .tab-btn.active {{ background: var(--accent-soft); color: var(--accent); border-color: rgba(255, 170, 0, 0.35); }}
+
+  .filter-row {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }}
+  .search-wrap {{ flex: 1; min-width: 240px; position: relative; }}
+  .search-bar {{
+    width: 100%; padding: 9px 14px 9px 36px; border-radius: 10px; border: 1px solid var(--border-strong);
+    background: rgba(0,0,0,0.35); color: #fff; font-size: 0.85rem; outline: none; transition: 0.2s;
+  }}
   .search-bar:focus {{ border-color: var(--accent); }}
-  
-  .user-list {{ display: flex; flex-direction: column; gap: 10px; }}
-  .user-card {{ background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }}
-  .user-top {{ display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }}
-  .user-name {{ font-size: 1rem; font-weight: 700; color: #fff; }}
-  .user-pills {{ display: flex; gap: 6px; align-items: center; }}
-  .pill {{ font-size: 0.72rem; padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,0.06); color: #bbb; border: 1px solid var(--border); font-family: monospace; }}
-  
-  .user-time {{ font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; display: flex; align-items: center; gap: 4px; }}
-  
-  .status-section {{ display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.06); }}
-  .status-badge {{ display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 5px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; }}
+  .search-icon {{ position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }}
+
+  .chip-group {{ display: flex; flex-wrap: wrap; gap: 6px; }}
+  .filter-chip {{
+    padding: 6px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted);
+    cursor: pointer; transition: 0.15s;
+  }}
+  .filter-chip:hover {{ color: #fff; border-color: var(--border-strong); }}
+  .filter-chip.active {{ background: var(--accent-soft); color: var(--accent); border-color: rgba(255,170,0,0.45); }}
+
+  .results-meta {{ font-size: 0.76rem; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }}
+
+  /* User Cards */
+  .user-list {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px; }}
+  @media (max-width: 520px) {{ .user-list {{ grid-template-columns: 1fr; }} }}
+  .user-card {{
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 15px; display: flex; flex-direction: column; gap: 10px; transition: 0.18s;
+  }}
+  .user-card:hover {{ background: var(--card-hover); border-color: var(--border-strong); }}
+  .user-top {{ display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }}
+  .user-name {{ font-size: 0.96rem; font-weight: 700; color: #fff; line-height: 1.3; }}
+  .user-pills {{ display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }}
+  .pill {{
+    font-size: 0.7rem; padding: 2px 7px; border-radius: 6px;
+    background: rgba(255,255,255,0.06); color: #cbd5e1; border: 1px solid var(--border);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600;
+  }}
+  .pill-att-good {{ background: var(--success-soft); color: var(--success); border-color: rgba(46,213,115,0.35); }}
+  .pill-att-warn {{ background: var(--accent-soft); color: var(--accent); border-color: rgba(255,170,0,0.35); }}
+  .pill-att-low {{ background: var(--danger-soft); color: #ff6b81; border-color: rgba(255,71,87,0.35); }}
+
+  .user-time {{ font-size: 0.76rem; color: var(--muted); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }}
+  .rel-time {{ color: var(--info); font-weight: 600; }}
+
+  .status-section {{ display: flex; flex-direction: column; gap: 7px; padding-top: 9px; border-top: 1px solid rgba(255,255,255,0.06); }}
+  .status-badge {{ display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 7px 10px; border-radius: 8px; font-size: 0.77rem; font-weight: 600; }}
   .status-indicator {{ display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0; }}
-  .status-badge.success {{ background: rgba(46, 213, 115, 0.15); border: 1px solid rgba(46, 213, 115, 0.4); color: #2ed573; }}
-  .status-badge.failed {{ background: rgba(255, 71, 87, 0.15); border: 1px solid rgba(255, 71, 87, 0.4); color: #ff6b81; }}
-  .status-badge.pending {{ background: rgba(255, 170, 0, 0.12); border: 1px solid rgba(255, 170, 0, 0.35); color: #ffa502; }}
-  .status-time {{ font-size: 0.72rem; opacity: 0.85; font-weight: 400; }}
-  .status-err {{ width: 100%; font-size: 0.72rem; color: #ff6b81; font-weight: 400; }}
+  .status-badge.success {{ background: var(--success-soft); border: 1px solid rgba(46, 213, 115, 0.35); color: var(--success); }}
+  .status-badge.failed {{ background: var(--danger-soft); border: 1px solid rgba(255, 71, 87, 0.35); color: #ff6b81; }}
+  .status-badge.pending {{ background: rgba(255, 170, 0, 0.1); border: 1px solid rgba(255, 170, 0, 0.28); color: var(--warning); }}
+  .status-time {{ font-size: 0.71rem; opacity: 0.85; font-weight: 400; margin-left: auto; }}
+  .status-err {{ width: 100%; font-size: 0.71rem; color: #ff8b97; font-weight: 400; margin-top: 2px; word-break: break-word; }}
+
+  /* Modal */
+  .modal-backdrop {{
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.78);
+    backdrop-filter: blur(6px); z-index: 9999; align-items: center; justify-content: center; padding: 16px;
+  }}
+  .modal-backdrop.open {{ display: flex; }}
+  .modal-box {{
+    background: #111420; border: 1px solid var(--border-strong); border-radius: 16px;
+    width: 100%; max-width: 640px; max-height: 88vh; overflow-y: auto; padding: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+  }}
+  .modal-head {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }}
+  .modal-title {{ font-size: 1.05rem; font-weight: 700; color: #fff; }}
+  .close-btn {{ background: transparent; border: none; color: var(--muted); font-size: 1.4rem; cursor: pointer; line-height: 1; }}
+  .close-btn:hover {{ color: #fff; }}
+  .diag-form {{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }}
+  .diag-input {{ flex: 1; min-width: 150px; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: rgba(0,0,0,0.4); color: #fff; font-size: 0.84rem; }}
+  .diag-out {{ background: #080a10; border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-family: monospace; font-size: 0.76rem; color: #cbd5e1; white-space: pre-wrap; word-break: break-word; max-height: 360px; overflow-y: auto; }}
 </style>
 </head>
 <body>
 <div class="container">
   <div class="header">
-    <div>
-      <h1>SRM Student Hub Admin</h1>
-      <div style="font-size:0.8rem; color:var(--muted); margin-top:2px;">Logged in as Lalit (Admin)</div>
+    <div class="brand-row">
+      <div class="brand-badge">SH</div>
+      <div>
+        <h1>SRM Student Hub Command Center</h1>
+        <div class="sub-meta">
+          <span>Admin: Lalit</span>
+          <span>|</span>
+          <span class="live-dot">Live Analytics</span>
+          <span>|</span>
+          <span id="istClock">--:--:-- IST</span>
+        </div>
+      </div>
     </div>
     <div class="header-actions">
+      <button class="btn" id="autoRefreshBtn" onclick="toggleAutoRefresh()">Auto-Refresh: OFF</button>
+      <button class="btn btn-info" onclick="openDiagModal()">Portal Diag</button>
+      <button class="btn" onclick="openDbModal()">DB Size</button>
+      <button class="btn" onclick="exportCsv()">Export CSV</button>
       <button class="btn btn-accent" onclick="location.reload()">Refresh</button>
-      <a class="btn" href="?key={admin_key}&format=json" target="_blank">View JSON</a>
+      <a class="btn" href="?key={admin_key}&format=json" target="_blank">JSON</a>
     </div>
   </div>
 
   <div class="stats-grid">
     <div class="stat-card">
+      <div class="stat-head">
+        <span class="stat-lbl">Total Registered</span>
+        <svg class="stat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
       <div class="stat-val">{total_users}</div>
-      <div class="stat-lbl">Total Registered</div>
+      <div class="stat-sub">Avg Attendance: {avg_att}%</div>
     </div>
     <div class="stat-card">
+      <div class="stat-head">
+        <span class="stat-lbl">Active Today (IST)</span>
+        <svg class="stat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
       <div class="stat-val" style="color:var(--success)">{active_today}</div>
-      <div class="stat-lbl">Active Today</div>
+      <div class="stat-sub">Synced or opened today</div>
     </div>
     <div class="stat-card">
+      <div class="stat-head">
+        <span class="stat-lbl">Student Portal OK</span>
+        <svg class="stat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="stat-val" style="color:var(--info)">{portal_ok_cnt}</div>
+      <div class="stat-sub">{portal_fail_cnt} failed / {portal_pend_cnt} pending</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-head">
+        <span class="stat-lbl">Academia OK</span>
+        <svg class="stat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div class="stat-val" style="color:var(--accent)">{acad_ok_cnt}</div>
+      <div class="stat-sub">{both_ok_cnt} dual-portal synced</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-head">
+        <span class="stat-lbl">Class Chats</span>
+        <svg class="stat-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
       <div class="stat-val">{chat_msgs}</div>
-      <div class="stat-lbl">Chat Messages</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-val">{market_items}</div>
-      <div class="stat-lbl">Marketplace Items</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-val">{events}</div>
-      <div class="stat-lbl">Club Events</div>
+      <div class="stat-sub">Wall Posts: {wall_posts}</div>
     </div>
   </div>
 
-  <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('synced')">Recent Synced Users ({len(synced_users)})</button>
-    <button class="tab-btn" onclick="switchTab('opened')">Recent Opened Users ({len(opened_users)})</button>
-    <button class="tab-btn" onclick="switchTab('new')">New Registrations ({len(new_users)})</button>
+  <div class="micro-strip">
+    <div class="micro-pill"><span>Marketplace</span><strong>{market_items}</strong></div>
+    <div class="micro-pill"><span>Club Events</span><strong>{events}</strong></div>
+    <div class="micro-pill"><span>Lost &amp; Found</span><strong>{lost_found}</strong></div>
+    <div class="micro-pill"><span>Cab Sharing</span><strong>{cabs_count}</strong></div>
+    <div class="micro-pill"><span>Music Tracks</span><strong>{music_tracks}</strong></div>
+    <div class="micro-pill"><span>Projects</span><strong>{projects_count}</strong></div>
   </div>
 
-  <input type="text" class="search-bar" id="searchInput" placeholder="Search by Student Name, NetID, or Register Number..." oninput="filterUsers()">
+  <div class="health-grid">
+    <div class="health-card">
+      <div class="health-top">
+        <span class="health-title">Academia Auth Health</span>
+        <span class="health-pct">{acad_pct}% Success</span>
+      </div>
+      <div class="progress-track">
+        <div class="prog-ok" style="width:{round((acad_ok_cnt/p_denom)*100, 1)}%"></div>
+        <div class="prog-fail" style="width:{round((acad_fail_cnt/p_denom)*100, 1)}%"></div>
+        <div class="prog-pend" style="width:{round((acad_pend_cnt/p_denom)*100, 1)}%"></div>
+      </div>
+      <div class="health-legend">
+        <span><i class="legend-dot" style="background:var(--success)"></i>Success: {acad_ok_cnt}</span>
+        <span><i class="legend-dot" style="background:var(--danger)"></i>Failed: {acad_fail_cnt}</span>
+        <span><i class="legend-dot" style="background:rgba(255,170,0,0.6)"></i>Pending: {acad_pend_cnt}</span>
+      </div>
+    </div>
+
+    <div class="health-card">
+      <div class="health-top">
+        <span class="health-title">Student Portal Auth Health (sp.srmist.edu.in)</span>
+        <span class="health-pct" style="color:var(--info)">{portal_pct}% Success</span>
+      </div>
+      <div class="progress-track">
+        <div class="prog-ok" style="width:{round((portal_ok_cnt/p_denom)*100, 1)}%"></div>
+        <div class="prog-fail" style="width:{round((portal_fail_cnt/p_denom)*100, 1)}%"></div>
+        <div class="prog-pend" style="width:{round((portal_pend_cnt/p_denom)*100, 1)}%"></div>
+      </div>
+      <div class="health-legend">
+        <span><i class="legend-dot" style="background:var(--success)"></i>Success: {portal_ok_cnt}</span>
+        <span><i class="legend-dot" style="background:var(--danger)"></i>Failed: {portal_fail_cnt}</span>
+        <span><i class="legend-dot" style="background:rgba(255,170,0,0.6)"></i>Pending: {portal_pend_cnt}</span>
+        <span><i class="legend-dot" style="background:var(--info)"></i>Both: {both_ok_cnt} ({both_pct}%)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls-box">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('synced')">Recent Synced ({len(synced_users)})</button>
+      <button class="tab-btn" onclick="switchTab('opened')">Recent Opened ({len(opened_users)})</button>
+      <button class="tab-btn" onclick="switchTab('new')">New Registrations ({len(new_users)})</button>
+      <button class="tab-btn" onclick="switchTab('failed')">Failed Logins ({len(failed_users)})</button>
+    </div>
+
+    <div class="filter-row">
+      <div class="search-wrap">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" class="search-bar" id="searchInput" placeholder="Search Name, NetID, Register No, or Error..." oninput="renderList()">
+      </div>
+      <div class="chip-group">
+        <button class="filter-chip active" data-filter="all" onclick="setStatusFilter('all', this)">All</button>
+        <button class="filter-chip" data-filter="portal_success" onclick="setStatusFilter('portal_success', this)">Portal Success</button>
+        <button class="filter-chip" data-filter="portal_failed" onclick="setStatusFilter('portal_failed', this)">Portal Failed</button>
+        <button class="filter-chip" data-filter="acad_success" onclick="setStatusFilter('acad_success', this)">Academia Success</button>
+        <button class="filter-chip" data-filter="both" onclick="setStatusFilter('both', this)">Both OK</button>
+        <button class="filter-chip" data-filter="pending" onclick="setStatusFilter('pending', this)">Pending</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="results-meta">
+    <span id="resultsCount">Showing 0 students</span>
+    <span>All timestamps in IST (Asia/Kolkata)</span>
+  </div>
 
   <div id="usersContainer" class="user-list"></div>
 </div>
 
+<!-- Portal Diagnostic Modal -->
+<div id="diagModal" class="modal-backdrop" onclick="if(event.target===this) closeDiagModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title">Live Student Portal Diagnostic</div>
+      <button class="close-btn" onclick="closeDiagModal()">&times;</button>
+    </div>
+    <div class="diag-form">
+      <input type="text" id="diagNetId" class="diag-input" placeholder="Optional NetID (e.g. bl9209)">
+      <input type="password" id="diagPwd" class="diag-input" placeholder="Optional Portal Password">
+      <button class="btn btn-accent" onclick="runPortalDiag()">Run Diagnostic</button>
+    </div>
+    <div id="diagCaptchas" style="display:none; margin-bottom:10px; align-items:center; gap:10px;">
+      <img id="diagCapImg" src="" style="border-radius:6px; border:1px solid var(--border); height:38px;">
+      <span id="diagCapText" style="font-size:0.82rem; color:var(--accent); font-weight:700;"></span>
+    </div>
+    <pre id="diagOutput" class="diag-out">Click "Run Diagnostic" to test DNS, CRNN weights, and live sp.srmist.edu.in login flow.</pre>
+  </div>
+</div>
+
+<!-- DB Size Modal -->
+<div id="dbModal" class="modal-backdrop" onclick="if(event.target===this) closeDbModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title">Database Storage Breakdown</div>
+      <button class="close-btn" onclick="closeDbModal()">&times;</button>
+    </div>
+    <pre id="dbOutput" class="diag-out">Loading database storage details...</pre>
+  </div>
+</div>
+
 <script>
   const adminData = {json_str};
+  const ADMIN_KEY = {safe_key};
   let currentTab = 'synced';
+  let statusFilter = 'all';
+  let autoRefreshTimer = null;
+
+  function escHtml(str) {{
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }}
+
+  function parseUtcDate(ts) {{
+    if (!ts || ts === 'Never') return null;
+    let s = String(ts).trim();
+    if (/^\\d{{4}}-\\d{{2}}-\\d{{2}}T/.test(s) && !s.endsWith('Z') && !/[+-]\\d{{2}}:?\\d{{2}}$/.test(s)) {{
+      s += 'Z';
+    }}
+    const d = new Date(s);
+    return isNaN(d.getTime()) ? null : d;
+  }}
 
   function formatTimestamp(ts) {{
     if (!ts || ts === 'Never') return 'Never';
+    const d = parseUtcDate(ts);
+    if (!d) return ts;
     try {{
-      const d = new Date(ts);
-      if (isNaN(d.getTime())) return ts;
-      return d.toLocaleString('en-IN', {{ timeZone: 'Asia/Kolkata', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }});
+      return d.toLocaleString('en-IN', {{
+        timeZone: 'Asia/Kolkata',
+        year: 'numeric', month: 'short', day: 'numeric',
+        hour: '2-digit', minute: '2-digit', second: '2-digit'
+      }});
     }} catch(e) {{
       return ts;
     }}
   }}
 
+  function formatRelative(ts) {{
+    const d = parseUtcDate(ts);
+    if (!d) return '';
+    const diffSec = Math.max(0, Math.floor((Date.now() - d.getTime()) / 1000));
+    if (diffSec < 60) return diffSec + 's ago';
+    if (diffSec < 3600) return Math.floor(diffSec / 60) + 'm ago';
+    if (diffSec < 86400) return Math.floor(diffSec / 3600) + 'h ago';
+    return Math.floor(diffSec / 86400) + 'd ago';
+  }}
+
+  function updateIstClock() {{
+    const el = document.getElementById('istClock');
+    if (el) {{
+      el.textContent = new Date().toLocaleTimeString('en-IN', {{ timeZone: 'Asia/Kolkata', hour12: true }}) + ' IST';
+    }}
+  }}
+  updateIstClock();
+  setInterval(updateIstClock, 1000);
+
+  function toggleAutoRefresh() {{
+    const btn = document.getElementById('autoRefreshBtn');
+    if (autoRefreshTimer) {{
+      clearInterval(autoRefreshTimer);
+      autoRefreshTimer = null;
+      btn.textContent = 'Auto-Refresh: OFF';
+      btn.classList.remove('btn-active');
+    }} else {{
+      autoRefreshTimer = setInterval(() => location.reload(), 30000);
+      btn.textContent = 'Auto-Refresh: ON (30s)';
+      btn.classList.add('btn-active');
+    }}
+  }}
+
   function switchTab(tab) {{
     currentTab = tab;
+    const map = ['synced', 'opened', 'new', 'failed'];
     document.querySelectorAll('.tab-btn').forEach((b, i) => {{
-      b.classList.toggle('active', (tab === 'synced' && i === 0) || (tab === 'opened' && i === 1) || (tab === 'new' && i === 2));
+      b.classList.toggle('active', map[i] === tab);
     }});
     renderList();
   }}
 
-  function renderList() {{
-    const container = document.getElementById('usersContainer');
+  function setStatusFilter(filter, btn) {{
+    statusFilter = filter;
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderList();
+  }}
+
+  function getFilteredList() {{
     let list = [];
     if (currentTab === 'synced') list = adminData.recent_synced_users || [];
     else if (currentTab === 'opened') list = adminData.recent_opened_users || [];
     else if (currentTab === 'new') list = adminData.recent_new_users || [];
+    else if (currentTab === 'failed') list = adminData.recent_failed_users || [];
+
+    if (statusFilter !== 'all') {{
+      list = list.filter(u => {{
+        const ps = (u.portal_status || 'Pending').toLowerCase();
+        const as = (u.academia_status || 'Pending').toLowerCase();
+        if (statusFilter === 'portal_success') return ps === 'success';
+        if (statusFilter === 'portal_failed') return ps === 'failed';
+        if (statusFilter === 'acad_success') return as === 'success';
+        if (statusFilter === 'both') return ps === 'success' && as === 'success';
+        if (statusFilter === 'pending') return ps === 'pending' && as === 'pending';
+        return true;
+      }});
+    }}
 
     const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
     if (q) {{
-      list = list.filter(u => 
+      list = list.filter(u =>
         (u.name && u.name.toLowerCase().includes(q)) ||
         (u.net_id && u.net_id.toLowerCase().includes(q)) ||
-        (u.register_no && u.register_no.toLowerCase().includes(q))
+        (u.register_no && u.register_no.toLowerCase().includes(q)) ||
+        (u.portal_error && u.portal_error.toLowerCase().includes(q)) ||
+        (u.academia_error && u.academia_error.toLowerCase().includes(q))
       );
     }}
+    return list;
+  }}
+
+  function renderList() {{
+    const container = document.getElementById('usersContainer');
+    const countEl = document.getElementById('resultsCount');
+    const list = getFilteredList();
+    if (countEl) countEl.textContent = `Showing ${{list.length}} student${{list.length === 1 ? '' : 's'}}`;
 
     if (!list.length) {{
-      container.innerHTML = '<div style="text-align:center; padding:30px; color:var(--muted);">No users found.</div>';
+      container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:36px; color:var(--muted); background:var(--card); border:1px solid var(--border); border-radius:14px;">No matching students found.</div>';
       return;
     }}
 
     container.innerHTML = list.map(u => {{
-      const acadClass = (u.academia_status || 'Pending').toLowerCase();
-      const portalClass = (u.portal_status || 'Pending').toLowerCase();
+      const acadStatus = u.academia_status || 'Pending';
+      const portalStatus = u.portal_status || 'Pending';
+      const acadClass = acadStatus.toLowerCase();
+      const portalClass = portalStatus.toLowerCase();
 
-      const acadTime = u.academia_login_at ? `<span class="status-time">at ${{formatTimestamp(u.academia_login_at)}}</span>` : '';
-      const portalTime = u.portal_login_at ? `<span class="status-time">at ${{formatTimestamp(u.portal_login_at)}}</span>` : '';
-      const portalErr = u.portal_error ? `<div class="status-err">Error: ${{u.portal_error}}</div>` : '';
+      const acadTime = u.academia_login_at ? `<span class="status-time">${{formatTimestamp(u.academia_login_at)}}</span>` : '';
+      const portalTime = u.portal_login_at ? `<span class="status-time">${{formatTimestamp(u.portal_login_at)}}</span>` : '';
+      const acadErr = (acadClass === 'failed' && u.academia_error) ? `<div class="status-err">Error: ${{escHtml(u.academia_error)}}</div>` : '';
+      const portalErr = (portalClass === 'failed' && u.portal_error) ? `<div class="status-err">Error: ${{escHtml(u.portal_error)}}</div>` : '';
+
+      const attVal = Number(u.overall_attendance || 0);
+      let attPill = '';
+      if (attVal > 0) {{
+        const attCls = attVal >= 75 ? 'pill-att-good' : (attVal >= 65 ? 'pill-att-warn' : 'pill-att-low');
+        attPill = `<span class="pill ${{attCls}}">${{attVal.toFixed(1)}}% Att</span>`;
+      }}
+      const cgpaVal = Number(u.est_cgpa || 0);
+      const cgpaPill = cgpaVal > 0 ? `<span class="pill">${{cgpaVal.toFixed(2)}} CGPA</span>` : '';
+      const rel = formatRelative(u.timestamp);
 
       return `
         <div class="user-card">
           <div class="user-top">
-            <div class="user-name">${{u.name || 'Unknown'}}</div>
+            <div class="user-name">${{escHtml(u.name || 'Unknown')}}</div>
             <div class="user-pills">
-              <span class="pill">${{u.register_no || 'N/A'}}</span>
-              <span class="pill" style="color:var(--accent);">${{u.net_id ? u.net_id.toUpperCase() : ''}}</span>
+              ${{attPill}}
+              ${{cgpaPill}}
+              <span class="pill">${{escHtml(u.register_no || 'N/A')}}</span>
+              <span class="pill" style="color:var(--accent);">${{escHtml(u.net_id ? u.net_id.toUpperCase() : '')}}</span>
             </div>
           </div>
           <div class="user-time">
-            <span>Date &amp; Time:</span>
-            <strong style="color:#ddd; margin-left:4px;">${{formatTimestamp(u.timestamp)}}</strong>
+            <span>Activity: <strong style="color:#e2e8f0;">${{formatTimestamp(u.timestamp)}}</strong></span>
+            ${{rel ? `<span class="rel-time">${{rel}}</span>` : ''}}
           </div>
           <div class="status-section">
             <div class="status-badge ${{acadClass}}">
               <span class="status-indicator"></span>
-              <span><strong>Academia:</strong> ${{u.academia_status || 'Pending'}}</span>
+              <span><strong>Academia:</strong> ${{escHtml(acadStatus)}}</span>
               ${{acadTime}}
+              ${{acadErr}}
             </div>
             <div class="status-badge ${{portalClass}}">
               <span class="status-indicator"></span>
-              <span><strong>Student Portal:</strong> ${{u.portal_status || 'Pending'}}</span>
+              <span><strong>Student Portal:</strong> ${{escHtml(portalStatus)}}</span>
               ${{portalTime}}
               ${{portalErr}}
             </div>
@@ -4254,8 +4682,69 @@ def render_admin_dashboard(stats_data, admin_key):
     }}).join('');
   }}
 
-  function filterUsers() {{
-    renderList();
+  function exportCsv() {{
+    const list = getFilteredList();
+    if (!list.length) return alert('No rows to export.');
+    const headers = ['Name', 'Register No', 'NetID', 'Attendance %', 'Est CGPA', 'Activity (IST)', 'Academia Status', 'Academia Login (IST)', 'Portal Status', 'Portal Login (IST)', 'Portal Error'];
+    const rows = list.map(u => [
+      u.name || '', u.register_no || '', (u.net_id || '').toUpperCase(),
+      u.overall_attendance || 0, u.est_cgpa || 0,
+      formatTimestamp(u.timestamp),
+      u.academia_status || 'Pending', formatTimestamp(u.academia_login_at),
+      u.portal_status || 'Pending', formatTimestamp(u.portal_login_at),
+      (u.portal_error || '').replace(/[\\r\\n]+/g, ' ')
+    ].map(v => `"${{String(v).replace(/"/g, '""')}}"`).join(','));
+    const csv = [headers.join(','), ...rows].join('\\n');
+    const blob = new Blob([csv], {{ type: 'text/csv;charset=utf-8;' }});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `srm_hub_users_${{currentTab}}_${{new Date().toISOString().slice(0,10)}}.csv`;
+    a.click();
+  }}
+
+  function openDiagModal() {{ document.getElementById('diagModal').classList.add('open'); }}
+  function closeDiagModal() {{ document.getElementById('diagModal').classList.remove('open'); }}
+  async function runPortalDiag() {{
+    const out = document.getElementById('diagOutput');
+    const capWrap = document.getElementById('diagCaptchas');
+    out.textContent = 'Running live portal diagnostic against sp.srmist.edu.in...';
+    capWrap.style.display = 'none';
+    const netid = document.getElementById('diagNetId').value.trim();
+    const pwd = document.getElementById('diagPwd').value;
+    try {{
+      const resp = await fetch('/api/admin/portal_diag', {{
+        method: 'POST',
+        headers: {{ 'Content-Type': 'application/json' }},
+        body: JSON.stringify({{ key: ADMIN_KEY, netid: netid || undefined, pwd: pwd || undefined }})
+      }});
+      const data = await resp.json();
+      if (data.captcha_b64) {{
+        document.getElementById('diagCapImg').src = 'data:image/png;base64,' + data.captcha_b64;
+        document.getElementById('diagCapText').textContent = 'CRNN Solved: ' + (data.solved_captcha || 'N/A');
+        capWrap.style.display = 'flex';
+        delete data.captcha_b64;
+      }}
+      out.textContent = JSON.stringify(data, null, 2);
+    }} catch (e) {{
+      out.textContent = 'Diagnostic request failed: ' + e;
+    }}
+  }}
+
+  function openDbModal() {{
+    document.getElementById('dbModal').classList.add('open');
+    loadDbSize();
+  }}
+  function closeDbModal() {{ document.getElementById('dbModal').classList.remove('open'); }}
+  async function loadDbSize() {{
+    const out = document.getElementById('dbOutput');
+    out.textContent = 'Fetching database table sizes...';
+    try {{
+      const resp = await fetch('/api/admin/db_size');
+      const data = await resp.json();
+      out.textContent = JSON.stringify(data, null, 2);
+    }} catch (e) {{
+      out.textContent = 'Failed to load DB size: ' + e;
+    }}
   }}
 
   renderList();
@@ -4285,27 +4774,74 @@ def admin_stats():
     cur.execute("SELECT COUNT(*) FROM students")
     total_users = cur.fetchone()[0]
     
-    # Get active users today (check both synced_at and last_opened_at)
-    today_prefix = datetime.utcnow().isoformat()[:10]
+    # Compute IST today's midnight in UTC so "Active Today" matches Indian calendar day
+    ist_now = datetime.utcnow() + timedelta(hours=5, minutes=30)
+    ist_midnight_utc = (ist_now.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(hours=5, minutes=30)).isoformat()
     if DATABASE_URL:
-        cur.execute("SELECT COUNT(*) FROM students WHERE synced_at LIKE %s OR last_opened_at LIKE %s", (f"{today_prefix}%", f"{today_prefix}%"))
+        cur.execute("SELECT COUNT(*) FROM students WHERE synced_at >= %s OR last_opened_at >= %s", (ist_midnight_utc, ist_midnight_utc))
     else:
-        cur.execute("SELECT COUNT(*) FROM students WHERE synced_at LIKE ? OR last_opened_at LIKE ?", (f"{today_prefix}%", f"{today_prefix}%"))
+        cur.execute("SELECT COUNT(*) FROM students WHERE synced_at >= ? OR last_opened_at >= ?", (ist_midnight_utc, ist_midnight_utc))
     active_today = cur.fetchone()[0]
 
-    def fetch_users(order_by):
+    # Portal & Academia health breakdown across all registered students
+    portal_ok_cnt = portal_fail_cnt = portal_pend_cnt = 0
+    acad_ok_cnt = acad_fail_cnt = acad_pend_cnt = 0
+    both_ok_cnt = 0
+    avg_att = 0.0
+    try:
+        cur.execute("""
+            SELECT
+                SUM(CASE WHEN COALESCE(academia_status, CASE WHEN synced_at IS NOT NULL THEN 'Success' ELSE 'Pending' END) = 'Success' THEN 1 ELSE 0 END),
+                SUM(CASE WHEN academia_status = 'Failed' THEN 1 ELSE 0 END),
+                SUM(CASE WHEN COALESCE(academia_status, CASE WHEN synced_at IS NOT NULL THEN 'Success' ELSE 'Pending' END) = 'Pending' THEN 1 ELSE 0 END),
+                SUM(CASE WHEN COALESCE(portal_status, CASE WHEN overall_attendance > 0 THEN 'Success' ELSE 'Pending' END) = 'Success' THEN 1 ELSE 0 END),
+                SUM(CASE WHEN portal_status = 'Failed' THEN 1 ELSE 0 END),
+                SUM(CASE WHEN COALESCE(portal_status, CASE WHEN overall_attendance > 0 THEN 'Success' ELSE 'Pending' END) = 'Pending' THEN 1 ELSE 0 END),
+                SUM(CASE WHEN COALESCE(academia_status, CASE WHEN synced_at IS NOT NULL THEN 'Success' ELSE 'Pending' END) = 'Success'
+                          AND COALESCE(portal_status, CASE WHEN overall_attendance > 0 THEN 'Success' ELSE 'Pending' END) = 'Success' THEN 1 ELSE 0 END),
+                AVG(CASE WHEN overall_attendance > 0 THEN overall_attendance ELSE NULL END)
+            FROM students
+        """)
+        srow = cur.fetchone()
+        if srow:
+            acad_ok_cnt = int(srow[0] or 0)
+            acad_fail_cnt = int(srow[1] or 0)
+            acad_pend_cnt = int(srow[2] or 0)
+            portal_ok_cnt = int(srow[3] or 0)
+            portal_fail_cnt = int(srow[4] or 0)
+            portal_pend_cnt = int(srow[5] or 0)
+            both_ok_cnt = int(srow[6] or 0)
+            avg_att = round(float(srow[7] or 0.0), 1)
+    except Exception:
+        pass
+
+    def fetch_users(order_by, where_extra="", limit=200):
         try:
+            where_clause = f"WHERE {order_by} IS NOT NULL"
+            if where_extra:
+                where_clause += f" AND ({where_extra})"
             sql = f"""
                 SELECT name, register_no, net_id, {order_by},
                        COALESCE(academia_status, CASE WHEN synced_at IS NOT NULL THEN 'Success' ELSE 'Pending' END),
-                       COALESCE(academia_login_at, synced_at),
+                       CASE
+                           WHEN academia_login_at IS NOT NULL THEN academia_login_at
+                           WHEN academia_status = 'Success' OR (academia_status IS NULL AND synced_at IS NOT NULL) THEN synced_at
+                           ELSE ''
+                       END,
+                       COALESCE(academia_error, ''),
                        COALESCE(portal_status, CASE WHEN overall_attendance > 0 THEN 'Success' ELSE 'Pending' END),
-                       COALESCE(portal_login_at, synced_at),
-                       COALESCE(portal_error, '')
-                FROM students 
-                WHERE {order_by} IS NOT NULL 
-                ORDER BY {order_by} DESC 
-                LIMIT 30
+                       CASE
+                           WHEN portal_login_at IS NOT NULL THEN portal_login_at
+                           WHEN portal_status = 'Success' OR (portal_status IS NULL AND overall_attendance > 0) THEN synced_at
+                           ELSE ''
+                       END,
+                       COALESCE(portal_error, ''),
+                       COALESCE(overall_attendance, 0),
+                       COALESCE(est_cgpa, 0)
+                FROM students
+                {where_clause}
+                ORDER BY {order_by} DESC
+                LIMIT {limit}
             """
             cur.execute(sql)
             users = []
@@ -4313,7 +4849,8 @@ def admin_stats():
                 name = r[0] or 'Unknown'
                 net_id = r[2] or ''
                 reg_no = r[1]
-                if not reg_no: reg_no = net_id.upper() if net_id else 'N/A'
+                if not reg_no:
+                    reg_no = net_id.upper() if net_id else 'N/A'
                 users.append({
                     "name": name,
                     "register_no": reg_no,
@@ -4321,9 +4858,12 @@ def admin_stats():
                     "timestamp": r[3] or "Never",
                     "academia_status": r[4] or "Pending",
                     "academia_login_at": r[5] or "",
-                    "portal_status": r[6] or "Pending",
-                    "portal_login_at": r[7] or "",
-                    "portal_error": r[8] or ""
+                    "academia_error": r[6] or "",
+                    "portal_status": r[7] or "Pending",
+                    "portal_login_at": r[8] or "",
+                    "portal_error": r[9] or "",
+                    "overall_attendance": round(float(r[10] or 0), 2),
+                    "est_cgpa": round(float(r[11] or 0), 2),
                 })
             return users
         except Exception as e:
@@ -4332,6 +4872,7 @@ def admin_stats():
     recent_new_users = fetch_users('created_at')
     recent_synced_users = fetch_users('synced_at')
     recent_opened_users = fetch_users('last_opened_at')
+    recent_failed_users = fetch_users('COALESCE(portal_login_at, academia_login_at, synced_at, last_opened_at)', where_extra="portal_status = 'Failed' OR academia_status = 'Failed'")
     
     def get_count(table):
         try:
@@ -4340,22 +4881,35 @@ def admin_stats():
         except:
             return 0
 
-    cur.close()
-    conn.close()
-
     result_data = {
         "status": "success",
         "admin": "Lalit",
         "total_users": total_users,
         "active_today": active_today,
+        "avg_attendance": avg_att,
+        "academia_success_count": acad_ok_cnt,
+        "academia_failed_count": acad_fail_cnt,
+        "academia_pending_count": acad_pend_cnt,
+        "portal_success_count": portal_ok_cnt,
+        "portal_failed_count": portal_fail_cnt,
+        "portal_pending_count": portal_pend_cnt,
+        "both_success_count": both_ok_cnt,
         "recent_new_users": recent_new_users,
         "recent_synced_users": recent_synced_users,
         "recent_opened_users": recent_opened_users,
+        "recent_failed_users": recent_failed_users,
         "total_chat_messages": get_count('class_chats'),
         "total_marketplace_items": get_count('marketplace'),
         "total_events": get_count('club_events'),
-        "total_lost_and_found": get_count('lost_found')
+        "total_lost_and_found": get_count('lost_found'),
+        "total_wall_posts": get_count('campus_wall'),
+        "total_cabs": get_count('cab_sharing'),
+        "total_music_tracks": get_count('music_hub'),
+        "total_projects": get_count('projects')
     }
+
+    cur.close()
+    conn.close()
 
     if is_html_req:
         return render_admin_dashboard(result_data, secret_key)
