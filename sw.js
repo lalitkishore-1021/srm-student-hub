@@ -1,12 +1,11 @@
 // Change this version number every time you want to force phones to update!
-const CACHE_NAME = 'srm-hub-v140-landing-4s-always';
+const CACHE_NAME = 'srm-hub-v141-remove-banner';
 
 const ASSETS_TO_CACHE = [
     '/',
     '/index.html',
     '/manifest.json',
     '/images/app-icon.svg',
-    '/images/gta6-theme-banner.jpg',
     '/images/themes/gta6-logo.svg',
     '/images/themes/nothing-logo.svg',
     '/images/themes/shubh-logo.svg',
