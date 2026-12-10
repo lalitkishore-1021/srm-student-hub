@@ -2208,31 +2208,35 @@ def call_gemini(prompt, file_base64=None, mime_type=None):
     return f"Error: All Gemini models failed. Last error: {last_error}"
 
 
-@app.route('/api/music/play/<int:track_id>', methods=['POST'])
+@app.route('/api/music/play/<track_id>', methods=['POST'])
 def record_music_play(track_id):
     data = request.json or {}
     user_name = data.get('user_name', 'Anonymous')
     net_id = data.get('net_id', '')
     now = datetime.utcnow().isoformat()
-    
+    try:
+        numeric_id = int(track_id)
+    except (ValueError, TypeError):
+        return jsonify({'success': True, 'external': True})
+
     conn = get_db()
     cur = conn.cursor()
     try:
         # Get track info
         if DATABASE_URL:
-            cur.execute("SELECT title, artist FROM music_hub WHERE id = %s", (track_id,))
+            cur.execute("SELECT title, artist FROM music_hub WHERE id = %s", (numeric_id,))
         else:
-            cur.execute("SELECT title, artist FROM music_hub WHERE id = ?", (track_id,))
+            cur.execute("SELECT title, artist FROM music_hub WHERE id = ?", (numeric_id,))
         track = cur.fetchone()
         
         if track:
             title, artist = track[0], track[1]
             if DATABASE_URL:
-                cur.execute("UPDATE music_hub SET play_count = COALESCE(play_count, 0) + 1 WHERE id = %s", (track_id,))
+                cur.execute("UPDATE music_hub SET play_count = COALESCE(play_count, 0) + 1 WHERE id = %s", (numeric_id,))
                 cur.execute("INSERT INTO music_logs (track_id, title, artist, user_name, net_id, played_at) VALUES (%s, %s, %s, %s, %s, %s)",
-                            (track_id, title, artist, user_name, net_id, now))
+                            (numeric_id, title, artist, user_name, net_id, now))
             else:
-                cur.execute("UPDATE music_hub SET play_count = COALESCE(play_count, 0) + 1 WHERE id = ?", (track_id,))
+                cur.execute("UPDATE music_hub SET play_count = COALESCE(play_count, 0) + 1 WHERE id = ?", (numeric_id,))
                 cur.execute("INSERT INTO music_logs (track_id, title, artist, user_name, net_id, played_at) VALUES (?, ?, ?, ?, ?, ?)",
                             (track_id, title, artist, user_name, net_id, now))
             conn.commit()
@@ -2300,6 +2304,54 @@ import time
 SAAVN_DES_KEY = b"38346591"
 _trending_music_cache = {"timestamp": 0, "data": []}
 _search_music_cache = {}
+_saavn_reco_cache = {}
+
+def _normalize_music_title(title):
+    if not title:
+        return ''
+    import re
+    base = re.sub(r'\([^)]*\)|\[[^\]]*\]', '', str(title))
+    base = re.split(r'\s+[-–|]\s+', base)[0]
+    base = re.sub(r'[^a-z0-9\s]', '', base.lower())
+    return re.sub(r'\s+', ' ', base).strip()
+
+def _parse_saavn_item(item):
+    enc = item.get('encrypted_media_url')
+    media_url = decrypt_saavn_url(enc) if enc else item.get('media_preview_url')
+    img = (item.get('image') or '').replace('150x150.jpg', '500x500.jpg').replace('http://', 'https://')
+    return {
+        'id': str(item.get('id')),
+        'title': clean_saavn_text(item.get('song') or item.get('title')),
+        'artist': clean_saavn_text(item.get('singers') or item.get('primary_artists') or item.get('music')),
+        'album': clean_saavn_text(item.get('album')),
+        'year': item.get('year', ''),
+        'duration': int(item.get('duration') or 0),
+        'cover_url': img,
+        'audio_url': media_url,
+        'has_video': False,
+        'is_online': True
+    }
+
+def fetch_jiosaavn_track_reco(song_id, limit=12):
+    sid = (song_id or '').strip()
+    if not sid or sid.isdigit() or len(sid) < 4:
+        return []
+    now = time.time()
+    if sid in _saavn_reco_cache and now - _saavn_reco_cache[sid]['time'] < 1800:
+        return _saavn_reco_cache[sid]['tracks'][:limit]
+    url = f"https://www.jiosaavn.com/api.php?__call=reco.getreco&_format=json&_marker=0&cc=in&pid={urllib.parse.quote(sid)}"
+    try:
+        r = requests.get(url, headers={'User-Agent': 'Mozilla/5.0'}, timeout=4)
+        data = r.json()
+        raw_items = data.get(sid) if isinstance(data, dict) else (data if isinstance(data, list) else [])
+        if not isinstance(raw_items, list):
+            return []
+        tracks = [_parse_saavn_item(it) for it in raw_items if it.get('id')]
+        if tracks:
+            _saavn_reco_cache[sid] = {'time': now, 'tracks': tracks}
+        return tracks[:limit]
+    except Exception:
+        return []
 
 def decrypt_saavn_url(enc_url):
     if not enc_url:
@@ -2456,65 +2508,120 @@ def fetch_artist_catalog_tracks(artist, limit=8):
 @app.route('/api/music/trending', methods=['GET'])
 def get_trending_music():
     global _country_music_cache, _official_chart_cache
+    import random
     country = request.args.get('country', 'IN').upper().strip()
     category = request.args.get('category', 'top').lower().strip()
     force_refresh = request.args.get('refresh') == '1'
     seed_artists_param = request.args.get('seed_artists', '').strip()
+    seed_ids_param = request.args.get('seed_ids', '').strip()
+    mood_param = request.args.get('mood', '').lower().strip()
     exclude_param = request.args.get('exclude', '').strip()
     now = time.time()
 
-    # Dynamic cache key accounts for user seed artists
-    cache_key = f"{country}_{category}_{seed_artists_param[:50]}"
-    
+    exclude_exact = {t.strip().lower() for t in exclude_param.split(',') if t.strip()}
+    exclude_bases = {_normalize_music_title(t) for t in exclude_param.split(',') if t.strip()} - {''}
+
+    def _filter_dedup_tracks(raw_list, max_out=20, allow_shuffle=False):
+        out = []
+        seen_ids = set()
+        seen_bases = set(exclude_bases)
+        for t in raw_list:
+            if not t or not t.get('title'):
+                continue
+            tid = str(t.get('id') or '')
+            tlow = t['title'].strip().lower()
+            tbase = _normalize_music_title(t['title'])
+            if (tid and tid in seen_ids) or tlow in exclude_exact or (tbase and tbase in seen_bases):
+                continue
+            if tid:
+                seen_ids.add(tid)
+            if tbase:
+                seen_bases.add(tbase)
+            out.append(t)
+        if allow_shuffle and len(out) > 4:
+            head = out[:14]
+            random.shuffle(head)
+            out = head + out[14:]
+        return out[:max_out]
+
+    # Dynamic cache key accounts for user seed artists, seed song IDs, and mood filter
+    cache_key = f"{country}_{category}_{mood_param}_{seed_artists_param[:45]}_{seed_ids_param[:35]}"
+
     if not force_refresh and cache_key in _country_music_cache:
         cached = _country_music_cache[cache_key]
-        if now - cached['timestamp'] < 300: # 5 min cache for trending/picked
-            return jsonify({'success': True, 'results': cached['data']})
+        if now - cached['timestamp'] < 300: # 5 min pool cache; dynamically filter exclusions
+            data_out = _filter_dedup_tracks(cached['data'], max_out=20, allow_shuffle=False) if category == 'picked' else cached['data']
+            if data_out:
+                return jsonify({'success': True, 'results': data_out})
 
     # =========================================================================
     # 1. SPOTIFY-STYLE "PICKED FOR YOU" / "MADE FOR YOU" ALGORITHM
     # =========================================================================
     if category == 'picked':
         seed_artists = [a.strip() for a in seed_artists_param.split(',') if a.strip()]
-        exclude_titles = [t.strip().lower() for t in exclude_param.split(',') if t.strip()]
-        
-        # If the user has a listening profile with favorite/recently played artists:
-        if seed_artists:
-            user_recs = []
-            seen_ids = set()
-            # Fetch top catalog hits for seed artists in parallel
-            with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
-                artist_hits = list(executor.map(lambda a: fetch_artist_catalog_tracks(a, 8), seed_artists[:4]))
-            for tracks in artist_hits:
-                for t in tracks:
-                    if t['id'] in seen_ids or t['title'].lower() in exclude_titles:
-                        continue
-                    seen_ids.add(t['id'])
-                    user_recs.append(t)
-            
-            # If fewer than 8, top up with Spotify / JioSaavn curated Indie discovery hits
-            if len(user_recs) < 8:
-                discovery = fetch_jiosaavn_playlist_tracks('107605145', 15) # Best of Indie Hindi
-                for t in discovery:
-                    if t['id'] not in seen_ids and t['title'].lower() not in exclude_titles:
-                        seen_ids.add(t['id'])
-                        user_recs.append(t)
-                        if len(user_recs) >= 12:
-                            break
-                            
-            if user_recs:
-                _country_music_cache[cache_key] = {'timestamp': now, 'data': user_recs}
-                return jsonify({'success': True, 'results': user_recs})
-        
-        # Fallback for new users with no history yet -> Spotify Curated Discovery
-        # Serves real Indie India / Viral discovery songs (Husn, Paro, Choo Lo, Dilruba Dilnasheen...)
-        indie_tracks = fetch_jiosaavn_playlist_tracks('107605145', 20) # Best of Indie Hindi
-        if not indie_tracks:
-            indie_tracks = fetch_jiosaavn_playlist_tracks('902306817', 20) # Viral Nation
-            
-        if indie_tracks:
-            _country_music_cache[cache_key] = {'timestamp': now, 'data': indie_tracks}
-            return jsonify({'success': True, 'results': indie_tracks})
+        seed_ids = [s.strip() for s in seed_ids_param.split(',') if s.strip() and not s.strip().isdigit()]
+
+        mood_queries = {
+            'chill': ['anuv jain prateek kuhad chill', 'mitraz hindi indie chill', 'chill acoustic romantic'],
+            'late_night': ['late night drive bollywood songs', 'ap dhillon midnight vibes'],
+            'desi': ['latest bollywood superhits 2026', 'arijit singh pritam romantic hits'],
+            'south': ['anirudh ravichander tamil hits', 'thaman sid sriram telugu hits'],
+            'workout': ['karan aujla diljit dosanjh workout', 'hindi party workout pump'],
+            'focus': ['lofi study beats instrumental', 'ambient piano chill focus'],
+        }
+
+        buckets = []
+        backfill_buckets = []
+        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as executor:
+            futs = []
+            backfill_futs = []
+            if mood_param in mood_queries:
+                for q in mood_queries[mood_param]:
+                    futs.append(executor.submit(fetch_artist_catalog_tracks, q, 12))
+            else:
+                for sid in seed_ids[:3]:
+                    futs.append(executor.submit(fetch_jiosaavn_track_reco, sid, 10))
+                for a in seed_artists[:3]:
+                    futs.append(executor.submit(fetch_artist_catalog_tracks, a, 8))
+                if not futs:
+                    futs.append(executor.submit(fetch_jiosaavn_playlist_tracks, '902306817', 22))
+                    futs.append(executor.submit(fetch_jiosaavn_playlist_tracks, '107605145', 20))
+                else:
+                    backfill_futs.append(executor.submit(fetch_jiosaavn_playlist_tracks, '902306817', 16))
+            for fut in futs:
+                try:
+                    res_list = fut.result(timeout=6)
+                    if res_list:
+                        buckets.append(res_list)
+                except Exception:
+                    pass
+            for bfut in backfill_futs:
+                try:
+                    bres = bfut.result(timeout=5)
+                    if bres:
+                        backfill_buckets.append(bres)
+                except Exception:
+                    pass
+
+        # Round-robin interleave across track radio & artist tastes first; append discovery backfill after
+        interleaved = []
+        max_len = max((len(b) for b in buckets), default=0)
+        for idx in range(max_len):
+            for b in buckets:
+                if idx < len(b):
+                    interleaved.append(b[idx])
+        for bb in backfill_buckets:
+            interleaved.extend(bb)
+
+        if not interleaved:
+            interleaved = fetch_jiosaavn_playlist_tracks('107605145', 20) or fetch_jiosaavn_playlist_tracks('902306817', 20)
+
+        if interleaved:
+            _country_music_cache[cache_key] = {'timestamp': now, 'data': interleaved}
+            filtered = _filter_dedup_tracks(interleaved, max_out=20, allow_shuffle=force_refresh)
+            if filtered:
+                return jsonify({'success': True, 'results': filtered})
+            return jsonify({'success': True, 'results': interleaved[:16]})
 
     # =========================================================================
     # 2. SPOTIFY OFFICIAL TOP SONGS / TOP CHARTS
@@ -3113,47 +3220,61 @@ def get_curated_playlist():
 
 @app.route('/api/music/recommendations', methods=['GET'])
 def get_track_recommendations():
+    song_id = request.args.get('song_id', '').strip()
     artist = request.args.get('artist', '').strip()
     title = request.args.get('title', '').strip()
-    if not artist and not title:
+    if not artist and not title and not song_id:
         tracks = fetch_jiosaavn_playlist_tracks('107605145', 15)
         return jsonify({'success': True, 'results': tracks})
 
-    main_artist = artist.split(',')[0].split('&')[0].strip() or artist
-    url = f"https://www.jiosaavn.com/api.php?__call=search.getResults&_format=json&_marker=0&cc=in&p=1&n=12&q={urllib.parse.quote(main_artist)}"
+    artists_split = [a.strip() for a in artist.replace('&', ',').replace('/', ',').split(',') if a.strip()]
+    main_artist = artists_split[0] if artists_split else (artist or title)
+    second_artist = artists_split[1] if len(artists_split) > 1 else ''
+
+    buckets = []
     try:
-        r = requests.get(url, headers={'User-Agent': 'Mozilla/5.0'}, timeout=5)
-        data = r.json()
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
+            f_reco = executor.submit(fetch_jiosaavn_track_reco, song_id, 12) if song_id else None
+            f_art1 = executor.submit(fetch_artist_catalog_tracks, main_artist, 10) if main_artist else None
+            f_art2 = executor.submit(fetch_artist_catalog_tracks, second_artist, 8) if second_artist else None
+            f_indie = executor.submit(fetch_jiosaavn_playlist_tracks, '107605145', 12)
+
+            if f_reco:
+                b = f_reco.result(timeout=5)
+                if b: buckets.append(b)
+            if f_art1:
+                b = f_art1.result(timeout=5)
+                if b: buckets.append(b)
+            if f_art2:
+                b = f_art2.result(timeout=5)
+                if b: buckets.append(b)
+            b_ind = f_indie.result(timeout=5)
+            if b_ind: buckets.append(b_ind)
+
         results = []
-        seen = {title.lower().strip()}
-        for item in data.get('results', []):
-            stitle = clean_saavn_text(item.get('song') or item.get('title'))
-            if stitle.lower().strip() in seen:
-                continue
-            seen.add(stitle.lower().strip())
-            enc = item.get('encrypted_media_url')
-            media_url = decrypt_saavn_url(enc) if enc else item.get('media_preview_url')
-            img = (item.get('image') or '').replace('150x150.jpg', '500x500.jpg').replace('http://', 'https://')
-            results.append({
-                'id': str(item.get('id')),
-                'title': stitle,
-                'artist': clean_saavn_text(item.get('singers') or item.get('primary_artists') or item.get('music')),
-                'album': clean_saavn_text(item.get('album')),
-                'year': item.get('year', ''),
-                'duration': int(item.get('duration') or 0),
-                'cover_url': img,
-                'audio_url': media_url,
-                'has_video': False,
-                'is_online': True
-            })
-        if len(results) < 8:
-            discovery = fetch_jiosaavn_playlist_tracks('107605145', 10)
-            for t in discovery:
-                if t['title'].lower().strip() not in seen:
-                    seen.add(t['title'].lower().strip())
+        seen_ids = set()
+        seen_bases = {_normalize_music_title(title)} - {''}
+        seen_exact = {title.lower().strip()}
+        max_len = max((len(b) for b in buckets), default=0)
+        for idx in range(max_len):
+            for b in buckets:
+                if idx < len(b):
+                    t = b[idx]
+                    stitle = (t.get('title') or '').strip()
+                    tbase = _normalize_music_title(stitle)
+                    tid = str(t.get('id') or '')
+                    if not stitle or stitle.lower() in seen_exact or (tbase and tbase in seen_bases) or (tid and tid in seen_ids):
+                        continue
+                    seen_exact.add(stitle.lower())
+                    if tbase:
+                        seen_bases.add(tbase)
+                    if tid:
+                        seen_ids.add(tid)
                     results.append(t)
-                    if len(results) >= 12:
+                    if len(results) >= 14:
                         break
+            if len(results) >= 14:
+                break
         return jsonify({'success': True, 'results': results})
     except Exception as e:
         print(f"Error in recommendations: {e}")
@@ -3228,9 +3349,9 @@ def get_video_match():
     if cache_key in _video_match_cache:
         cached = _video_match_cache[cache_key]
         if now - cached['timestamp'] < 86400: # 24 hr cache
-            return jsonify({'success': True, 'video_id': cached['video_id'], 'cached': True})
+            return jsonify({'success': True, 'video_id': cached['video_id'], 'candidates': cached.get('candidates', [cached['video_id']]), 'cached': True})
             
-    # Search YouTube for official music video or canvas
+    # Search YouTube for official music video / lyrical canvas and check embeddability via oEmbed
     clean_q = re.sub(r'\(.*?\)|\[.*?\]', '', query).strip()
     search_url = f"https://www.youtube.com/results?search_query={urllib.parse.quote(clean_q + ' official music video')}"
     try:
@@ -3243,12 +3364,24 @@ def get_video_match():
             vids = re.findall(r'"videoId":"([a-zA-Z0-9_-]{11})"', html_text)
             if not vids:
                 vids = re.findall(r'/watch\?v=([a-zA-Z0-9_-]{11})', html_text)
-            
-            if vids:
-                vid = vids[0]
-                _video_match_cache[cache_key] = {'timestamp': now, 'video_id': vid}
-                return jsonify({'success': True, 'video_id': vid})
-            return jsonify({'success': False, 'error': 'No video found'})
+            unique_vids = list(dict.fromkeys(vids))[:5]
+            if not unique_vids:
+                return jsonify({'success': False, 'error': 'No video found'})
+
+            embeddable = []
+            for candidate in unique_vids[:3]:
+                try:
+                    oembed_url = f"https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={candidate}&format=json"
+                    with urllib.request.urlopen(urllib.request.Request(oembed_url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=2.5) as o_res:
+                        if o_res.status == 200:
+                            embeddable.append(candidate)
+                except Exception:
+                    continue
+
+            final_candidates = embeddable + [v for v in unique_vids if v not in embeddable]
+            vid = final_candidates[0]
+            _video_match_cache[cache_key] = {'timestamp': now, 'video_id': vid, 'candidates': final_candidates[:4]}
+            return jsonify({'success': True, 'video_id': vid, 'candidates': final_candidates[:4]})
     except Exception as e:
         return jsonify({'success': False, 'error': str(e)})
 
